@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228e" />
+  <link rel="stylesheet" href="styles.css?v=20261228f" />
 </head>
 <body>
   <!-- Nền sao đêm & pháo hoa / sao băng toàn màn hình -->
@@ -294,33 +294,15 @@
         Hôm nay là ngày thật đặc biệt — ngày cậu nhất định phải được dịu dàng và ăn mừng.
       </p>
 
-      <!-- BANNER DÂY ĐÈN VÀNG TREO 5 ẢNH POLAROID -->
-      <div class="photo-banner-wrap">
-        <div class="photo-banner-scroll">
-          <div class="photo-garland">
-            <svg class="garland-string-svg" viewBox="0 0 960 76" preserveAspectRatio="none" aria-hidden="true">
-              <path
-                d="M 8,14 Q 480,74 952,14"
-                fill="none"
-                stroke="rgba(229, 190, 106, 0.72)"
-                stroke-width="2.4"
-                stroke-linecap="round"
-              />
-              <g class="fairy-lights">
-                <circle cx="88" cy="24" r="4.5" fill="#ffe494" />
-                <circle cx="195" cy="35" r="4" fill="#fff2c2" />
-                <circle cx="310" cy="42" r="4.5" fill="#ffd972" />
-                <circle cx="425" cy="46" r="4" fill="#fff2c2" />
-                <circle cx="535" cy="46" r="4.5" fill="#ffe494" />
-                <circle cx="650" cy="42" r="4" fill="#fff2c2" />
-                <circle cx="765" cy="35" r="4.5" fill="#ffd972" />
-                <circle cx="872" cy="24" r="4" fill="#fff2c2" />
-              </g>
-            </svg>
-            <div class="hanging-photos-row" id="hangingPhotosRow"></div>
-          </div>
-        </div>
-        <p class="tiny-hint">Chạm vào từng tấm ảnh để phóng to xem kỷ niệm ♡</p>
+      <!-- TRÁI TIM GHÉP 69 Ô ẢNH KỶ NIỆM -->
+      <div class="heart-mosaic-wrap" id="heartMosaicWrap">
+        <div class="heart-mosaic-glow" aria-hidden="true"></div>
+        <div class="heart-mosaic-grid" id="heartMosaicGrid" role="group" aria-label="Trái tim ghép ảnh kỷ niệm"></div>
+        <p class="heart-mosaic-hint">Chạm vào trái tim để xem ảnh ♡</p>
+        <button type="button" class="gold-pill heart-upload-prompt hidden" id="heartAddPhotosBtn">
+          <span aria-hidden="true">📷</span>
+          <span>Thêm ảnh của bạn vào trái tim</span>
+        </button>
       </div>
 
       <!-- BÓ HOA CHUYỂN ĐỘNG DƯỚI ÁNH ĐÈN VÀNG -->
@@ -562,16 +544,16 @@
 
         <div class="form-section">
           <div class="form-section-head">
-            <h3>2. Banner dây đèn treo 5 ảnh</h3>
+            <h3>2. Ảnh ghép Trái Tim Kỷ Niệm (4–7 ảnh)</h3>
             <div class="form-head-actions">
               <label class="mini-btn mini-btn--fill">
                 <span>📷 Chọn nhiều ảnh</span>
                 <input type="file" id="batchBannerPhotosInput" accept="image/*" multiple hidden />
               </label>
-              <button type="button" class="mini-btn" id="addBannerPhotoBtn">+ Thêm khung</button>
+              <button type="button" class="mini-btn" id="addBannerPhotoBtn">+ Thêm ảnh</button>
             </div>
           </div>
-          <p class="field-help">Chọn nhanh nhiều ảnh cùng lúc hoặc chọn từng khung (tối đa 7 khung ảnh).</p>
+          <p class="field-help">Chọn 4–7 ảnh từ máy tính hoặc điện thoại — web sẽ tự động ghép thành hình trái tim 69 ô lấp lánh!</p>
           <div class="photo-editor-list" id="bannerPhotoEditorList"></div>
         </div>
 
@@ -622,9 +604,9 @@
     </div>
   </div>
 
-  <script src="config.js?v=20261228e"></script>
-  <script src="audio.js?v=20261228e"></script>
-  <script src="fireworks.js?v=20261228e"></script>
-  <script src="app.js?v=20261228e"></script>
+  <script src="config.js?v=20261228f"></script>
+  <script src="audio.js?v=20261228f"></script>
+  <script src="fireworks.js?v=20261228f"></script>
+  <script src="app.js?v=20261228f"></script>
 </body>
 </html>
