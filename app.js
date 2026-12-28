@@ -832,35 +832,113 @@
   }
 
   /* ============================================================
-     CHƯƠNG 3: CHỌN MỘT ĐIỀU ƯỚC (4 THẺ GIẤY TREO)
+     CHƯƠNG 3: CHỌN MỘT ĐIỀU ƯỚC (4 TẤM THIỆP VIỀN VÀNG TINH TẾ)
      ============================================================ */
+
+  const WISH_CARD_THEMES = [
+    {
+      seal: "♥",
+      sub: "Mỗi sớm mai đều mỉm cười thật tươi",
+      rot: "-1.4deg",
+      paper:
+        "radial-gradient(circle at 86% 16%, rgba(242, 167, 184, 0.28), transparent 52%), linear-gradient(165deg, #fbf2e6 0%, #f2dccb 100%)"
+    },
+    {
+      seal: "☾",
+      sub: "Nhẹ lòng giữa những ngày vội vã",
+      rot: "1.3deg",
+      paper:
+        "radial-gradient(circle at 16% 84%, rgba(216, 188, 247, 0.2), transparent 54%), linear-gradient(165deg, #fbf5e8 0%, #eee0c6 100%)"
+    },
+    {
+      seal: "✿",
+      sub: "Tràn đầy năng lượng đi muôn nơi",
+      rot: "1.1deg",
+      paper:
+        "radial-gradient(circle at 84% 82%, rgba(168, 214, 188, 0.22), transparent 54%), linear-gradient(165deg, #faf4e4 0%, #ede0c4 100%)"
+    },
+    {
+      seal: "✦",
+      sub: "Tỏa sáng theo cách của riêng cậu",
+      rot: "-1.2deg",
+      paper:
+        "radial-gradient(circle at 20% 18%, rgba(255, 217, 142, 0.3), transparent 54%), linear-gradient(165deg, #fcf5e7 0%, #f0dbba 100%)"
+    }
+  ];
+
+  const CARD_CORNER_SVG = `
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 42 C6 24, 16 12, 40 6" stroke="#b8843b" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M12 28 C11 20, 17 15, 24 15" stroke="#c99852" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="15" cy="15" r="2.6" fill="#d9899b"/>
+      <circle cx="23" cy="11" r="1.8" fill="#c9a24b"/>
+      <circle cx="10" cy="24" r="1.8" fill="#c9a24b"/>
+    </svg>
+  `;
 
   function renderWishTags(wishes) {
     els.wishTagsGrid.innerHTML = "";
     const list = Array.isArray(wishes) && wishes.length > 0 ? wishes : FALLBACK_WISHES;
 
-    list.forEach((wishText) => {
+    list.forEach((wishText, idx) => {
+      const theme = WISH_CARD_THEMES[idx % WISH_CARD_THEMES.length];
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "wish-tag-btn";
-      btn.textContent = wishText;
+      btn.className = "wish-card-btn";
+      btn.style.setProperty("--card-rot", theme.rot);
+      btn.style.setProperty("--card-paper", theme.paper);
+
+      const inner = document.createElement("span");
+      inner.className = "wish-card-inner";
+
+      const ornTL = document.createElement("span");
+      ornTL.className = "wish-card-ornament wish-card-ornament--tl";
+      ornTL.innerHTML = CARD_CORNER_SVG;
+
+      const ornBR = document.createElement("span");
+      ornBR.className = "wish-card-ornament wish-card-ornament--br";
+      ornBR.innerHTML = CARD_CORNER_SVG;
+
+      const seal = document.createElement("span");
+      seal.className = "wish-card-seal";
+      seal.setAttribute("aria-hidden", "true");
+      seal.textContent = theme.seal;
+
+      const num = document.createElement("span");
+      num.className = "wish-card-num";
+      num.textContent = `Thiệp 0${idx + 1}`;
+
+      const title = document.createElement("span");
+      title.className = "wish-card-title";
+      title.textContent = wishText;
+
+      const sub = document.createElement("span");
+      sub.className = "wish-card-sub";
+      sub.textContent = theme.sub;
+
+      const stamp = document.createElement("span");
+      stamp.className = "wish-card-stamp";
+      stamp.textContent = "✓ Đã chọn thiệp này";
+
+      inner.append(ornTL, ornBR, seal, num, title, sub, stamp);
+      btn.appendChild(inner);
 
       btn.addEventListener("click", () => {
         selectedWish = wishText;
         syncSelectedWishText();
 
-        els.wishTagsGrid.querySelectorAll(".wish-tag-btn").forEach((other) => {
+        els.wishTagsGrid.querySelectorAll(".wish-card-btn").forEach((other) => {
           other.classList.toggle("is-chosen", other === btn);
           other.classList.toggle("is-dimmed", other !== btn);
         });
 
         els.wishFeedback.textContent =
-          "Điều ước đã được nhận. Mong nó từ từ và dịu dàng thành hiện thực ✨";
+          "Tấm thiệp điều ước đã được giữ lại. Mong nó dịu dàng thành hiện thực ✨";
 
         if (window.BirthdayAudio) window.BirthdayAudio.playChime();
         const rect = btn.getBoundingClientRect();
         if (window.FireworksEngine) {
-          window.FireworksEngine.burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+          window.FireworksEngine.burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
         }
 
         window.setTimeout(() => {
@@ -873,11 +951,11 @@
   }
 
   function resetWishScene() {
-    els.wishTagsGrid.querySelectorAll(".wish-tag-btn").forEach((b) => {
+    els.wishTagsGrid.querySelectorAll(".wish-card-btn").forEach((b) => {
       b.classList.remove("is-chosen", "is-dimmed");
     });
     els.wishFeedback.textContent =
-      "Điều ước cậu chọn sẽ được giữ lại để thả thành sao băng ở cuối thiệp ✨";
+      "Chọn một tấm thiệp để giữ lại điều ước và thả thành sao băng ở cuối nhé ✨";
   }
 
   /* ============================================================
