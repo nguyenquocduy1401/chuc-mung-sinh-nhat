@@ -139,8 +139,13 @@
     envelopeVisual: document.getElementById("envelopeVisual"),
     introRecipientName: document.getElementById("introRecipientName"),
     introNickname: document.getElementById("introNickname"),
+    introUnlockForm: document.getElementById("introUnlockForm"),
+    passcodeBox: document.getElementById("passcodeBox"),
+    birthdayPasscodeInput: document.getElementById("birthdayPasscodeInput"),
+    passcodeError: document.getElementById("passcodeError"),
     openCardBtn: document.getElementById("openCardBtn"),
     startWithMusicCheck: document.getElementById("startWithMusicCheck"),
+    introCustomizeBtn: document.getElementById("introCustomizeBtn"),
 
     heroAge: document.getElementById("heroAge"),
     heroDate: document.getElementById("heroDate"),
@@ -191,6 +196,9 @@
     inputSenderName: document.getElementById("inputSenderName"),
     inputCandleCount: document.getElementById("inputCandleCount"),
     inputHeroSubtitle: document.getElementById("inputHeroSubtitle"),
+    inputRequirePasscode: document.getElementById("inputRequirePasscode"),
+    passcodeSettingField: document.getElementById("passcodeSettingField"),
+    inputBirthdayPasscode: document.getElementById("inputBirthdayPasscode"),
     inputLetterTitle: document.getElementById("inputLetterTitle"),
     inputLetterBody: document.getElementById("inputLetterBody"),
     memoryEditorList: document.getElementById("memoryEditorList"),
@@ -283,9 +291,22 @@
   function renderPage(cfg) {
     document.title = `Chúc Mừng Sinh Nhật ${cfg.recipientName} ✨`;
 
-    // Màn chào mở phong thư
+    // Màn chào mở phong thư & khóa ngày sinh nhật
     els.introRecipientName.textContent = cfg.recipientName;
     els.introNickname.textContent = cfg.nickname || cfg.recipientName;
+    const requireLock = cfg.requireBirthdayPasscode !== false && Boolean(getExpectedPasscode(cfg));
+    els.passcodeBox.classList.toggle("hidden", !requireLock);
+    if (requireLock) {
+      const targetParts = parseBirthdayParts(getExpectedPasscode(cfg));
+      els.birthdayPasscodeInput.placeholder =
+        targetParts && targetParts.year ? "dd/mm/yyyy (VD: 15/08/2005)" : "dd/mm (VD: 15/08)";
+      els.passcodeError.textContent = "";
+    }
+    if (isGiftMode && els.introCustomizeBtn) {
+      els.introCustomizeBtn.classList.add("hidden");
+    } else if (els.introCustomizeBtn) {
+      els.introCustomizeBtn.classList.remove("hidden");
+    }
 
     // Phần bánh kem
     els.heroAge.textContent = cfg.age;
@@ -653,8 +674,131 @@
     els.musicBtnLabel.textContent = isPlaying ? "Tắt nhạc" : "Bật nhạc";
   }
 
+  function getExpectedPasscode(cfg) {
+    return String(cfg.birthdayPasscode || cfg.birthdayDate || "").trim();
+  }
+
+  function parseBirthdayParts(raw) {
+    const cleaned = String(raw || "").trim();
+    if (!cleaned) return null;
+
+    // Dạng có dấu phân cách: 28/12, 5-3-2006, 2006-12-28, 28 . 12
+    const sepMatch = cleaned.match(/^(\d{1,4})\s*[/\-.\s]\s*(\d{1,2})(?:\s*[/\-.\s]\s*(\d{2,4}))?$/);
+    if (sepMatch) {
+      const a = sepMatch[1];
+      const b = sepMatch[2];
+      const c = sepMatch[3];
+      if (c && a.length === 4) {
+        return { day: Number(c), month: Number(b), year: Number(a) };
+      }
+      return {
+        day: Number(a),
+        month: Number(b),
+        year: c ? Number(c) : null
+      };
+    }
+
+    // Dạng viết liền chữ số: 2812, 281206, 28122006
+    const digits = cleaned.replace(/\D/g, "");
+    if (digits.length === 4) {
+      return { day: Number(digits.slice(0, 2)), month: Number(digits.slice(2, 4)), year: null };
+    }
+    if (digits.length === 6) {
+      return {
+        day: Number(digits.slice(0, 2)),
+        month: Number(digits.slice(2, 4)),
+        year: Number(digits.slice(4, 6))
+      };
+    }
+    if (digits.length === 8) {
+      return {
+        day: Number(digits.slice(0, 2)),
+        month: Number(digits.slice(2, 4)),
+        year: Number(digits.slice(4, 8))
+      };
+    }
+    return null;
+  }
+
+  function yearMatches(inputYear, targetYear) {
+    if (inputYear === targetYear) return true;
+    // Cho phép 2 chữ số cuối (VD: 06 khớp 2006)
+    if (inputYear < 100 && targetYear >= 1000) return targetYear % 100 === inputYear;
+    if (targetYear < 100 && inputYear >= 1000) return inputYear % 100 === targetYear;
+    return false;
+  }
+
+  function validateBirthdayPasscode(inputRaw) {
+    const targetRaw = getExpectedPasscode(activeConfig);
+    if (!targetRaw || activeConfig.requireBirthdayPasscode === false) {
+      return { ok: true };
+    }
+
+    const trimmed = String(inputRaw || "").trim();
+    if (!trimmed) {
+      const targetParts = parseBirthdayParts(targetRaw);
+      const hint = targetParts && targetParts.year ? "dd/mm/yyyy" : "dd/mm";
+      return {
+        ok: false,
+        message: `Hãy nhập ngày sinh nhật trước khi mở thiệp nhé (VD: ${hint}) 💌`
+      };
+    }
+
+    const normInput = trimmed.toLowerCase().replace(/[\s/.\-]+/g, "");
+    const normTarget = targetRaw.toLowerCase().replace(/[\s/.\-]+/g, "");
+    if (normInput === normTarget) {
+      return { ok: true };
+    }
+
+    const inParts = parseBirthdayParts(trimmed);
+    const tgParts = parseBirthdayParts(targetRaw);
+
+    if (inParts && tgParts && inParts.day === tgParts.day && inParts.month === tgParts.month) {
+      if (!tgParts.year) {
+        return { ok: true };
+      }
+      if (!inParts.year) {
+        return {
+          ok: false,
+          message: "Gần đúng rồi! Nhập đủ cả năm sinh nữa nhé (VD: dd/mm/yyyy) 🎂"
+        };
+      }
+      if (yearMatches(inParts.year, tgParts.year)) {
+        return { ok: true };
+      }
+    }
+
+    const formatHint = tgParts && tgParts.year ? "dd/mm/yyyy" : "dd/mm";
+    return {
+      ok: false,
+      message: `Ơ kìa, chưa đúng ngày sinh nhật rồi! Thử lại nhé (VD: ${formatHint}) 🙈`
+    };
+  }
+
+  function showPasscodeError(message) {
+    els.passcodeError.textContent = message;
+    els.birthdayPasscodeInput.classList.remove("is-error", "is-success");
+    void els.birthdayPasscodeInput.offsetWidth;
+    els.birthdayPasscodeInput.classList.add("is-error");
+    els.birthdayPasscodeInput.focus();
+  }
+
   function openBirthdayEnvelope() {
     if (els.introOverlay.classList.contains("is-hidden")) return;
+
+    const requireLock =
+      activeConfig.requireBirthdayPasscode !== false && Boolean(getExpectedPasscode(activeConfig));
+
+    if (requireLock) {
+      const check = validateBirthdayPasscode(els.birthdayPasscodeInput.value);
+      if (!check.ok) {
+        showPasscodeError(check.message);
+        return;
+      }
+      els.passcodeError.textContent = "";
+      els.birthdayPasscodeInput.classList.remove("is-error");
+      els.birthdayPasscodeInput.classList.add("is-success");
+    }
 
     els.envelopeVisual.classList.add("is-opening");
 
@@ -739,6 +883,10 @@
     els.inputSenderName.value = activeConfig.senderName || "";
     els.inputCandleCount.value = activeConfig.candleCount || 5;
     els.inputHeroSubtitle.value = activeConfig.heroSubtitle || "";
+    const lockEnabled = activeConfig.requireBirthdayPasscode !== false;
+    els.inputRequirePasscode.checked = lockEnabled;
+    els.inputBirthdayPasscode.value = getExpectedPasscode(activeConfig);
+    els.passcodeSettingField.classList.toggle("hidden", !lockEnabled);
     els.inputLetterTitle.value = activeConfig.letterTitle || "";
     els.inputLetterBody.value = activeConfig.letterBody || "";
     els.shareFeedback.textContent = "";
@@ -895,6 +1043,12 @@
       heroSubtitle:
         els.inputHeroSubtitle.value.trim() ||
         "Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!",
+      requireBirthdayPasscode: Boolean(els.inputRequirePasscode.checked),
+      birthdayPasscode:
+        els.inputBirthdayPasscode.value.trim() ||
+        els.inputDate.value.trim() ||
+        DEFAULT_CONFIG.birthdayPasscode ||
+        "28/12",
       letterTitle: els.inputLetterTitle.value.trim() || `Gửi ${name} thân mến,`,
       letterBody: els.inputLetterBody.value.trim() || DEFAULT_CONFIG.letterBody,
       memories: deepClone(draftMemories)
@@ -932,6 +1086,8 @@
       birthdayDate: cfg.birthdayDate,
       senderName: cfg.senderName,
       heroSubtitle: cfg.heroSubtitle,
+      requireBirthdayPasscode: cfg.requireBirthdayPasscode,
+      birthdayPasscode: cfg.birthdayPasscode,
       candleCount: cfg.candleCount,
       letterTitle: cfg.letterTitle,
       letterBody: cfg.letterBody
@@ -960,14 +1116,25 @@
      ============================================================ */
 
   function bindEvents() {
-    // Mở phong thư
-    els.openCardBtn.addEventListener("click", openBirthdayEnvelope);
+    // Mở phong thư (hỗ trợ nhập ngày sinh nhật + Enter)
+    els.introUnlockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      openBirthdayEnvelope();
+    });
+    els.birthdayPasscodeInput.addEventListener("input", () => {
+      els.passcodeError.textContent = "";
+      els.birthdayPasscodeInput.classList.remove("is-error");
+    });
     els.envelopeVisual.addEventListener("click", openBirthdayEnvelope);
     els.envelopeVisual.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         openBirthdayEnvelope();
       }
+    });
+    els.introCustomizeBtn.addEventListener("click", openCustomizer);
+    els.inputRequirePasscode.addEventListener("change", () => {
+      els.passcodeSettingField.classList.toggle("hidden", !els.inputRequirePasscode.checked);
     });
 
     // Thanh điều khiển nổi
