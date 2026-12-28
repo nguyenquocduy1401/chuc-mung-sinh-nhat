@@ -134,7 +134,8 @@
     heroDate: document.getElementById("heroDate"),
     heroName: document.getElementById("heroName"),
     heroSubtitle: document.getElementById("heroSubtitle"),
-    hangingPhotosRow: document.getElementById("hangingPhotosRow"),
+    heartMosaicGrid: document.getElementById("heartMosaicGrid"),
+    heartAddPhotosBtn: document.getElementById("heartAddPhotosBtn"),
     bouquetStage: document.getElementById("bouquetStage"),
     bouquetPetals: document.getElementById("bouquetPetals"),
     bouquetInteractive: document.getElementById("bouquetInteractive"),
@@ -360,6 +361,7 @@
     } else if (currentSceneIndex === 3) {
       resetWishScene();
     } else if (currentSceneIndex === 4) {
+      replayHeartSpiralAnimation();
       if (window.FireworksEngine) {
         window.FireworksEngine.rainConfetti(38);
         window.FireworksEngine.launchFirework();
@@ -414,12 +416,12 @@
     // Chương 3: Thẻ điều ước
     renderWishTags(cfg.wishOptions || FALLBACK_WISHES);
 
-    // Chương 4: Banner 5 ảnh & Bó hoa chuyển động
+    // Chương 4: Trái tim ghép 69 ô ảnh & Bó hoa chuyển động
     els.heroAge.textContent = cfg.age;
     els.heroDate.textContent = cfg.birthdayDate;
     els.heroName.textContent = cfg.recipientName;
     els.heroSubtitle.textContent = cfg.heroSubtitle || DEFAULT_CONFIG.heroSubtitle;
-    renderBannerPhotos(getBannerPhotos(cfg));
+    renderHeartMosaic(getBannerPhotos(cfg));
 
     els.bouquetImg.src = cfg.bouquetImage || "images/bouquet.png";
     els.bouquetTitle.textContent =
@@ -959,80 +961,128 @@
   }
 
   /* ============================================================
-     CHƯƠNG 4: BANNER DÂY ĐÈN 5 ẢNH, KEN BURNS LIGHTBOX & BÓ HOA
+     CHƯƠNG 4: TRÁI TIM GHÉP 69 Ô ẢNH, KEN BURNS LIGHTBOX & BÓ HOA
      ============================================================ */
 
-  function renderBannerPhotos(photos) {
-    els.hangingPhotosRow.innerHTML = "";
-    const list = Array.isArray(photos) && photos.length > 0 ? photos : FALLBACK_BANNER_PHOTOS;
-    const total = list.length;
+  // Ma trận hình trái tim 11 cột × 10 hàng (chính xác 69 ô ảnh)
+  const HEART_GRID_MASK = [
+    [0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0],
+    [1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+    [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+    [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+  ];
 
-    list.forEach((item, idx) => {
-      const decor = SLOT_DECOR[idx % SLOT_DECOR.length];
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "hanging-photo";
-      card.setAttribute("aria-label", `Xem ảnh treo: ${item.caption || `Khoảnh khắc #${idx + 1}`}`);
+  const HEART_WARM_TILES = [
+    { icon: "✦", bg: "linear-gradient(135deg, #6b3044, #401a28)" },
+    { icon: "♡", bg: "linear-gradient(135deg, #874750, #512230)" },
+    { icon: "✿", bg: "linear-gradient(135deg, #98623e, #573222)" },
+    { icon: "✧", bg: "linear-gradient(135deg, #74394d, #3f1b2b)" },
+    { icon: "❀", bg: "linear-gradient(135deg, #a6744c, #5c3726)" }
+  ];
 
-      // Tính tọa độ chính xác theo đường cong Bezier của dây treo
-      const ratio = total > 1 ? idx / (total - 1) : 0.5;
-      const t = 0.11 + ratio * 0.78;
-      const ropeY = (14 + 120 * t * (1 - t)) * (68 / 76);
-      const dropPx = Math.round(ropeY - 15);
+  function getActiveLightboxPhotos() {
+    const all = getBannerPhotos(activeConfig);
+    const uploaded = all.filter((p) => p && p.image && p.image.trim());
+    return uploaded.length > 0 ? uploaded : all;
+  }
 
-      card.style.setProperty("--drop", `${dropPx}px`);
-      card.style.setProperty("--base-rot", `${idx % 2 === 0 ? -3.4 : 2.8}deg`);
-      card.style.setProperty("--alt-rot", `${idx % 2 === 0 ? 2.6 : -3.2}deg`);
-      card.style.setProperty("--sway-dur", `${4.4 + (idx % 3) * 0.7}s`);
-      card.style.setProperty("--sway-delay", `${-idx * 0.85}s`);
+  let heartAnimClearTimer = null;
+  function replayHeartSpiralAnimation() {
+    if (!els.heartMosaicGrid) return;
+    if (heartAnimClearTimer) clearTimeout(heartAnimClearTimer);
+    els.heartMosaicGrid.classList.remove("is-animating");
+    void els.heartMosaicGrid.offsetWidth;
+    els.heartMosaicGrid.classList.add("is-animating");
+    heartAnimClearTimer = window.setTimeout(() => {
+      els.heartMosaicGrid.classList.remove("is-animating");
+    }, 1900);
+  }
 
-      const clip = document.createElement("span");
-      clip.className = "photo-clip";
-      clip.setAttribute("aria-hidden", "true");
+  function renderHeartMosaic(photos) {
+    els.heartMosaicGrid.innerHTML = "";
+    const allPhotos = Array.isArray(photos) && photos.length > 0 ? photos : FALLBACK_BANNER_PHOTOS;
+    const uploaded = allPhotos.filter((p) => p && p.image && p.image.trim());
+    const hasRealPhotos = uploaded.length > 0;
 
-      const frame = document.createElement("div");
-      frame.className = "hanging-photo__frame";
-      frame.style.setProperty("--slot-bg", decor.bg);
+    if (els.heartAddPhotosBtn) {
+      els.heartAddPhotosBtn.classList.toggle("hidden", hasRealPhotos || isGiftMode);
+    }
 
-      if (item.image && item.image.trim()) {
-        const img = document.createElement("img");
-        img.src = item.image;
-        img.alt = item.caption || `Ảnh kỷ niệm ${idx + 1}`;
-        img.loading = "lazy";
-        img.onerror = () => {
-          frame.innerHTML = `
-            <span class="photo-placeholder-icon" aria-hidden="true">${decor.icon}</span>
-            <span class="photo-placeholder-hint">Thêm ảnh #${idx + 1}</span>
-          `;
-        };
-        frame.appendChild(img);
-      } else {
-        const hintLabel = isGiftMode ? `Ảnh #${idx + 1}` : `Bấm để thêm ảnh #${idx + 1}`;
-        frame.innerHTML = `
-          <span class="photo-placeholder-icon" aria-hidden="true">${decor.icon}</span>
-          <span class="photo-placeholder-hint">${hintLabel}</span>
-        `;
-      }
+    let tileOrdinal = 0;
 
-      const caption = document.createElement("p");
-      caption.className = "hanging-photo__caption";
-      caption.textContent = item.caption || `Khoảnh khắc #${idx + 1}`;
-
-      card.append(clip, frame, caption);
-      card.addEventListener("click", () => {
-        if ((!item.image || !item.image.trim()) && !isGiftMode) {
-          openCustomizer();
+    HEART_GRID_MASK.forEach((row, r) => {
+      row.forEach((cell, c) => {
+        if (!cell) {
+          const spacer = document.createElement("div");
+          spacer.className = "heart-cell-empty";
+          spacer.setAttribute("aria-hidden", "true");
+          els.heartMosaicGrid.appendChild(spacer);
           return;
         }
-        openLightbox(idx);
-      });
 
-      els.hangingPhotosRow.appendChild(card);
+        // Phân bổ chỉ số ảnh đều và xen kẽ để các ô liền kề không bị lặp cùng 1 ảnh
+        const photoIdx = hasRealPhotos
+          ? (r * 3 + c * 2 + (tileOrdinal % 2)) % uploaded.length
+          : tileOrdinal % HEART_WARM_TILES.length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "heart-tile";
+
+        // Hiệu ứng xoay tụ từ ngoài vào tâm trái tim
+        const dx = (c - 5) * 18;
+        const dy = (r - 4) * 16;
+        const rot = ((tileOrdinal % 2 === 0 ? 1 : -1) * (14 + (tileOrdinal % 5) * 7));
+        const delayMs = Math.round(tileOrdinal * 14);
+
+        btn.style.setProperty("--tx", `${dx}px`);
+        btn.style.setProperty("--ty", `${dy}px`);
+        btn.style.setProperty("--trot", `${rot}deg`);
+        btn.style.setProperty("--tile-delay", `${delayMs}ms`);
+
+        if (hasRealPhotos) {
+          const item = uploaded[photoIdx];
+          btn.setAttribute("aria-label", `Xem ảnh: ${item.caption || `Kỷ niệm #${photoIdx + 1}`}`);
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = item.caption || `Ảnh kỷ niệm ${photoIdx + 1}`;
+          img.loading = "lazy";
+          btn.appendChild(img);
+        } else {
+          const warm = HEART_WARM_TILES[photoIdx];
+          btn.style.setProperty("--tile-bg", warm.bg);
+          btn.setAttribute("aria-label", "Thêm ảnh kỷ niệm vào trái tim");
+          const art = document.createElement("span");
+          art.className = "heart-tile-art";
+          art.setAttribute("aria-hidden", "true");
+          art.textContent = warm.icon;
+          btn.appendChild(art);
+        }
+
+        btn.addEventListener("click", () => {
+          if (!hasRealPhotos && !isGiftMode) {
+            openCustomizer();
+            return;
+          }
+          openLightbox(photoIdx);
+        });
+
+        els.heartMosaicGrid.appendChild(btn);
+        tileOrdinal += 1;
+      });
     });
+
+    replayHeartSpiralAnimation();
   }
 
   function openLightbox(index) {
-    const photos = getBannerPhotos(activeConfig);
+    const photos = getActiveLightboxPhotos();
     lightboxIndex = ((index % photos.length) + photos.length) % photos.length;
     renderLightboxSlide();
     els.lightboxModal.classList.remove("hidden");
@@ -1040,7 +1090,7 @@
   }
 
   function renderLightboxSlide() {
-    const photos = getBannerPhotos(activeConfig);
+    const photos = getActiveLightboxPhotos();
     const item = photos[lightboxIndex] || { image: "", caption: "" };
     const decor = SLOT_DECOR[lightboxIndex % SLOT_DECOR.length];
 
@@ -1054,7 +1104,7 @@
       els.lightboxMedia.innerHTML = `
         <div class="lightbox-empty">
           <span aria-hidden="true">${decor.icon}</span>
-          <p>Khung ảnh #${lightboxIndex + 1} đang chờ bạn thêm ảnh!</p>
+          <p>Trái tim đang chờ những tấm ảnh kỷ niệm của bạn!</p>
         </div>
       `;
     }
@@ -1608,7 +1658,10 @@
       }
     });
 
-    // Chương 4: Bó hoa chuyển động & chuyển sang lá thư
+    // Chương 4: Trái tim ảnh, bó hoa chuyển động & chuyển sang lá thư
+    if (els.heartAddPhotosBtn) {
+      els.heartAddPhotosBtn.addEventListener("click", openCustomizer);
+    }
     els.bouquetInteractive.addEventListener("click", (e) => {
       triggerBouquetBloom(e.clientX, e.clientY);
     });
@@ -1661,12 +1714,12 @@
       if (e.target === els.lightboxModal) closeLightbox();
     });
     els.lightboxPrevBtn.addEventListener("click", () => {
-      const len = getBannerPhotos(activeConfig).length;
+      const len = getActiveLightboxPhotos().length;
       lightboxIndex = (lightboxIndex - 1 + len) % len;
       renderLightboxSlide();
     });
     els.lightboxNextBtn.addEventListener("click", () => {
-      const len = getBannerPhotos(activeConfig).length;
+      const len = getActiveLightboxPhotos().length;
       lightboxIndex = (lightboxIndex + 1) % len;
       renderLightboxSlide();
     });
@@ -1678,7 +1731,7 @@
         return;
       }
       if (!els.lightboxModal.classList.contains("hidden")) {
-        const len = getBannerPhotos(activeConfig).length;
+        const len = getActiveLightboxPhotos().length;
         if (e.key === "ArrowLeft") {
           lightboxIndex = (lightboxIndex - 1 + len) % len;
           renderLightboxSlide();
