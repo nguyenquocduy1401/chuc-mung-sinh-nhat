@@ -229,6 +229,44 @@
     playMusicBoxNote(picked, audioCtx.currentTime + 0.01, 0.45, 0.09);
   }
 
+  // Tiếng quẹt diêm & bén lửa ấm áp khi thắp nến
+  function playMatchLight() {
+    const audioCtx = ensureContext();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const duration = 0.22;
+    const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const env = Math.pow(1 - i / bufferSize, 1.4);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1600, now);
+    filter.frequency.exponentialRampToValueAtTime(620, now + duration);
+    filter.Q.value = 1.2;
+
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    noise.start(now);
+
+    // Chấm sáng lấp lánh nhẹ khi ngọn lửa bừng lên
+    playMusicBoxNote(NOTE_FREQ.A5, now + 0.05, 0.42, 0.065);
+  }
+
   // Tiếng bật lửa nhỏ khi thắp lại nến
   function playRelight() {
     const audioCtx = ensureContext();
@@ -247,6 +285,7 @@
     playFireworkPop,
     playCelebrationFanfare,
     playChime,
+    playMatchLight,
     playRelight
   };
 })();

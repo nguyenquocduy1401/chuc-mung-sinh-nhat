@@ -49,8 +49,11 @@
   let selectedWish = (activeConfig.wishOptions && activeConfig.wishOptions[0]) || FALLBACK_WISHES[0];
   let flowerCounter = 0;
 
-  // Trạng thái giữ nến & micro
+  // Trạng thái giữ nến, châm lửa que diêm & micro
   let candleBlown = false;
+  let candleLighting = false;
+  let matchIgniteTimer = null;
+  let matchDoneTimer = null;
   let holdStartTs = 0;
   let holdRafId = null;
   let micStream = null;
@@ -106,6 +109,8 @@
     candleCakeStage: document.getElementById("candleCakeStage"),
     cakeDimLayer: document.getElementById("cakeDimLayer"),
     candleWarmHalo: document.getElementById("candleWarmHalo"),
+    flyingMatchstick: document.getElementById("flyingMatchstick"),
+    ignitionSparks: document.getElementById("ignitionSparks"),
     candleHoldTarget: document.getElementById("candleHoldTarget"),
     holdRingProgress: document.getElementById("holdRingProgress"),
     candleFlameCore: document.getElementById("candleFlameCore"),
@@ -347,6 +352,14 @@
     if (typewriterTimer) {
       clearTimeout(typewriterTimer);
       typewriterTimer = null;
+    }
+    if (matchIgniteTimer) {
+      clearTimeout(matchIgniteTimer);
+      matchIgniteTimer = null;
+    }
+    if (matchDoneTimer) {
+      clearTimeout(matchDoneTimer);
+      matchDoneTimer = null;
     }
     stopMicListening();
     cancelCandleHold();
@@ -672,17 +685,64 @@
 
   function resetCakeScene() {
     candleBlown = false;
-    els.candleHoldTarget.classList.remove("is-holding", "is-out");
+    candleLighting = true;
+    isHoldingCandle = false;
+
+    if (matchIgniteTimer) clearTimeout(matchIgniteTimer);
+    if (matchDoneTimer) clearTimeout(matchDoneTimer);
+
+    els.candleHoldTarget.classList.remove("is-holding", "is-out", "is-igniting");
+    els.candleHoldTarget.classList.add("is-unlit");
     els.holdRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
-    els.cakeDimLayer.style.opacity = "0";
-    els.candleWarmHalo.style.opacity = "1";
-    els.candlePrompt.textContent = "👆 Nhấn & giữ ngọn nến cho đến khi tắt";
+    els.cakeDimLayer.style.opacity = "0.28";
+    els.candleWarmHalo.style.opacity = "0.12";
+    els.candleWarmHalo.style.transform = "translate(-50%, -50%) scale(0.76)";
+    els.candlePrompt.textContent = "Đợi một chút… đang thắp nến cho cậu ✨";
+
+    // Kích hoạt hoạt ảnh que diêm bay lại châm lửa
+    els.flyingMatchstick.classList.remove("is-lighting");
+    els.ignitionSparks.classList.remove("is-bursting");
+    void els.flyingMatchstick.offsetWidth;
+    els.flyingMatchstick.classList.add("is-lighting");
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const igniteDelay = prefersReduced ? 80 : 1080;
+    const readyDelay = prefersReduced ? 220 : 1960;
+
+    // Khoảnh khắc đầu que diêm chạm tim nến -> bùng lửa + tia lửa + tiếng quẹt diêm
+    matchIgniteTimer = window.setTimeout(() => {
+      els.candleHoldTarget.classList.remove("is-unlit");
+      els.candleHoldTarget.classList.add("is-igniting");
+      els.ignitionSparks.classList.add("is-bursting");
+      els.cakeDimLayer.style.opacity = "0";
+      els.candleWarmHalo.style.opacity = "1";
+      els.candleWarmHalo.style.transform = "translate(-50%, -50%) scale(1)";
+
+      if (window.BirthdayAudio) {
+        window.BirthdayAudio.playMatchLight();
+      }
+      if (navigator.vibrate) {
+        try {
+          navigator.vibrate(12);
+        } catch (_) {}
+      }
+    }, igniteDelay);
+
+    // Que diêm rút lui xong -> mở khóa thao tác nhấn giữ / thổi micro
+    matchDoneTimer = window.setTimeout(() => {
+      candleLighting = false;
+      els.candleHoldTarget.classList.remove("is-igniting");
+      els.flyingMatchstick.classList.remove("is-lighting");
+      els.ignitionSparks.classList.remove("is-bursting");
+      els.candlePrompt.textContent = "👆 Nhấn & giữ ngọn nến cho đến khi tắt";
+    }, readyDelay);
   }
 
   let isHoldingCandle = false;
 
   function startCandleHold(e) {
-    if (candleBlown || isHoldingCandle) return;
+    if (candleBlown || candleLighting || isHoldingCandle) return;
     if (e && e.cancelable) e.preventDefault();
     if (window.getSelection) {
       try {
@@ -730,7 +790,7 @@
       cancelAnimationFrame(holdRafId);
       holdRafId = null;
     }
-    if (candleBlown) return;
+    if (candleBlown || candleLighting) return;
 
     els.candleHoldTarget.classList.remove("is-holding");
     els.holdRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
@@ -780,7 +840,7 @@
       stopMicListening();
       return;
     }
-    if (candleBlown) return;
+    if (candleBlown || candleLighting) return;
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       els.candlePrompt.textContent =

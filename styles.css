@@ -906,6 +906,165 @@ body.modal-open {
   transform: skewX(18deg) scale(0.84, 0.78);
 }
 
+.candle-hold-target.is-unlit .candle-flame-core {
+  opacity: 0;
+  transform: scale(0.12) translateY(10px);
+  animation: none;
+  box-shadow: none;
+}
+
+.candle-hold-target.is-unlit .ember-motes {
+  opacity: 0;
+}
+
+.candle-hold-target.is-igniting .candle-flame-core {
+  animation: candleIgniteBloom 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes candleIgniteBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.15) translateY(8px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.26, 1.32) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+/* Que diêm cháy bay từ phải sang châm lửa vào tim nến */
+.flying-matchstick {
+  position: absolute;
+  /* Định vị khớp chính xác tọa độ tim nến (giữa ngang, cách đỉnh sân khấu nến 84px) */
+  top: 84px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.flying-matchstick.is-lighting {
+  animation: matchFlyAndLight 1.95s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+.match-flame {
+  position: absolute;
+  left: -9px;
+  top: -21px;
+  width: 14px;
+  height: 24px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 72%, #fffef4 0%, #ffe682 38%, #ff9933 75%, #e65429 100%);
+  box-shadow:
+    0 0 12px 4px rgba(255, 186, 78, 0.82),
+    0 0 26px 8px rgba(255, 146, 56, 0.42);
+  transform-origin: bottom center;
+  animation: flameDance 0.45s ease-in-out infinite alternate;
+}
+
+.match-head {
+  width: 13px;
+  height: 9px;
+  border-radius: 55% 45% 45% 55%;
+  background: radial-gradient(circle at 30% 35%, #d65545, #7d231d);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.match-wood {
+  width: 96px;
+  height: 5.5px;
+  margin-left: -2px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #f0cf9e 0%, #c99a62 55%, #9f703d 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
+}
+
+@keyframes matchFlyAndLight {
+  0% {
+    opacity: 0;
+    transform: translate3d(170px, -96px, 0) rotate(-42deg) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(94px, -58px, 0) rotate(-32deg) scale(1);
+  }
+  44% {
+    opacity: 1;
+    transform: translate3d(14px, -10px, 0) rotate(-22deg) scale(1.02);
+  }
+  56% {
+    /* Đỉnh diêm chạm sát tim nến để châm lửa */
+    opacity: 1;
+    transform: translate3d(1px, 3px, 0) rotate(-17deg) scale(1.02);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(4px, 1px, 0) rotate(-19deg) scale(1.01);
+  }
+  88% {
+    opacity: 0.72;
+    transform: translate3d(96px, -42px, 0) rotate(-30deg) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(185px, -84px, 0) rotate(-40deg) scale(0.88);
+  }
+}
+
+/* Tia lửa vàng tóe nhẹ lúc tim nến bén lửa */
+.ignition-sparks {
+  position: absolute;
+  top: 82px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.ignition-sparks i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe99c;
+  box-shadow: 0 0 8px rgba(255, 210, 96, 0.95);
+  opacity: 0;
+}
+
+.ignition-sparks.is-bursting i {
+  animation: igniteSparkBurst 0.65s ease-out forwards;
+}
+
+.ignition-sparks i:nth-child(1) { --sx: -28px; --sy: -24px; }
+.ignition-sparks i:nth-child(2) { --sx: 26px;  --sy: -28px; }
+.ignition-sparks i:nth-child(3) { --sx: -34px; --sy: 6px; }
+.ignition-sparks i:nth-child(4) { --sx: 32px;  --sy: 4px; }
+.ignition-sparks i:nth-child(5) { --sx: -12px; --sy: -36px; }
+.ignition-sparks i:nth-child(6) { --sx: 14px;  --sy: -34px; }
+
+@keyframes igniteSparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, -24px))) scale(0.2);
+  }
+}
+
 .candle-hold-target.is-out .candle-flame-core {
   opacity: 0;
   transform: scale(0.15) translateY(8px);
