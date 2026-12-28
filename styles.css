@@ -909,6 +909,7 @@ body.modal-open {
 /* Danh sách chỉnh sửa 5 ảnh trong bảng Tùy chỉnh */
 .form-section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -917,6 +918,13 @@ body.modal-open {
 
 .form-section-head h3 {
   margin: 0;
+}
+
+.form-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .mini-btn {
@@ -936,6 +944,16 @@ body.modal-open {
 
 .mini-btn:hover {
   background: #ffe8e5;
+}
+
+.mini-btn--fill {
+  background: linear-gradient(135deg, #f38480 0%, #e56666 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.mini-btn--fill:hover {
+  background: linear-gradient(135deg, #ef7570 0%, #dc5858 100%);
 }
 
 .photo-editor-list {
