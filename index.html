@@ -149,6 +149,37 @@
       </div>
     </section>
 
+    <!-- BANNER DÂY ĐÈN TREO 5 ẢNH KỶ NIỆM PHÍA TRÊN BÓ HOA -->
+    <section class="photo-banner-section" id="photoBannerSection" aria-label="Banner treo ảnh kỷ niệm">
+      <div class="photo-banner-scroll">
+        <div class="photo-garland">
+          <!-- Dây treo cong & đèn led vàng ấm -->
+          <svg class="garland-string-svg" viewBox="0 0 960 76" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M 8,14 Q 480,74 952,14"
+              fill="none"
+              stroke="#c99c87"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+            <g class="fairy-lights">
+              <circle cx="88" cy="24" r="4.5" fill="#ffe184" />
+              <circle cx="195" cy="35" r="4" fill="#fff0b8" />
+              <circle cx="310" cy="42" r="4.5" fill="#ffd972" />
+              <circle cx="425" cy="46" r="4" fill="#fff0b8" />
+              <circle cx="535" cy="46" r="4.5" fill="#ffe184" />
+              <circle cx="650" cy="42" r="4" fill="#fff0b8" />
+              <circle cx="765" cy="35" r="4.5" fill="#ffd972" />
+              <circle cx="872" cy="24" r="4" fill="#fff0b8" />
+            </g>
+          </svg>
+
+          <!-- 5 khung ảnh Polaroid kẹp trên dây (sinh động từ config) -->
+          <div class="hanging-photos-row" id="hangingPhotosRow"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- BÓ HOA CHUYỂN ĐỘNG TRUNG TÂM -->
     <section class="bouquet-section" id="bouquetSection" aria-label="Bó hoa chúc mừng sinh nhật">
       <div class="bouquet-stage" id="bouquetStage">
@@ -192,6 +223,17 @@
       </div>
     </section>
   </main>
+
+  <!-- LIGHTBOX XEM ẢNH LỚN -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Đóng">✕</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-caption-wrap">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- BẢNG TÙY CHỈNH NHANH -->
   <div class="modal-backdrop hidden" id="customizerModal" role="dialog" aria-modal="true" aria-labelledby="customizerHeading">
@@ -258,7 +300,16 @@
         </div>
 
         <div class="form-section">
-          <h3>2. Bó hoa chúc mừng</h3>
+          <div class="form-section-head">
+            <h3>2. Banner treo ảnh (5 khung ảnh)</h3>
+            <button type="button" class="mini-btn" id="addBannerPhotoBtn">+ Thêm khung</button>
+          </div>
+          <p class="field-help">Chọn trực tiếp tối đa 5–7 tấm ảnh từ máy tính hoặc điện thoại để treo lên dây phía trên bó hoa.</p>
+          <div class="photo-editor-list" id="bannerPhotoEditorList"></div>
+        </div>
+
+        <div class="form-section">
+          <h3>3. Bó hoa chúc mừng</h3>
           <label class="field">
             <span>Tiêu đề dưới bó hoa</span>
             <input type="text" id="inputBouquetTitle" maxlength="90" />
@@ -277,7 +328,7 @@
         </div>
 
         <div class="form-section form-section--share">
-          <h3>3. Lưu &amp; gửi tặng bạn bè</h3>
+          <h3>4. Lưu &amp; gửi tặng bạn bè</h3>
           <p class="field-help">
             Bấm <strong>Áp dụng</strong> để lưu trên trình duyệt này, hoặc bấm <strong>Sao chép link gửi tặng</strong> để gửi trực tiếp cho bạn thân!
           </p>
