@@ -29,13 +29,10 @@ window.BIRTHDAY_CONFIG = {
   // Ngày sinh nhật mở khóa (chỉ dùng khi passcodeMode là "exact")
   birthdayPasscode: "28/12",
 
-  // Dòng tiêu đề nhỏ phía trên bánh kem
+  // Dòng lời chào dưới tiêu đề Chúc Mừng Sinh Nhật
   heroSubtitle: "Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!",
 
-  // Số lượng nến trên bánh kem (từ 3 đến 7 cây để bánh cân đối và đẹp nhất)
-  candleCount: 5,
-
-  // Bó hoa chuyển động phía dưới bánh kem
+  // Bó hoa chuyển động trung tâm
   bouquetImage: "images/bouquet.png",
   bouquetTitle: "Tặng cậu bó hoa xinh nhất hôm nay 💐",
   bouquetMessage:
