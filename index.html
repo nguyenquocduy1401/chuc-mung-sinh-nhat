@@ -3,84 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2c1520" />
   <title>Chúc Mừng Sinh Nhật ✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228c" />
+  <link rel="stylesheet" href="styles.css?v=20261228d" />
 </head>
 <body>
-  <!-- Lớp nền pháo hoa và kim tuyến toàn màn hình -->
+  <!-- Nền sao đêm & pháo hoa / sao băng toàn màn hình -->
+  <div class="night-stars" id="nightStars" aria-hidden="true"></div>
+  <div class="falling-petals" id="fallingPetals" aria-hidden="true"></div>
   <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
-  <!-- Các đốm sáng và hạt lấp lánh nhẹ nhàng ở nền -->
-  <div class="ambient-particles" id="ambientParticles" aria-hidden="true"></div>
+  <!-- Thanh điều khiển nổi + chấm tiến trình 7 chương -->
+  <header class="top-bar" aria-label="Điều khiển trang">
+    <nav class="chapter-dots hidden" id="chapterDots" aria-label="Tiến trình các chương"></nav>
 
-  <!-- Thanh điều khiển nổi ở góc trên -->
-  <header class="floating-controls" aria-label="Điều khiển nhanh">
-    <button
-      type="button"
-      class="pill-btn"
-      id="musicToggleBtn"
-      title="Bật hoặc tắt nhạc chúc mừng sinh nhật"
-      aria-pressed="false"
-    >
-      <span class="btn-icon" aria-hidden="true">🎵</span>
-      <span class="btn-label" id="musicBtnLabel">Bật nhạc</span>
-    </button>
+    <div class="floating-controls">
+      <button
+        type="button"
+        class="gold-pill"
+        id="musicToggleBtn"
+        title="Bật hoặc tắt nhạc hộp âm sinh nhật"
+        aria-pressed="false"
+      >
+        <span aria-hidden="true">🎵</span>
+        <span id="musicBtnLabel">Bật nhạc</span>
+      </button>
 
-    <button
-      type="button"
-      class="pill-btn"
-      id="fireworkBoostBtn"
-      title="Bắn thêm pháo hoa chúc mừng"
-    >
-      <span class="btn-icon" aria-hidden="true">🎆</span>
-      <span class="btn-label">Bắn pháo hoa</span>
-    </button>
+      <button
+        type="button"
+        class="gold-pill"
+        id="fireworkBoostBtn"
+        title="Bắn pháo hoa & sao băng"
+      >
+        <span aria-hidden="true">✨</span>
+        <span>Pháo hoa</span>
+      </button>
 
-    <button
-      type="button"
-      class="pill-btn pill-btn--soft"
-      id="openCustomizerBtn"
-      title="Đổi tên, tuổi, ngày mở khóa và bó hoa"
-    >
-      <span class="btn-icon" aria-hidden="true">✏️</span>
-      <span class="btn-label">Tùy chỉnh</span>
-    </button>
+      <button
+        type="button"
+        class="gold-pill gold-pill--accent"
+        id="openCustomizerBtn"
+        title="Tùy chỉnh tên, tuổi, ảnh, lời chúc và khóa ngày sinh"
+      >
+        <span aria-hidden="true">✏️</span>
+        <span>Tùy chỉnh</span>
+      </button>
+    </div>
   </header>
 
-  <!-- MÀN HÌNH MỞ ĐẦU: PHONG THƯ SINH NHẬT ẤM ÁP -->
-  <section class="intro-overlay" id="introOverlay" aria-label="Mở thiệp sinh nhật">
-    <div class="intro-card">
-      <div class="intro-badge">💌 Một bất ngờ nho nhỏ</div>
+  <!-- =========================================================
+       CHƯƠNG 1: MỞ KHÓA NGÀY SINH NHẬT & CUỘN SỐ TUỔI MỚI
+       ========================================================= -->
+  <section class="scene is-active" id="sceneUnlock" data-scene="0" aria-label="Mở thiệp sinh nhật">
+    <div class="unlock-card" id="unlockCard">
+      <span class="kicker">✦ MỘT MÓN QUÀ NHỎ DÀNH RIÊNG CHO CẬU ✦</span>
 
-      <div class="envelope-visual" id="envelopeVisual" role="button" tabindex="0" aria-label="Bấm để mở phong thư sinh nhật">
+      <div class="envelope-visual" id="envelopeVisual" role="button" tabindex="0" aria-label="Mở phong thư">
         <div class="envelope-back"></div>
         <div class="envelope-letter-peek">
-          <span>Happy Birthday!</span>
-          <small>💐 ✨ 💖</small>
+          <span>Happy Birthday</span>
+          <small>✦ 🎂 ✦</small>
         </div>
         <div class="envelope-front"></div>
         <div class="envelope-flap"></div>
-        <div class="wax-seal" aria-hidden="true">❤</div>
+        <div class="wax-seal" aria-hidden="true">✦</div>
       </div>
 
-      <h1 class="intro-title">
-        Gửi đến <span id="introRecipientName">Minh Anh</span>
+      <h1 class="editorial-title">
+        Gửi đến <span class="gold-text" id="introRecipientName">Minh Anh</span>
       </h1>
-      <p class="intro-subtitle">
-        Có một bó hoa thật xinh và màn pháo hoa chúc mừng dành riêng cho
+      <p class="soft-subtitle">
+        Có một ngọn nến nhỏ, bó hoa tươi và vài dòng nhắn gửi dành riêng cho
         <span id="introNickname">cậu bạn đáng yêu nhất hệ mặt trời</span>.
       </p>
 
-      <form class="intro-actions" id="introUnlockForm" novalidate>
+      <form class="unlock-form" id="introUnlockForm" novalidate>
         <div class="passcode-box" id="passcodeBox">
           <label class="passcode-label" for="birthdayPasscodeInput">
-            🔐 Nhập ngày sinh nhật để mở thiệp
+            🔐 Nhập ngày sinh nhật để mở món quà
           </label>
           <input
             type="text"
@@ -93,95 +99,231 @@
           <p class="passcode-error" id="passcodeError" role="alert" aria-live="polite"></p>
         </div>
 
-        <button type="submit" class="primary-btn" id="openCardBtn">
-          <span>Mở thiệp sinh nhật</span>
-          <span aria-hidden="true">💐</span>
+        <button type="submit" class="gold-cta" id="openCardBtn">
+          <span>Mở món quà sinh nhật</span>
+          <span aria-hidden="true">✨</span>
         </button>
+
         <label class="sound-opt">
           <input type="checkbox" id="startWithMusicCheck" checked />
-          <span>Phát nhạc hộp âm Happy Birthday nhẹ nhàng</span>
+          <span>Phát giai điệu hộp nhạc Happy Birthday êm dịu</span>
         </label>
-        <button type="button" class="link-btn intro-customize-link" id="introCustomizeBtn">
-          ✏️ Đổi ngày mở khóa &amp; nội dung
+
+        <button type="button" class="text-link-btn" id="introCustomizeBtn">
+          ✏️ Đổi tên, ảnh &amp; nội dung trước khi gửi
         </button>
       </form>
     </div>
+
+    <!-- Màn cuộn số tuổi mượt mà sau khi mở khóa -->
+    <div class="age-wheel-stage hidden" id="ageWheelStage" aria-live="polite">
+      <span class="kicker">CHÀO ĐÓN TUỔI MỚI CỦA <span id="wheelName">MINH ANH</span></span>
+      <div class="age-wheel-viewport">
+        <div class="age-wheel-track" id="ageWheelTrack"></div>
+      </div>
+      <p class="soft-subtitle" id="wheelDateNote">Ngày 28 / 12 thật rực rỡ ✨</p>
+    </div>
   </section>
 
-  <!-- NỘI DUNG CHÍNH TRANG WEB: TIÊU ĐỀ + BÓ HOA CHUYỂN ĐỘNG + PHÁO HOA -->
-  <main class="page-wrapper" id="mainContent">
-    <!-- Dây cờ trang trí pastel đung đưa trên đầu -->
-    <div class="bunting-bar" aria-hidden="true">
-      <svg viewBox="0 0 1200 110" preserveAspectRatio="none" class="bunting-svg">
-        <path d="M 0,12 Q 300,72 600,26 T 1200,14" fill="none" stroke="#DFB8A6" stroke-width="2.5" />
-        <g class="bunting-flags">
-          <polygon points="70,28 115,37 86,86" fill="#F9B5AC" />
-          <polygon points="150,43 196,49 168,96" fill="#FCE1A6" />
-          <polygon points="235,51 282,53 257,102" fill="#BFE6D7" />
-          <polygon points="325,51 372,48 349,98" fill="#F6C8D8" />
-          <polygon points="415,43 462,37 443,88" fill="#D8CCF5" />
-          <polygon points="505,32 552,27 532,78" fill="#F9B5AC" />
-          <polygon points="645,27 692,34 666,83" fill="#FCE1A6" />
-          <polygon points="735,40 782,47 755,95" fill="#BFE6D7" />
-          <polygon points="825,49 872,52 848,101" fill="#F6C8D8" />
-          <polygon points="915,50 962,46 941,96" fill="#D8CCF5" />
-          <polygon points="1005,40 1052,32 1033,83" fill="#F9B5AC" />
-          <polygon points="1095,25 1140,18 1122,68" fill="#FCE1A6" />
+  <!-- =========================================================
+       CHƯƠNG 2: BÁNH KEM ÁNH NẾN — NHẤN GIỮ HOẶC THỔI MICRO
+       ========================================================= -->
+  <section class="scene" id="sceneCake" data-scene="1" aria-label="Thổi nến bánh kem">
+    <!-- Dây cờ & đèn lồng ấm áp trên đầu -->
+    <div class="garland-top" aria-hidden="true">
+      <svg viewBox="0 0 1000 115" preserveAspectRatio="none" class="garland-top-svg">
+        <path d="M 0,10 Q 500,82 1000,10" fill="none" stroke="rgba(229,190,106,0.55)" stroke-width="2" />
+        <g>
+          <polygon points="95,22 140,29 112,74" fill="#d4898c" opacity="0.88" />
+          <polygon points="180,35 225,41 198,86" fill="#f0d9b8" opacity="0.9" />
+          <polygon points="270,45 316,49 292,94" fill="#c9a24b" opacity="0.82" />
+          <polygon points="365,51 412,53 389,98" fill="#e5b3ad" opacity="0.88" />
+          <polygon points="588,53 635,51 611,98" fill="#e5b3ad" opacity="0.88" />
+          <polygon points="684,49 730,45 708,94" fill="#c9a24b" opacity="0.82" />
+          <polygon points="775,41 820,35 802,86" fill="#f0d9b8" opacity="0.9" />
+          <polygon points="860,29 905,22 888,74" fill="#d4898c" opacity="0.88" />
+        </g>
+        <!-- Đèn lồng giấy phát sáng -->
+        <g class="lantern-lights">
+          <ellipse cx="155" cy="40" rx="11" ry="14" fill="#ffda8f" />
+          <ellipse cx="340" cy="60" rx="10" ry="13" fill="#ffe6b0" />
+          <ellipse cx="500" cy="65" rx="12" ry="15" fill="#ffd479" />
+          <ellipse cx="660" cy="60" rx="10" ry="13" fill="#ffe6b0" />
+          <ellipse cx="845" cy="40" rx="11" ry="14" fill="#ffda8f" />
         </g>
       </svg>
     </div>
 
-    <!-- TIÊU ĐỀ CHÚC MỪNG SINH NHẬT -->
-    <section class="hero-section" id="heroSection">
-      <div class="hero-header">
-        <div class="age-pill">
-          <span>✨ Chào tuổi <strong id="heroAge">20</strong></span>
-          <span class="dot">•</span>
-          <span id="heroDate">28 / 12</span>
-        </div>
-        <h1 class="hero-title">
-          Chúc Mừng Sinh Nhật,<br />
-          <span class="highlight-name" id="heroName">Minh Anh</span>!
-        </h1>
-        <p class="hero-subtitle" id="heroSubtitle">
-          Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!
-        </p>
-      </div>
-    </section>
+    <div class="cake-dim-layer" id="cakeDimLayer" aria-hidden="true"></div>
 
-    <!-- BANNER DÂY ĐÈN TREO 5 ẢNH KỶ NIỆM PHÍA TRÊN BÓ HOA -->
-    <section class="photo-banner-section" id="photoBannerSection" aria-label="Banner treo ảnh kỷ niệm">
-      <div class="photo-banner-scroll">
-        <div class="photo-garland">
-          <!-- Dây treo cong & đèn led vàng ấm -->
-          <svg class="garland-string-svg" viewBox="0 0 960 76" preserveAspectRatio="none" aria-hidden="true">
-            <path
-              d="M 8,14 Q 480,74 952,14"
-              fill="none"
-              stroke="#c99c87"
-              stroke-width="2.6"
-              stroke-linecap="round"
-            />
-            <g class="fairy-lights">
-              <circle cx="88" cy="24" r="4.5" fill="#ffe184" />
-              <circle cx="195" cy="35" r="4" fill="#fff0b8" />
-              <circle cx="310" cy="42" r="4.5" fill="#ffd972" />
-              <circle cx="425" cy="46" r="4" fill="#fff0b8" />
-              <circle cx="535" cy="46" r="4.5" fill="#ffe184" />
-              <circle cx="650" cy="42" r="4" fill="#fff0b8" />
-              <circle cx="765" cy="35" r="4.5" fill="#ffd972" />
-              <circle cx="872" cy="24" r="4" fill="#fff0b8" />
-            </g>
+    <div class="scene-inner cake-scene-wrap">
+      <span class="kicker" id="cakeKicker">CÓ MỘT MÓN QUÀ NHỎ DÀNH CHO CẬU</span>
+      <h2 class="editorial-title cake-heading">
+        Trước khi mở, hãy ước một điều rồi thổi nến nhé 🎂
+      </h2>
+
+      <!-- Chiếc bánh kem ánh vàng 2 tầng + cây nến nhấn giữ -->
+      <div class="candle-cake-stage" id="candleCakeStage">
+        <div class="candle-warm-halo" id="candleWarmHalo" aria-hidden="true"></div>
+
+        <!-- Vùng tương tác ngọn nến + vòng tròn tiến độ SVG -->
+        <button
+          type="button"
+          class="candle-hold-target"
+          id="candleHoldTarget"
+          aria-label="Nhấn và giữ ngọn nến cho đến khi tắt"
+        >
+          <svg class="hold-ring-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <circle class="hold-ring-bg" cx="55" cy="55" r="46" />
+            <circle class="hold-ring-progress" id="holdRingProgress" cx="55" cy="55" r="46" />
           </svg>
 
-          <!-- 5 khung ảnh Polaroid kẹp trên dây (sinh động từ config) -->
-          <div class="hanging-photos-row" id="hangingPhotosRow"></div>
+          <span class="ember-motes" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+
+          <span class="candle-flame-core" id="candleFlameCore"></span>
+          <span class="candle-smoke-puff s1" aria-hidden="true"></span>
+          <span class="candle-smoke-puff s2" aria-hidden="true"></span>
+        </button>
+
+        <!-- Thân nến sọc kem vàng cao thanh lịch -->
+        <div class="tall-candle" aria-hidden="true">
+          <span class="tall-candle-wick"></span>
+          <span class="tall-candle-body"></span>
+        </div>
+
+        <!-- Bánh kem 2 tầng tone kem-vàng-hồng rượu vang -->
+        <div class="velvet-cake" aria-hidden="true">
+          <div class="vcake-tier vcake-tier--top">
+            <div class="vcake-frosting">
+              <span class="vdrip d1"></span><span class="vdrip d2"></span>
+              <span class="vdrip d3"></span><span class="vdrip d4"></span>
+              <span class="vdrip d5"></span>
+            </div>
+            <div class="vcake-pearls"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="vcake-tier vcake-tier--bottom">
+            <div class="vcake-frosting vcake-frosting--bottom">
+              <span class="vdrip d1"></span><span class="vdrip d2"></span>
+              <span class="vdrip d3"></span><span class="vdrip d4"></span>
+              <span class="vdrip d5"></span><span class="vdrip d6"></span>
+              <span class="vdrip d7"></span>
+            </div>
+            <div class="vcake-ribbon">
+              <span class="vcake-age-badge" id="cakeAgeBadge">Tuổi 20 ✦</span>
+            </div>
+          </div>
+          <div class="vcake-stand">
+            <div class="vcake-plate"></div>
+            <div class="vcake-foot"></div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- BÓ HOA CHUYỂN ĐỘNG TRUNG TÂM -->
-    <section class="bouquet-section" id="bouquetSection" aria-label="Bó hoa chúc mừng sinh nhật">
+      <p class="candle-prompt" id="candlePrompt">
+        👆 Nhấn &amp; giữ ngọn nến cho đến khi tắt
+      </p>
+
+      <!-- Thanh đo hơi thổi micro (chỉ hiện khi bật micro) -->
+      <div class="mic-meter-box hidden" id="micMeterBox">
+        <div class="mic-meter-header">
+          <span>🎤 Đang lắng nghe hơi thổi... thổi nhẹ vào micro nhé!</span>
+          <button type="button" class="text-link-btn" id="stopMicBtn">Tắt mic</button>
+        </div>
+        <div class="mic-bar-track">
+          <div class="mic-bar-fill" id="micBarFill"></div>
+        </div>
+      </div>
+
+      <div class="cake-sub-actions">
+        <button type="button" class="gold-pill" id="micBlowBtn">
+          <span aria-hidden="true">🎤</span>
+          <span>Hoặc thổi bằng Micro</span>
+        </button>
+        <button type="button" class="text-link-btn" id="skipCakeBtn">Bỏ qua bước này →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHƯƠNG 3: KHOẢNG LẶNG THƠ MỘNG (BLACKOUT INTERLUDE)
+       ========================================================= -->
+  <section class="scene scene--blackout" id="sceneInterlude" data-scene="2" aria-label="Khoảng lặng lời nhắn">
+    <div class="interlude-wrap" id="interludeWrap" role="button" tabindex="0">
+      <p class="script-poetic" id="interludeLine1">Một năm nữa lại nhẹ nhàng đi qua...</p>
+      <p class="script-poetic script-poetic--gold" id="interludeLine2">
+        nhưng cậu không đi qua tuổi mới một mình đâu.
+      </p>
+      <span class="interlude-skip">Chạm nhẹ để tiếp tục ✦</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHƯƠNG 4: CHỌN MỘT ĐIỀU ƯỚC SINH NHẬT (4 THẺ GIẤY TREO)
+       ========================================================= -->
+  <section class="scene" id="sceneWishes" data-scene="3" aria-label="Chọn một điều ước">
+    <div class="scene-inner">
+      <span class="kicker">MỘT ĐIỀU ƯỚC</span>
+      <h2 class="editorial-title">
+        Bây giờ… chọn một điều ước cho ngày sinh nhật của cậu.
+      </h2>
+
+      <div class="wish-tags-grid" id="wishTagsGrid"></div>
+
+      <p class="wish-feedback" id="wishFeedback" aria-live="polite">
+        Điều ước cậu chọn sẽ được giữ lại để thả thành sao băng ở cuối thiệp ✨
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHƯƠNG 5: DÂY ĐÈN TREO 5 ẢNH & BÓ HOA HỒNG CHUYỂN ĐỘNG
+       ========================================================= -->
+  <section class="scene" id="sceneBouquet" data-scene="4" aria-label="Dây ảnh kỷ niệm và bó hoa chuyển động">
+    <div class="scene-inner scene-inner--wide">
+      <div class="hero-badge-row">
+        <span class="kicker">CHÚC MỪNG SINH NHẬT</span>
+        <span class="date-chip">✨ Tuổi <strong id="heroAge">20</strong> • <span id="heroDate">28 / 12</span></span>
+      </div>
+
+      <h1 class="editorial-title editorial-title--hero">
+        Chúc Mừng Sinh Nhật, <span class="gold-text" id="heroName">Minh Anh</span>.
+      </h1>
+      <p class="soft-subtitle" id="heroSubtitle">
+        Hôm nay là ngày thật đặc biệt — ngày cậu nhất định phải được dịu dàng và ăn mừng.
+      </p>
+
+      <!-- BANNER DÂY ĐÈN VÀNG TREO 5 ẢNH POLAROID -->
+      <div class="photo-banner-wrap">
+        <div class="photo-banner-scroll">
+          <div class="photo-garland">
+            <svg class="garland-string-svg" viewBox="0 0 960 76" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 8,14 Q 480,74 952,14"
+                fill="none"
+                stroke="rgba(229, 190, 106, 0.72)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+              <g class="fairy-lights">
+                <circle cx="88" cy="24" r="4.5" fill="#ffe494" />
+                <circle cx="195" cy="35" r="4" fill="#fff2c2" />
+                <circle cx="310" cy="42" r="4.5" fill="#ffd972" />
+                <circle cx="425" cy="46" r="4" fill="#fff2c2" />
+                <circle cx="535" cy="46" r="4.5" fill="#ffe494" />
+                <circle cx="650" cy="42" r="4" fill="#fff2c2" />
+                <circle cx="765" cy="35" r="4.5" fill="#ffd972" />
+                <circle cx="872" cy="24" r="4" fill="#fff2c2" />
+              </g>
+            </svg>
+            <div class="hanging-photos-row" id="hangingPhotosRow"></div>
+          </div>
+        </div>
+        <p class="tiny-hint">Chạm vào từng tấm ảnh để phóng to xem kỷ niệm ♡</p>
+      </div>
+
+      <!-- BÓ HOA CHUYỂN ĐỘNG DƯỚI ÁNH ĐÈN VÀNG -->
       <div class="bouquet-stage" id="bouquetStage">
         <div class="bouquet-aura" aria-hidden="true"></div>
         <div class="bouquet-petals" id="bouquetPetals" aria-hidden="true"></div>
@@ -190,7 +332,7 @@
           type="button"
           class="bouquet-interactive"
           id="bouquetInteractive"
-          aria-label="Chạm vào bó hoa để tung cánh hoa và bắn pháo hoa chúc mừng"
+          aria-label="Chạm vào bó hoa để tung cánh hoa chúc mừng"
         >
           <span class="bouquet-parallax" id="bouquetParallax">
             <span class="bouquet-motion">
@@ -206,52 +348,169 @@
 
         <div class="bouquet-ground-shadow" aria-hidden="true"></div>
 
-        <div class="bouquet-caption-box">
-          <h2 class="bouquet-title" id="bouquetTitle">Tặng cậu bó hoa xinh nhất hôm nay 💐</h2>
-          <p class="bouquet-message" id="bouquetMessage">
-            Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!
-          </p>
-          <div class="bouquet-actions">
-            <button type="button" class="heart-burst-btn" id="acceptBouquetBtn">
-              <span aria-hidden="true">🌸</span>
-              <span>Chạm nhận hoa &amp; tung cánh hoa</span>
-              <span class="hug-count" id="flowerCount">0</span>
-            </button>
-          </div>
-          <p class="tap-hint">Chạm vào bó hoa hoặc bất kỳ đâu trên màn hình để bắn thêm pháo hoa nha ✨</p>
+        <h3 class="script-title" id="bouquetTitle">Tặng cậu bó hoa xinh nhất hôm nay 💐</h3>
+        <p class="soft-subtitle" id="bouquetMessage">
+          Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!
+        </p>
+
+        <div class="scene-nav-row">
+          <button type="button" class="gold-pill" id="acceptBouquetBtn">
+            <span aria-hidden="true">🌸</span>
+            <span>Tung cánh hoa</span>
+            <span class="count-badge" id="flowerCount">0</span>
+          </button>
+
+          <button type="button" class="gold-cta" id="goToLetterBtn">
+            <span>Có một lá thư dành cho cậu</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <!-- LIGHTBOX XEM ẢNH LỚN -->
-  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
+  <!-- =========================================================
+       CHƯƠNG 6: LÁ THƯ TAY ĐÁNH MÁY TỪNG CHỮ + ẢNH DÁN GÓC
+       ========================================================= -->
+  <section class="scene" id="sceneLetter" data-scene="5" aria-label="Lá thư tay chúc mừng sinh nhật">
+    <div class="scene-inner">
+      <span class="kicker">LÁ THƯ NHỎ</span>
+
+      <article class="deckle-letter" id="deckleLetter" title="Chạm vào thư để hiện toàn bộ ngay">
+        <!-- Ảnh Polaroid nhỏ dán bằng băng dính mờ ở góc phải trên -->
+        <div class="letter-polaroid" id="letterPolaroid">
+          <span class="letter-tape" aria-hidden="true"></span>
+          <div class="letter-polaroid-img" id="letterPolaroidImg"></div>
+        </div>
+
+        <p class="letter-date-top" id="letterDateTop">Ngày 28 / 12</p>
+        <h3 class="letter-salutation" id="letterTitle">Gửi cậu,</h3>
+
+        <div class="letter-typed-body" id="letterTypedBody" aria-live="polite"></div>
+
+        <p class="letter-signature hidden" id="letterSignature">— Tớ</p>
+      </article>
+
+      <p class="tiny-hint" id="letterSkipHint">Chạm vào tờ thư nếu cậu muốn hiện toàn bộ ngay ✦</p>
+
+      <!-- Thiệp khung vàng tổng kết + nút gửi sao băng -->
+      <div class="gold-summary-card hidden" id="goldSummaryCard">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <span class="kicker">DÀNH CHO CẬU</span>
+        <h3 class="editorial-title editorial-title--sm">
+          Chúc Mừng Sinh Nhật, <span class="gold-text" id="summaryName">Minh Anh</span>
+        </h3>
+        <p class="summary-from">từ <span id="summarySender">Tớ</span></p>
+        <div class="gold-divider" aria-hidden="true"></div>
+        <p class="soft-subtitle">
+          Mong điều ước <strong class="gold-text" id="summaryWishInline">“Hạnh phúc hơn”</strong>
+          sẽ thật sự tìm được đường đến với cậu trong năm nay.
+        </p>
+
+        <div class="scene-nav-row">
+          <button type="button" class="gold-cta" id="goToSkyBtn">
+            <span>Gửi điều ước lên trời</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+          <button type="button" class="text-link-btn" id="backToBouquetFromLetter">
+            ← Xem lại bó hoa &amp; ảnh
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHƯƠNG 7: BẦU TRỜI SAO BĂNG & PHÁO HOA ĐÊM
+       ========================================================= -->
+  <section class="scene scene--sky" id="sceneSky" data-scene="6" aria-label="Bầu trời sao băng">
+    <div class="meteor-layer" id="meteorLayer" aria-hidden="true"></div>
+
+    <div class="scene-inner sky-inner">
+      <span class="kicker">GỬI LÊN TRỜI</span>
+      <h2 class="editorial-title">Biến điều ước thành sao băng</h2>
+
+      <div class="wish-star-launcher" id="wishStarLauncher">
+        <button
+          type="button"
+          class="launch-star-btn"
+          id="launchStarBtn"
+          aria-label="Chạm vào ngôi sao để gửi điều ước lên bầu trời đêm"
+        >
+          <span class="launch-star-glow" aria-hidden="true"></span>
+          <span class="launch-star-glyph" aria-hidden="true">✦</span>
+        </button>
+
+        <p class="chosen-wish-quote" id="skyWishQuote">“Hạnh phúc hơn”</p>
+        <p class="soft-subtitle" id="skyPromptText">
+          Chạm vào ngôi sao ✦ để gửi điều ước của cậu lên bầu trời đêm.
+        </p>
+      </div>
+
+      <div class="sky-sent-box hidden" id="skySentBox">
+        <p class="chosen-wish-quote" id="skySentWishQuote">“Hạnh phúc hơn”</p>
+        <h3 class="editorial-title editorial-title--sm">Điều ước đã được gửi đi ✨</h3>
+        <p class="soft-subtitle">
+          Người ta nói điều ước theo sao băng sớm muộn cũng thành hiện thực. Từ đêm nay, sẽ luôn có một ngôi sao giữ lời ước ấy giúp cậu.
+        </p>
+        <p class="tiny-hint">Chạm vào bất kỳ đâu trên bầu trời để thả thêm sao băng &amp; pháo hoa nhé ✧</p>
+
+        <div class="scene-nav-row">
+          <button type="button" class="gold-cta" id="skyBackToBouquetBtn">
+            <span>Quay lại bó hoa &amp; ảnh</span>
+          </button>
+          <button type="button" class="text-link-btn" id="restartJourneyBtn">
+            Bắt đầu lại từ đầu
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LIGHTBOX KEN BURNS XEM ẢNH KỶ NIỆM (KHÔNG LỘ CHỮ NỀN)
+       ========================================================= -->
+  <div class="modal-backdrop modal-backdrop--opaque hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
     <div class="lightbox-card">
       <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Đóng">✕</button>
-      <div class="lightbox-media" id="lightboxMedia"></div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-arrow lightbox-arrow--prev" id="lightboxPrevBtn" aria-label="Ảnh trước">‹</button>
+        <div class="lightbox-media" id="lightboxMedia"></div>
+        <button type="button" class="lightbox-arrow lightbox-arrow--next" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">›</button>
+      </div>
+
       <div class="lightbox-caption-wrap">
         <p class="lightbox-caption" id="lightboxCaption"></p>
+        <div class="lightbox-dots" id="lightboxDots"></div>
+        <p class="tiny-hint">Chạm nút mũi tên để chuyển ảnh hoặc bấm bên ngoài để đóng</p>
       </div>
     </div>
   </div>
 
-  <!-- BẢNG TÙY CHỈNH NHANH -->
+  <!-- =========================================================
+       BẢNG TÙY CHỈNH NHANH (TÊN, TUỔI, KHÓA, 5 ẢNH, BÓ HOA, THƯ)
+       ========================================================= -->
   <div class="modal-backdrop hidden" id="customizerModal" role="dialog" aria-modal="true" aria-labelledby="customizerHeading">
     <div class="customizer-drawer">
       <div class="customizer-header">
         <div>
           <h2 id="customizerHeading">✏️ Tùy chỉnh thiệp sinh nhật</h2>
-          <p>Đổi tên, tuổi, ngày mở khóa và lời nhắn bên bó hoa ngay tại đây!</p>
+          <p>Đổi tên, tuổi, ngày mở khóa, 5 ảnh treo dây, bó hoa và lá thư tay ngay tại đây!</p>
         </div>
-        <button type="button" class="modal-close-btn" id="closeCustomizerBtn" aria-label="Đóng bảng tùy chỉnh">✕</button>
+        <button type="button" class="modal-close-btn" id="closeCustomizerBtn" aria-label="Đóng">✕</button>
       </div>
 
       <form class="customizer-form" id="customizerForm">
         <div class="form-section">
-          <h3>1. Thông tin người nhận</h3>
+          <h3>1. Thông tin &amp; Khóa ngày sinh nhật</h3>
           <div class="form-row-2">
             <label class="field">
-              <span>Tên bạn thân *</span>
+              <span>Tên người nhận *</span>
               <input type="text" id="inputRecipientName" maxlength="40" required />
             </label>
             <label class="field">
@@ -265,18 +524,25 @@
               <input type="text" id="inputNickname" maxlength="60" />
             </label>
             <label class="field">
+              <span>Tên người gửi</span>
+              <input type="text" id="inputSenderName" maxlength="40" />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">
               <span>Ngày sinh nhật hiển thị</span>
               <input type="text" id="inputDate" maxlength="30" placeholder="VD: 28 / 12" />
             </label>
+            <label class="field">
+              <span>Lời chào dưới tiêu đề</span>
+              <input type="text" id="inputHeroSubtitle" maxlength="160" />
+            </label>
           </div>
-          <label class="field">
-            <span>Lời chào dưới tiêu đề</span>
-            <input type="text" id="inputHeroSubtitle" maxlength="140" />
-          </label>
+
           <div class="passcode-config-box">
             <label class="checkbox-field">
               <input type="checkbox" id="inputRequirePasscode" checked />
-              <span>🔐 Hiện ô nhập ngày sinh nhật trước khi mở thiệp</span>
+              <span>🔐 Hiện ô nhập ngày sinh nhật trước khi mở quà</span>
             </label>
             <div id="passcodeSettingsGroup">
               <label class="field">
@@ -288,12 +554,7 @@
               </label>
               <label class="field" id="passcodeSettingField">
                 <span>Ngày sinh nhật bắt buộc (VD: 28/12 hoặc 28/12/2006)</span>
-                <input
-                  type="text"
-                  id="inputBirthdayPasscode"
-                  maxlength="20"
-                  placeholder="VD: 28/12 hoặc 28/12/2006"
-                />
+                <input type="text" id="inputBirthdayPasscode" maxlength="20" placeholder="VD: 28/12" />
               </label>
             </div>
           </div>
@@ -301,7 +562,7 @@
 
         <div class="form-section">
           <div class="form-section-head">
-            <h3>2. Banner treo ảnh (5 khung ảnh)</h3>
+            <h3>2. Banner dây đèn treo 5 ảnh</h3>
             <div class="form-head-actions">
               <label class="mini-btn mini-btn--fill">
                 <span>📷 Chọn nhiều ảnh</span>
@@ -310,33 +571,41 @@
               <button type="button" class="mini-btn" id="addBannerPhotoBtn">+ Thêm khung</button>
             </div>
           </div>
-          <p class="field-help">Chọn nhanh nhiều ảnh cùng lúc hoặc chọn từng khung bên dưới (tối đa 7 khung).</p>
+          <p class="field-help">Chọn nhanh nhiều ảnh cùng lúc hoặc chọn từng khung (tối đa 7 khung ảnh).</p>
           <div class="photo-editor-list" id="bannerPhotoEditorList"></div>
         </div>
 
         <div class="form-section">
-          <h3>3. Bó hoa chúc mừng</h3>
+          <h3>3. Bó hoa chuyển động &amp; Lá thư tay</h3>
           <label class="field">
             <span>Tiêu đề dưới bó hoa</span>
             <input type="text" id="inputBouquetTitle" maxlength="90" />
           </label>
           <label class="field">
             <span>Lời chúc ngắn bên bó hoa</span>
-            <textarea id="inputBouquetMessage" rows="3" placeholder="Viết lời chúc ngọt ngào..."></textarea>
+            <input type="text" id="inputBouquetMessage" maxlength="180" />
           </label>
           <div class="bouquet-upload-row">
             <label class="upload-label">
-              <span>💐 Đổi ảnh bó hoa khác (tùy chọn)</span>
+              <span>💐 Đổi ảnh bó hoa khác</span>
               <input type="file" id="inputBouquetFile" accept="image/*" />
             </label>
             <button type="button" class="remove-memory-btn" id="resetBouquetImgBtn">Dùng lại bó hoa gốc</button>
           </div>
+          <label class="field" style="margin-top: 12px;">
+            <span>Lời mở đầu lá thư</span>
+            <input type="text" id="inputLetterTitle" maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Nội dung lá thư tay (tự đánh máy từng chữ)</span>
+            <textarea id="inputLetterBody" rows="5" placeholder="Viết lời chúc thật ấm áp..."></textarea>
+          </label>
         </div>
 
         <div class="form-section form-section--share">
           <h3>4. Lưu &amp; gửi tặng bạn bè</h3>
           <p class="field-help">
-            Bấm <strong>Áp dụng</strong> để lưu trên trình duyệt này, hoặc bấm <strong>Sao chép link gửi tặng</strong> để gửi trực tiếp cho bạn thân!
+            Bấm <strong>Lưu &amp; Áp dụng</strong> để cập nhật ngay, hoặc bấm <strong>Sao chép link gửi tặng</strong> để gửi bạn thân!
           </p>
           <div class="share-tools">
             <button type="button" class="secondary-btn" id="downloadConfigBtn">💾 Tải file config.js</button>
@@ -347,16 +616,15 @@
 
         <div class="customizer-footer">
           <button type="button" class="ghost-btn" id="resetDefaultBtn">Khôi phục mẫu gốc</button>
-          <button type="submit" class="primary-btn">Lưu &amp; Áp dụng ✨</button>
+          <button type="submit" class="gold-cta">Lưu &amp; Áp dụng ✨</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Scripts nạp theo thứ tự (kèm mã phiên bản tránh trình duyệt lưu cache cũ) -->
-  <script src="config.js?v=20261228c"></script>
-  <script src="audio.js?v=20261228c"></script>
-  <script src="fireworks.js?v=20261228c"></script>
-  <script src="app.js?v=20261228c"></script>
+  <script src="config.js?v=20261228d"></script>
+  <script src="audio.js?v=20261228d"></script>
+  <script src="fireworks.js?v=20261228d"></script>
+  <script src="app.js?v=20261228d"></script>
 </body>
 </html>
