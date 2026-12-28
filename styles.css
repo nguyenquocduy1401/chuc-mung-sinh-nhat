@@ -1408,158 +1408,121 @@ body.modal-open {
   color: var(--gold-pale);
 }
 
-.photo-banner-wrap {
-  width: 100%;
-  margin: 22px 0 6px;
-}
+/* ============================================================
+   TRÁI TIM GHÉP 69 Ô ẢNH KỶ NIỆM (SPIRAL-IN HEART MOSAIC)
+   ============================================================ */
 
-.photo-banner-scroll {
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: visible;
-  padding: 6px 6px 16px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(217, 178, 96, 0.45) transparent;
-}
-
-.photo-garland {
+.heart-mosaic-wrap {
   position: relative;
   width: 100%;
-  min-width: 780px;
-  max-width: 960px;
-  margin: 0 auto;
-  padding-top: 20px;
-}
-
-.garland-string-svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 68px;
-  pointer-events: none;
-  z-index: 2;
-  overflow: visible;
-}
-
-.fairy-lights circle {
-  filter: drop-shadow(0 0 8px rgba(255, 212, 102, 0.95));
-  animation: fairyGlow 2.4s ease-in-out infinite alternate;
-}
-
-.fairy-lights circle:nth-child(2n) { animation-delay: -1.1s; }
-.fairy-lights circle:nth-child(3n) { animation-duration: 3s; }
-
-@keyframes fairyGlow {
-  0% { opacity: 0.48; }
-  100% { opacity: 1; }
-}
-
-.hanging-photos-row {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 0 22px;
-}
-
-.hanging-photo {
-  position: relative;
-  flex: 1 1 0;
-  max-width: 166px;
-  margin-top: var(--drop, 12px);
-  border: 1px solid rgba(235, 206, 160, 0.75);
-  background: #fbf4e8;
-  padding: 8px 8px 11px;
-  border-radius: 7px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
-  cursor: pointer;
-  text-align: center;
-  transform-origin: top center;
-  animation: photoSway var(--sway-dur, 4.8s) ease-in-out infinite;
-  animation-delay: var(--sway-delay, 0s);
-  transition: box-shadow 0.25s ease;
-  outline: none;
-}
-
-.hanging-photo:hover,
-.hanging-photo:focus-visible {
-  animation-play-state: paused;
-  transform: rotate(0deg) translateY(-4px) scale(1.06);
-  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.52), 0 0 22px rgba(255, 217, 142, 0.34);
-  z-index: 12;
-}
-
-.photo-clip {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 24px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #e7c07b 0%, #b7853e 100%);
-  border: 1px solid rgba(90, 56, 22, 0.45);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
-  z-index: 4;
-}
-
-.photo-clip::after {
-  content: "";
-  position: absolute;
-  top: 9px;
-  left: 2px;
-  right: 2px;
-  height: 2px;
-  background: rgba(68, 38, 16, 0.45);
-}
-
-@keyframes photoSway {
-  0%, 100% { transform: rotate(var(--base-rot, -3deg)); }
-  50% { transform: rotate(var(--alt-rot, 3deg)); }
-}
-
-.hanging-photo__frame {
-  width: 100%;
-  aspect-ratio: 4 / 4.2;
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--slot-bg, linear-gradient(135deg, #4b2334, #321623));
+  margin: 26px auto 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
 }
 
-.hanging-photo__frame img {
+.heart-mosaic-glow {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(470px, 92vw);
+  height: min(420px, 82vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 198, 138, 0.34) 0%,
+    rgba(235, 136, 158, 0.16) 46%,
+    transparent 74%
+  );
+  pointer-events: none;
+  animation: bouquetAuraPulse 4.6s ease-in-out infinite;
+}
+
+.heart-mosaic-grid {
+  position: relative;
+  z-index: 3;
+  width: min(480px, 94vw);
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: clamp(3px, 0.9vw, 6px);
+  padding: 6px;
+}
+
+.heart-cell-empty {
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+}
+
+.heart-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 1px solid rgba(255, 224, 162, 0.45);
+  border-radius: clamp(4px, 1vw, 7px);
+  overflow: hidden;
+  background: var(--tile-bg, linear-gradient(135deg, #562739, #351624));
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  outline: none;
+}
+
+.heart-mosaic-grid.is-animating .heart-tile {
+  opacity: 0;
+  animation: tileSpiralIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms) forwards;
+}
+
+@keyframes tileSpiralIn {
+  0% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -30px)) rotate(var(--trot, -18deg)) scale(0.35);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.heart-tile:hover,
+.heart-tile:focus-visible {
+  transform: scale(1.22);
+  border-color: var(--gold-bright);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.56), 0 0 16px rgba(255, 217, 142, 0.58);
+  z-index: 15;
+}
+
+.heart-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.photo-placeholder-icon {
-  font-size: 1.6rem;
-}
-
-.photo-placeholder-hint {
-  font-size: 0.68rem;
-  font-weight: 600;
+.heart-tile-art {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(0.78rem, 2.2vw, 1.15rem);
   color: var(--gold-pale);
-  padding: 0 8px;
+  text-shadow: 0 0 8px rgba(255, 214, 126, 0.5);
 }
 
-.hanging-photo__caption {
-  margin: 7px 0 0;
-  font-family: var(--font-script);
-  font-size: 1.08rem;
-  color: var(--ink-letter);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.heart-mosaic-hint {
+  position: relative;
+  z-index: 3;
+  margin: 14px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  letter-spacing: 0.03em;
+  color: var(--cream-soft);
+}
+
+.heart-upload-prompt {
+  position: relative;
+  z-index: 4;
+  margin-top: 12px;
 }
 
 /* Sân khấu bó hoa hồng chuyển động trên nền nhung ánh vàng */
