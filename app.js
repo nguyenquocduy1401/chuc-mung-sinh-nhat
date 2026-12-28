@@ -42,8 +42,8 @@
     "Sao băng"
   ];
 
-  let activeConfig = loadInitialConfig();
   let isGiftMode = false;
+  let activeConfig = loadInitialConfig();
   let currentSceneIndex = 0;
   let hasUnlocked = false;
   let selectedWish = (activeConfig.wishOptions && activeConfig.wishOptions[0]) || FALLBACK_WISHES[0];
@@ -247,23 +247,34 @@
   function loadInitialConfig() {
     let merged = deepClone(DEFAULT_CONFIG);
 
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // Nếu bản lưu cũ chỉ chứa các khung ảnh trống thì vẫn ưu tiên dùng bộ ảnh thật mới trong config.js
-        const savedHasRealPhotos =
-          Array.isArray(parsed.bannerPhotos) &&
-          parsed.bannerPhotos.some((p) => p && p.image && p.image.trim());
-        const defaultHasRealPhotos =
-          Array.isArray(DEFAULT_CONFIG.bannerPhotos) &&
-          DEFAULT_CONFIG.bannerPhotos.some((p) => p && p.image && p.image.trim());
-        if (!savedHasRealPhotos && defaultHasRealPhotos) {
-          delete parsed.bannerPhotos;
+    // Chế độ chỉ xem (quét QR ?view=1 hoặc link gửi tặng #gift=...) -> khóa hoàn toàn mọi chỉnh sửa
+    const params = new URLSearchParams(window.location.search || "");
+    const viewOnlyParam =
+      params.get("view") === "1" ||
+      params.get("mode") === "gift" ||
+      params.get("readonly") === "1";
+
+    if (viewOnlyParam) {
+      isGiftMode = true;
+    } else {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          // Nếu bản lưu cũ chỉ chứa các khung ảnh trống thì vẫn ưu tiên dùng bộ ảnh thật mới trong config.js
+          const savedHasRealPhotos =
+            Array.isArray(parsed.bannerPhotos) &&
+            parsed.bannerPhotos.some((p) => p && p.image && p.image.trim());
+          const defaultHasRealPhotos =
+            Array.isArray(DEFAULT_CONFIG.bannerPhotos) &&
+            DEFAULT_CONFIG.bannerPhotos.some((p) => p && p.image && p.image.trim());
+          if (!savedHasRealPhotos && defaultHasRealPhotos) {
+            delete parsed.bannerPhotos;
+          }
+          merged = { ...merged, ...parsed };
         }
-        merged = { ...merged, ...parsed };
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
 
     const hash = window.location.hash || "";
     if (hash.startsWith("#gift=")) {
@@ -401,6 +412,8 @@
     if (isGiftMode) {
       els.openCustomizerBtn.classList.add("hidden");
       els.introCustomizeBtn.classList.add("hidden");
+      if (els.heartAddPhotosBtn) els.heartAddPhotosBtn.classList.add("hidden");
+      els.customizerModal.classList.add("hidden");
     } else {
       els.openCustomizerBtn.classList.remove("hidden");
       els.introCustomizeBtn.classList.remove("hidden");
@@ -1342,6 +1355,7 @@
      ============================================================ */
 
   function openCustomizer() {
+    if (isGiftMode) return;
     els.inputRecipientName.value = activeConfig.recipientName || "";
     els.inputAge.value = activeConfig.age || 20;
     els.inputNickname.value = activeConfig.nickname || "";
