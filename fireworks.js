@@ -4,13 +4,13 @@
 
 (function () {
   const PASTEL_PALETTE = [
-    "#f27478", // san hô hồng
-    "#f9b572", // đào mật ong
-    "#ffd966", // vàng nắng
-    "#82d9be", // bạc hà
-    "#c1a8f5", // oải hương
-    "#f79ec2", // hồng phấn
-    "#fff2d6"  // kem sáng
+    "#ffe9a8", // vàng ánh nến
+    "#ffd17a", // vàng mật ong
+    "#f7a6bd", // hồng phấn nhung
+    "#f5988c", // san hô ấm
+    "#fff6e0", // kem sáng
+    "#d8bcf7", // tím nhạt ánh trăng
+    "#f2b880"  // hổ phách dịu
   ];
 
   const prefersReducedMotion =
