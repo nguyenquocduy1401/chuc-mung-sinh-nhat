@@ -1,6 +1,8 @@
 /**
- * BỘ TỔNG HỢP ÂM THANH SINH NHẬT (WEB AUDIO API)
- * Không cần file MP3 ngoài — hoạt động hoàn toàn offline.
+ * BỘ ÂM THANH SINH NHẬT ĐA THIẾT BỊ (HTML5 AUDIO + WEB AUDIO API)
+ * - Nhạc nền chạy bằng thẻ <audio> phát file WAV hộp nhạc (chạy mượt trên iPhone
+ *   kể cả khi bật nút gạt im lặng, trong Zalo / Messenger / Safari / Android).
+ * - Hiệu ứng âm thanh (quẹt diêm, thổi nến, pháo hoa, chuông) dùng Web Audio API.
  */
 
 (function () {
@@ -20,8 +22,7 @@
     A5: 880.0
   };
 
-  // Giai điệu "Happy Birthday to You" giọng Fa trưởng (ấm áp kiểu hộp nhạc)
-  // [nốt giai điệu, nốt đệm bass (tùy chọn), độ dài tính theo phách]
+  // Dự phòng tổng hợp giai điệu nếu file WAV không tải được
   const MELODY = [
     ["C4", null, 0.75],
     ["C4", null, 0.25],
@@ -29,14 +30,12 @@
     ["C4", "A4", 1.0],
     ["F4", "C4", 1.0],
     ["E4", "C4", 2.0],
-
     ["C4", null, 0.75],
     ["C4", null, 0.25],
     ["D4", "G4", 1.0],
     ["C4", "Bb4", 1.0],
     ["G4", "C4", 1.0],
     ["F4", "A4", 2.0],
-
     ["C4", null, 0.75],
     ["C4", null, 0.25],
     ["C5", "F4", 1.0],
@@ -44,7 +43,6 @@
     ["F4", "A4", 1.0],
     ["E4", "G4", 1.0],
     ["D4", "Bb4", 1.5],
-
     ["Bb4", null, 0.75],
     ["Bb4", null, 0.25],
     ["A4", "F4", 1.0],
@@ -54,15 +52,83 @@
   ];
 
   let ctx = null;
+  let audioEl = null;
+  let htmlAudioFailed = false;
   let playing = false;
+  let userWantedMusic = false;
+  let pendingRetryOnGesture = false;
   let loopTimer = null;
   let stepIndex = 0;
+  let stateListeners = [];
+
+  function setPlaybackAudioSession() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+        navigator.audioSession.type = "playback";
+      }
+    } catch (_) {}
+  }
+
+  function notifyState() {
+    stateListeners.forEach((fn) => {
+      try {
+        fn(playing);
+      } catch (_) {}
+    });
+  }
+
+  function onChange(cb) {
+    if (typeof cb === "function") {
+      stateListeners.push(cb);
+    }
+  }
+
+  function getAudioElement() {
+    if (!audioEl) {
+      audioEl = document.getElementById("bgMusicAudio");
+      if (!audioEl) {
+        audioEl = document.createElement("audio");
+        audioEl.id = "bgMusicAudio";
+        audioEl.src = "audio/happy-birthday.wav";
+        audioEl.loop = true;
+        audioEl.preload = "auto";
+        audioEl.setAttribute("playsinline", "");
+        audioEl.setAttribute("webkit-playsinline", "");
+        document.body.appendChild(audioEl);
+      }
+      audioEl.loop = true;
+      audioEl.volume = 0.92;
+      audioEl.addEventListener("error", () => {
+        htmlAudioFailed = true;
+        if (userWantedMusic && !loopTimer) {
+          startSynthFallback();
+        }
+      });
+      audioEl.addEventListener("play", () => {
+        playing = true;
+        pendingRetryOnGesture = false;
+        notifyState();
+      });
+      audioEl.addEventListener("pause", () => {
+        if (!document.hidden && !loopTimer) {
+          playing = false;
+          notifyState();
+        }
+      });
+    }
+    return audioEl;
+  }
 
   function ensureContext() {
+    setPlaybackAudioSession();
     if (!ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
-      ctx = new AudioCtx();
+      try {
+        ctx = new AudioCtx();
+      } catch (_) {
+        return null;
+      }
     }
     if (ctx.state === "suspended") {
       ctx.resume().catch(() => {});
@@ -70,7 +136,64 @@
     return ctx;
   }
 
-  function playMusicBoxNote(freq, startTime, duration, volume = 0.14) {
+  // Mở khóa Web Audio & iOS audio session ngay ở lần chạm đầu tiên
+  function unlock() {
+    setPlaybackAudioSession();
+    const audioCtx = ensureContext();
+    if (audioCtx) {
+      try {
+        const silent = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = silent;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch (_) {}
+    }
+
+    // Nếu trước đó người dùng đã bật nhạc nhưng trình duyệt chặn lần đầu -> thử phát ngay trong thao tác chạm này
+    if (pendingRetryOnGesture && userWantedMusic) {
+      pendingRetryOnGesture = false;
+      startMusic();
+    }
+  }
+
+  // Gắn lắng nghe toàn cục để mở khóa âm thanh iOS / Zalo ngay cú chạm đầu tiên
+  function attachMobileUnlock() {
+    const handler = () => {
+      unlock();
+      if (!pendingRetryOnGesture) {
+        document.removeEventListener("touchstart", handler, true);
+        document.removeEventListener("pointerdown", handler, true);
+        document.removeEventListener("click", handler, true);
+      }
+    };
+    document.addEventListener("touchstart", handler, { capture: true, passive: true });
+    document.addEventListener("pointerdown", handler, { capture: true, passive: true });
+    document.addEventListener("click", handler, { capture: true, passive: true });
+
+    // Khi ẩn app Zalo / Safari thì tạm dừng nhạc, quay lại sẽ tự phát tiếp nếu đang bật
+    document.addEventListener("visibilitychange", () => {
+      if (!audioEl) return;
+      if (document.hidden) {
+        if (playing) {
+          try {
+            audioEl.pause();
+          } catch (_) {}
+          stopSynthFallback();
+        }
+      } else if (userWantedMusic && playing) {
+        if (!htmlAudioFailed) {
+          audioEl.play().catch(() => {
+            pendingRetryOnGesture = true;
+          });
+        } else if (!loopTimer) {
+          startSynthFallback();
+        }
+      }
+    });
+  }
+
+  function playMusicBoxNote(freq, startTime, duration, volume = 0.22) {
     const audioCtx = ensureContext();
     if (!audioCtx || !freq) return;
 
@@ -81,12 +204,11 @@
     osc1.type = "sine";
     osc1.frequency.setValueAtTime(freq, startTime);
 
-    // Hài âm nhẹ ở quãng 8 trên để tạo cảm giác hộp nhạc trong trẻo
     osc2.type = "triangle";
     osc2.frequency.setValueAtTime(freq * 2, startTime);
 
     const harmonicGain = audioCtx.createGain();
-    harmonicGain.gain.setValueAtTime(0.22, startTime);
+    harmonicGain.gain.setValueAtTime(0.24, startTime);
 
     gain.gain.setValueAtTime(0.0001, startTime);
     gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
@@ -113,10 +235,9 @@
     const now = audioCtx.currentTime + 0.02;
     const dur = beats * beatSec;
 
-    // Chơi giai điệu ở quãng cao sáng kiểu hộp nhạc (dễ nghe trên cả loa điện thoại)
-    playMusicBoxNote(NOTE_FREQ[noteName] * 2, now, dur, 0.12);
+    playMusicBoxNote(NOTE_FREQ[noteName] * 2, now, dur, 0.2);
     if (harmonyName && NOTE_FREQ[harmonyName]) {
-      playMusicBoxNote(NOTE_FREQ[harmonyName], now, dur * 1.1, 0.05);
+      playMusicBoxNote(NOTE_FREQ[harmonyName], now, dur * 1.1, 0.08);
     }
 
     stepIndex = (stepIndex + 1) % MELODY.length;
@@ -125,20 +246,81 @@
     loopTimer = window.setTimeout(scheduleNextStep, dur * 1000 + extraPause);
   }
 
-  function startMusic() {
-    ensureContext();
-    if (playing) return;
+  function startSynthFallback() {
+    stopSynthFallback();
     playing = true;
     stepIndex = 0;
     scheduleNextStep();
+    notifyState();
   }
 
-  function stopMusic() {
-    playing = false;
+  function stopSynthFallback() {
     if (loopTimer) {
       clearTimeout(loopTimer);
       loopTimer = null;
     }
+  }
+
+  function startMusic() {
+    setPlaybackAudioSession();
+    ensureContext();
+    userWantedMusic = true;
+
+    if (htmlAudioFailed) {
+      if (!playing) startSynthFallback();
+      return true;
+    }
+
+    const el = getAudioElement();
+    el.muted = false;
+    el.volume = 0.92;
+
+    try {
+      const playPromise = el.play();
+      playing = true;
+      notifyState();
+
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            playing = true;
+            pendingRetryOnGesture = false;
+            notifyState();
+          })
+          .catch(() => {
+            // Trình duyệt di động yêu cầu phát trực tiếp trong cú chạm tiếp theo
+            playing = false;
+            pendingRetryOnGesture = true;
+            notifyState();
+            const retry = () => {
+              if (!pendingRetryOnGesture || !userWantedMusic) return;
+              pendingRetryOnGesture = false;
+              document.removeEventListener("touchstart", retry, true);
+              document.removeEventListener("click", retry, true);
+              startMusic();
+            };
+            document.addEventListener("touchstart", retry, { capture: true, passive: true });
+            document.addEventListener("click", retry, { capture: true, passive: true });
+          });
+      }
+    } catch (_) {
+      startSynthFallback();
+    }
+
+    return playing;
+  }
+
+  function stopMusic() {
+    userWantedMusic = false;
+    pendingRetryOnGesture = false;
+    playing = false;
+    stopSynthFallback();
+    if (audioEl) {
+      try {
+        audioEl.pause();
+      } catch (_) {}
+    }
+    notifyState();
   }
 
   function toggleMusic() {
@@ -148,6 +330,14 @@
       startMusic();
     }
     return playing;
+  }
+
+  function resumeAfterMic() {
+    setPlaybackAudioSession();
+    ensureContext();
+    if (userWantedMusic && audioEl && !htmlAudioFailed && audioEl.paused) {
+      audioEl.play().catch(() => {});
+    }
   }
 
   // Tiếng hơi thổi nhẹ khi tắt nến
@@ -174,7 +364,7 @@
 
     const gain = audioCtx.createGain();
     gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.16, audioCtx.currentTime + 0.04);
+    gain.gain.linearRampToValueAtTime(0.24, audioCtx.currentTime + 0.04);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
 
     noise.connect(filter);
@@ -195,7 +385,7 @@
     osc.frequency.setValueAtTime(190 + Math.random() * 70, now);
     osc.frequency.exponentialRampToValueAtTime(48, now + 0.14);
 
-    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.setValueAtTime(0.14, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
 
     osc.connect(gain);
@@ -203,12 +393,11 @@
     osc.start(now);
     osc.stop(now + 0.16);
 
-    // Tia sáng lấp lánh nhẹ
     const sparkFreq = 1100 + Math.random() * 650;
-    playMusicBoxNote(sparkFreq, now + 0.03, 0.22, 0.035);
+    playMusicBoxNote(sparkFreq, now + 0.03, 0.22, 0.06);
   }
 
-  // Chuỗi hợp âm ăn mừng khi thổi tắt toàn bộ nến
+  // Chuỗi hợp âm ăn mừng khi thổi tắt nến
   function playCelebrationFanfare() {
     const audioCtx = ensureContext();
     if (!audioCtx) return;
@@ -216,17 +405,17 @@
     const now = audioCtx.currentTime + 0.02;
     const chord = [NOTE_FREQ.F4, NOTE_FREQ.A4, NOTE_FREQ.C5, NOTE_FREQ.E5, NOTE_FREQ.F5, NOTE_FREQ.A5];
     chord.forEach((freq, idx) => {
-      playMusicBoxNote(freq, now + idx * 0.075, 0.9, 0.11);
+      playMusicBoxNote(freq, now + idx * 0.075, 0.9, 0.16);
     });
   }
 
-  // Tiếng chuông nhỏ đáng yêu khi bấm lời chúc / gửi ôm
+  // Tiếng chuông nhỏ đáng yêu khi bấm chọn thiệp / bó hoa
   function playChime() {
     const audioCtx = ensureContext();
     if (!audioCtx) return;
     const notes = [NOTE_FREQ.C5, NOTE_FREQ.D5, NOTE_FREQ.E5, NOTE_FREQ.F5, NOTE_FREQ.G5, NOTE_FREQ.A5];
     const picked = notes[Math.floor(Math.random() * notes.length)];
-    playMusicBoxNote(picked, audioCtx.currentTime + 0.01, 0.45, 0.09);
+    playMusicBoxNote(picked, audioCtx.currentTime + 0.01, 0.45, 0.14);
   }
 
   // Tiếng quẹt diêm & bén lửa ấm áp khi thắp nến
@@ -255,7 +444,7 @@
 
     const gain = audioCtx.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.14, now + 0.025);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.025);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
     noise.connect(filter);
@@ -263,23 +452,26 @@
     gain.connect(audioCtx.destination);
     noise.start(now);
 
-    // Chấm sáng lấp lánh nhẹ khi ngọn lửa bừng lên
-    playMusicBoxNote(NOTE_FREQ.A5, now + 0.05, 0.42, 0.065);
+    playMusicBoxNote(NOTE_FREQ.A5, now + 0.05, 0.42, 0.11);
   }
 
-  // Tiếng bật lửa nhỏ khi thắp lại nến
   function playRelight() {
     const audioCtx = ensureContext();
     if (!audioCtx) return;
     const now = audioCtx.currentTime + 0.01;
-    playMusicBoxNote(NOTE_FREQ.A4, now, 0.25, 0.07);
-    playMusicBoxNote(NOTE_FREQ.C5, now + 0.06, 0.35, 0.08);
+    playMusicBoxNote(NOTE_FREQ.A4, now, 0.25, 0.12);
+    playMusicBoxNote(NOTE_FREQ.C5, now + 0.06, 0.35, 0.14);
   }
 
+  attachMobileUnlock();
+
   window.BirthdayAudio = {
+    unlock,
     startMusic,
     stopMusic,
     toggleMusic,
+    resumeAfterMic,
+    onChange,
     isPlaying: () => playing,
     playCandleBlow,
     playFireworkPop,

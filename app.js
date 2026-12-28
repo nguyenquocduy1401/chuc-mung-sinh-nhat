@@ -670,8 +670,8 @@
     els.envelopeVisual.classList.add("is-opening");
 
     if (els.startWithMusicCheck.checked && window.BirthdayAudio) {
-      window.BirthdayAudio.startMusic();
-      updateMusicButtonUI(true);
+      const started = window.BirthdayAudio.startMusic();
+      updateMusicButtonUI(started);
     } else if (window.BirthdayAudio) {
       window.BirthdayAudio.playChime();
     }
@@ -968,6 +968,9 @@
     els.micMeterBox.classList.add("hidden");
     els.micBarFill.style.width = "0%";
     els.micBlowBtn.classList.remove("is-active");
+    if (window.BirthdayAudio && window.BirthdayAudio.resumeAfterMic) {
+      window.BirthdayAudio.resumeAfterMic();
+    }
   }
 
   /* ============================================================
@@ -2096,6 +2099,9 @@
   function init() {
     if (window.FireworksEngine) {
       window.FireworksEngine.init(els.canvas);
+    }
+    if (window.BirthdayAudio && window.BirthdayAudio.onChange) {
+      window.BirthdayAudio.onChange(updateMusicButtonUI);
     }
     createNightStars();
     createFallingPetals();
