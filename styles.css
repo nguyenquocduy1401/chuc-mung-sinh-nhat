@@ -1388,12 +1388,12 @@ body.modal-open {
 }
 
 /* ============================================================
-   CHƯƠNG 4: CHỌN MỘT ĐIỀU ƯỚC (4 TẤM THIỆP VIỀN VÀNG TINH TẾ)
+   CHƯƠNG 4: CHỌN MỘT ĐIỀU ƯỚC (4 TẤM THIỆP GIẤY MỸ THUẬT LOÀI HOA)
    ============================================================ */
 
 .wish-tags-grid {
-  width: min(620px, 100%);
-  margin: 28px auto 18px;
+  width: min(650px, 100%);
+  margin: 26px auto 18px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -1402,17 +1402,18 @@ body.modal-open {
 .wish-card-btn {
   position: relative;
   overflow: hidden;
-  padding: 12px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(226, 189, 118, 0.65);
-  background: var(--card-paper, linear-gradient(165deg, #fbf3e6 0%, #efdec5 100%));
-  color: #4b2d22;
+  padding: 14px 14px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(186, 166, 140, 0.56);
+  background:
+    radial-gradient(circle at 50% 0%, #faf7f1 0%, #f6f2ea 65%, #f0eae0 100%);
+  color: #1f1d1b;
   text-align: center;
   cursor: pointer;
   transform: rotate(var(--card-rot, 0deg));
   box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.44),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 18px 38px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65);
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.32s ease,
@@ -1420,40 +1421,20 @@ body.modal-open {
     opacity 0.4s ease;
 }
 
-/* Ánh sáng lướt chéo nhẹ trên mặt thiệp khi rê chuột */
-.wish-card-btn::after {
-  content: "";
-  position: absolute;
-  inset: -40% -80%;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 252, 240, 0.55) 50%,
-    transparent 65%
-  );
-  transform: translateX(-70%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
-
-.wish-card-btn:hover::after {
-  transform: translateX(70%);
-}
-
 .wish-card-btn:hover {
-  transform: translateY(-7px) rotate(0deg) scale(1.03);
+  transform: translateY(-7px) rotate(0deg) scale(1.025);
   border-color: var(--gold-bright);
   box-shadow:
-    0 24px 44px rgba(0, 0, 0, 0.52),
-    0 0 28px rgba(255, 217, 142, 0.38);
+    0 24px 48px rgba(0, 0, 0, 0.54),
+    0 0 26px rgba(255, 217, 142, 0.32);
   z-index: 4;
 }
 
 .wish-card-btn.is-chosen {
-  transform: translateY(-6px) rotate(0deg) scale(1.05);
+  transform: translateY(-6px) rotate(0deg) scale(1.04);
   border-color: var(--gold-bright);
   box-shadow:
-    0 0 38px rgba(255, 217, 142, 0.76),
+    0 0 38px rgba(255, 217, 142, 0.7),
     0 20px 40px rgba(0, 0, 0, 0.5);
   z-index: 5;
 }
@@ -1463,98 +1444,88 @@ body.modal-open {
   transform: scale(0.95) rotate(var(--card-rot, 0deg));
 }
 
-/* Khung viền đôi bên trong giống thiệp giấy mỹ thuật cao cấp */
 .wish-card-inner {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 158px;
-  padding: 20px 14px 18px;
-  border-radius: 9px;
-  border: 1px solid rgba(196, 152, 76, 0.48);
-  box-shadow: inset 0 0 0 3px rgba(255, 250, 240, 0.55), inset 0 0 0 4px rgba(196, 152, 76, 0.22);
-}
-
-/* Họa tiết cành hoa/ngôi sao ở góc thiệp */
-.wish-card-ornament {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.wish-card-ornament--tl {
-  top: 4px;
-  left: 4px;
-}
-
-.wish-card-ornament--br {
-  bottom: 4px;
-  right: 4px;
-  transform: rotate(180deg);
-}
-
-/* Con dấu sáp vàng nổi ở đầu tấm thiệp */
-.wish-card-seal {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f7d98b, #ba7e32);
-  color: #361722;
-  font-size: 0.86rem;
-  display: grid;
-  place-items: center;
-  margin-bottom: 8px;
-  box-shadow:
-    0 4px 10px rgba(112, 66, 28, 0.28),
-    inset 0 1px 1px rgba(255, 250, 232, 0.65);
-  transition: transform 0.28s ease;
-}
-
-.wish-card-btn:hover .wish-card-seal,
-.wish-card-btn.is-chosen .wish-card-seal {
-  transform: scale(1.12) rotate(-6deg);
+  width: 100%;
 }
 
 .wish-card-num {
   font-family: var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 700;
+  font-size: 0.6rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #9e7242;
-  margin-bottom: 5px;
+  color: #967b5a;
+  margin-bottom: 8px;
+}
+
+.wish-card-flower-frame {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid rgba(168, 148, 122, 0.28);
+  background: #eae2d5;
+  margin-bottom: 12px;
+}
+
+.wish-card-flower-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wish-card-btn:hover .wish-card-flower-img,
+.wish-card-btn.is-chosen .wish-card-flower-img {
+  transform: scale(1.06);
 }
 
 .wish-card-title {
   font-family: var(--font-serif);
   font-size: 1.42rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #4a291f;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #1f1d1b;
 }
 
 .wish-card-sub {
-  margin-top: 6px;
-  font-family: var(--font-script);
-  font-size: 1.05rem;
-  line-height: 1.25;
-  color: #825842;
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: #937857;
+}
+
+.wish-card-rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(168, 146, 118, 0.4);
+  margin: 10px 0 8px;
+}
+
+.wish-card-note {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #5d544a;
 }
 
 .wish-card-stamp {
   margin-top: 8px;
   padding: 2px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(186, 126, 50, 0.14);
-  border: 1px solid rgba(186, 126, 50, 0.42);
+  background: rgba(154, 122, 84, 0.14);
+  border: 1px solid rgba(154, 122, 84, 0.45);
   font-family: var(--font-sans);
   font-size: 0.68rem;
-  font-weight: 700;
-  color: #8c541f;
+  font-weight: 600;
+  color: #6b4e2e;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.28s ease, transform 0.28s ease;
@@ -1868,62 +1839,111 @@ body.modal-open {
 }
 
 /* ============================================================
-   CHƯƠNG 6: LÁ THƯ TAY ĐÁNH MÁY & THIỆP KHUNG VÀNG
+   THIỆP GIẤY MỸ THUẬT LOÀI HOA (PHONG CÁCH FINE-ART LINEN)
    ============================================================ */
 
-.deckle-letter {
+.deckle-letter,
+.botanical-card {
   position: relative;
-  width: min(560px, 100%);
-  margin: 10px auto 0;
-  padding: 40px 36px 34px;
-  border-radius: 10px;
+  width: min(550px, 100%);
+  margin: 6px auto 0;
+  padding: 26px 28px 24px;
+  border-radius: 4px;
   background:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0px,
-      transparent 33px,
-      rgba(162, 126, 92, 0.14) 34px
-    ),
-    linear-gradient(175deg, #fbf3e4 0%, #f1e1c8 100%);
-  color: var(--ink-letter);
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.55), transparent 52%),
+    radial-gradient(circle at 85% 90%, rgba(214, 198, 174, 0.22), transparent 55%),
+    repeating-radial-gradient(circle at 0 0, rgba(120, 102, 82, 0.018) 0 1px, transparent 1px 4px),
+    #f6f2ea;
+  color: #24211e;
   text-align: left;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.52), inset 0 0 36px rgba(176, 128, 78, 0.16);
-  border: 1px solid rgba(214, 180, 126, 0.6);
+  box-shadow:
+    0 28px 66px rgba(0, 0, 0, 0.58),
+    0 2px 10px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(182, 162, 136, 0.52);
   cursor: pointer;
 }
 
+.botanical-kicker {
+  margin: 0 0 14px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9c7f5d;
+}
+
+.botanical-visual-stage {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.botanical-photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e9e2d6;
+  border: 1px solid rgba(168, 148, 122, 0.26);
+  box-shadow: 0 4px 16px rgba(42, 30, 18, 0.08);
+}
+
+.botanical-flower-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.35s ease;
+}
+
+/* Ảnh kỷ niệm của Phương Anh dán tinh tế ở góc dưới phải khung ảnh hoa */
 .letter-polaroid {
   position: absolute;
-  top: -18px;
-  right: 22px;
-  width: 96px;
-  padding: 6px 6px 16px;
+  bottom: -14px;
+  right: 12px;
+  width: 84px;
+  padding: 4px 4px 12px;
   background: #ffffff;
-  border-radius: 4px;
-  transform: rotate(6deg);
-  box-shadow: 0 10px 22px rgba(42, 20, 12, 0.28);
+  border: 1px solid rgba(186, 168, 144, 0.45);
+  border-radius: 2px;
+  transform: rotate(4deg);
+  box-shadow: 0 10px 24px rgba(32, 22, 14, 0.28);
+  cursor: zoom-in;
+  z-index: 6;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.letter-polaroid:hover {
+  transform: rotate(0deg) scale(1.1);
+}
+
+.letter-polaroid.is-zoomed {
+  transform: translate(-26%, -22%) rotate(0deg) scale(2.45);
+  box-shadow: 0 22px 46px rgba(24, 14, 10, 0.52);
+  cursor: zoom-out;
+  z-index: 20;
 }
 
 .letter-tape {
   position: absolute;
-  top: -10px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%) rotate(-4deg);
-  width: 44px;
-  height: 16px;
-  background: rgba(235, 205, 152, 0.75);
-  border-radius: 2px;
+  width: 34px;
+  height: 12px;
+  background: rgba(218, 198, 166, 0.8);
+  border-radius: 1px;
 }
 
 .letter-polaroid-img {
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 2px;
+  border-radius: 1px;
   overflow: hidden;
-  background: linear-gradient(135deg, #f5d8ce, #f9ebd2);
-  display: grid;
-  place-items: center;
-  font-size: 1.8rem;
+  background: #ece4d8;
 }
 
 .letter-polaroid-img img {
@@ -1933,37 +1953,128 @@ body.modal-open {
   display: block;
 }
 
-.letter-date-top {
-  margin: 0 0 6px;
-  font-size: 0.82rem;
+.botanical-header {
+  text-align: center;
+  padding: 2px 6px 0;
+}
+
+.botanical-flower-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 5.2vw, 2.55rem);
   font-weight: 600;
-  color: #8c6a50;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #1f1d1b;
 }
 
-.letter-salutation {
-  margin: 0 0 16px;
-  padding-right: 106px;
-  font-family: var(--font-script);
-  font-size: 2rem;
-  color: #6b3628;
+.botanical-flower-sub {
+  margin: 5px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #967a58;
 }
 
-.letter-typed-body {
-  min-height: 170px;
-  font-family: var(--font-script);
-  font-size: 1.48rem;
-  line-height: 1.55;
-  color: var(--ink-letter);
+.botanical-rule {
+  border: none;
+  height: 1px;
+  margin: 18px 0;
+  background: rgba(164, 142, 114, 0.5);
+}
+
+.botanical-rule--soft {
+  margin: 18px 0 15px;
+  background: rgba(164, 142, 114, 0.34);
+}
+
+.botanical-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.botanical-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.botanical-num {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #9c7f5d;
+  padding-top: 1px;
+}
+
+.botanical-col {
+  min-width: 0;
+}
+
+.botanical-sec-title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1f1d1b;
+}
+
+.botanical-sec-body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: #544c44;
   white-space: pre-wrap;
 }
 
-.letter-signature {
-  margin: 18px 0 0;
+.botanical-typed-body {
+  min-height: 4.4em;
+}
+
+.botanical-photo-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  color: #5f4c3a;
+}
+
+.botanical-signature {
+  margin: 8px 0 0;
   text-align: right;
-  font-family: var(--font-script);
-  font-size: 1.75rem;
-  color: #6b3628;
-  animation: sceneFadeIn 0.7s ease both;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: #856949;
+  animation: sceneFadeIn 0.55s ease both;
+}
+
+.botanical-quote {
+  margin: 0 auto 14px;
+  max-width: 440px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.48;
+  color: #2b2622;
+}
+
+.botanical-colophon {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #6b5844;
 }
 
 /* Thiệp khung vàng góc chữ L */
@@ -2222,29 +2333,7 @@ body.modal-open {
 }
 
 .deckle-letter--modal {
-  margin-top: 10px;
-}
-
-.letter-polaroid--modal {
-  width: 124px;
-  padding: 7px 7px 18px;
-  top: -20px;
-  right: 22px;
-  transition: transform 0.28s ease;
-}
-
-.letter-polaroid--modal:hover {
-  transform: rotate(0deg) scale(1.12);
-  z-index: 6;
-}
-
-.letter-photo-caption {
-  margin: 0 0 12px;
-  padding-right: 132px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.02rem;
-  color: #8a563b;
+  margin-top: 2px;
 }
 
 .lightbox-arrow {
@@ -2618,46 +2707,56 @@ body.modal-open {
   }
 
   .wish-card-btn {
-    padding: 8px;
-  }
-
-  .wish-card-inner {
-    min-height: 140px;
-    padding: 15px 10px 14px;
+    padding: 10px 10px 12px;
   }
 
   .wish-card-title {
-    font-size: 1.15rem;
+    font-size: 1.16rem;
   }
 
   .wish-card-sub {
-    font-size: 0.92rem;
+    font-size: 0.78rem;
+  }
+
+  .wish-card-note {
+    font-size: 0.7rem;
   }
 
   .bouquet-img {
     width: min(330px, 78vw);
   }
 
-  .deckle-letter {
-    padding: 28px 18px 24px;
+  .deckle-letter,
+  .botanical-card {
+    padding: 20px 16px 18px;
   }
 
-  .letter-typed-body {
-    font-size: 1.32rem;
-    min-height: 140px;
+  .letter-polaroid {
+    width: 72px;
+    padding: 3px 3px 10px;
+    right: 8px;
+    bottom: -12px;
   }
 
-  .letter-polaroid,
-  .letter-polaroid--modal {
-    width: 92px;
-    padding: 5px 5px 14px;
-    right: 14px;
-    top: -14px;
+  .letter-polaroid.is-zoomed {
+    transform: translate(-38%, -18%) rotate(0deg) scale(2.2);
   }
 
-  .letter-salutation,
-  .letter-photo-caption {
-    padding-right: 100px;
+  .botanical-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .botanical-num {
+    font-size: 1.1rem;
+  }
+
+  .botanical-sec-title {
+    font-size: 1.08rem;
+  }
+
+  .botanical-sec-body {
+    font-size: 0.84rem;
   }
 
   .lightbox-arrow,

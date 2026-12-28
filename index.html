@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2c1520" />
-  <title>Chúc Mừng Sinh Nhật ✨</title>
+  <title>Chúc Mừng Sinh Nhật Phương Anh ✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228k" />
+  <link rel="stylesheet" href="styles.css?v=20261228l" />
 </head>
 <body>
   <!-- Nền sao đêm & pháo hoa / sao băng toàn màn hình -->
@@ -19,7 +19,7 @@
   <div class="falling-petals" id="fallingPetals" aria-hidden="true"></div>
   <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
-  <!-- Thanh điều khiển nổi + chấm tiến trình 7 chương -->
+  <!-- Thanh điều khiển nổi + chấm tiến trình các chương -->
   <header class="top-bar" aria-label="Điều khiển trang">
     <nav class="chapter-dots hidden" id="chapterDots" aria-label="Tiến trình các chương"></nav>
 
@@ -62,13 +62,13 @@
        ========================================================= -->
   <section class="scene is-active" id="sceneUnlock" data-scene="0" aria-label="Mở thiệp sinh nhật">
     <div class="unlock-card" id="unlockCard">
-      <span class="kicker">✦ MỘT MÓN QUÀ NHỎ DÀNH RIÊNG CHO CẬU ✦</span>
+      <span class="kicker">✦ MỘT MÓN QUÀ NHỎ NGÀY 07 / 01 ✦</span>
 
       <div class="envelope-visual" id="envelopeVisual" role="button" tabindex="0" aria-label="Mở phong thư">
         <div class="envelope-back"></div>
         <div class="envelope-letter-peek">
           <span>Happy Birthday</span>
-          <small>✦ 🎂 ✦</small>
+          <small>✦ 07 / 01 ✦</small>
         </div>
         <div class="envelope-front"></div>
         <div class="envelope-flap"></div>
@@ -76,11 +76,11 @@
       </div>
 
       <h1 class="editorial-title">
-        Gửi đến <span class="gold-text" id="introRecipientName">Minh Anh</span>
+        Gửi đến <span class="gold-text" id="introRecipientName">Phương Anh</span>
       </h1>
       <p class="soft-subtitle">
-        Có một ngọn nến nhỏ, bó hoa tươi và vài dòng nhắn gửi dành riêng cho
-        <span id="introNickname">cậu bạn đáng yêu nhất hệ mặt trời</span>.
+        Có một ngọn nến nhỏ, bó hoa tươi và những tấm thiệp loài hoa dành riêng cho
+        <span id="introNickname">Phương Anh đáng yêu nhất hệ mặt trời</span>.
       </p>
 
       <form class="unlock-form" id="introUnlockForm" novalidate>
@@ -93,7 +93,7 @@
             id="birthdayPasscodeInput"
             class="passcode-input"
             autocomplete="off"
-            placeholder="dd/mm (VD: 15/08)"
+            placeholder="dd/mm (VD: 07/01)"
             aria-describedby="passcodeError"
           />
           <p class="passcode-error" id="passcodeError" role="alert" aria-live="polite"></p>
@@ -117,16 +117,16 @@
 
     <!-- Màn cuộn số tuổi mượt mà sau khi mở khóa -->
     <div class="age-wheel-stage hidden" id="ageWheelStage" aria-live="polite">
-      <span class="kicker">CHÀO ĐÓN TUỔI MỚI CỦA <span id="wheelName">MINH ANH</span></span>
+      <span class="kicker">CHÀO ĐÓN TUỔI MỚI CỦA <span id="wheelName">PHƯƠNG ANH</span></span>
       <div class="age-wheel-viewport">
         <div class="age-wheel-track" id="ageWheelTrack"></div>
       </div>
-      <p class="soft-subtitle" id="wheelDateNote">Ngày 28 / 12 thật rực rỡ ✨</p>
+      <p class="soft-subtitle" id="wheelDateNote">Ngày 07 / 01 thật rực rỡ ✨</p>
     </div>
   </section>
 
   <!-- =========================================================
-       CHƯƠNG 2: BÁNH KEM ÁNH NẾN — NHẤN GIỮ HOẶC THỔI MICRO
+       CHƯƠNG 2: BÁNH KEM ÁNH NẾN — QUE DIÊM CHÂM LỬA, NHẤN GIỮ HOẶC MICRO
        ========================================================= -->
   <section class="scene" id="sceneCake" data-scene="1" aria-label="Thổi nến bánh kem">
     <!-- Dây cờ & đèn lồng ấm áp trên đầu -->
@@ -157,7 +157,7 @@
     <div class="cake-dim-layer" id="cakeDimLayer" aria-hidden="true"></div>
 
     <div class="scene-inner cake-scene-wrap">
-      <span class="kicker" id="cakeKicker">CÓ MỘT MÓN QUÀ NHỎ DÀNH CHO CẬU</span>
+      <span class="kicker" id="cakeKicker">DÀNH RIÊNG CHO PHƯƠNG ANH · 07 / 01</span>
       <h2 class="editorial-title cake-heading">
         Trước khi mở, hãy ước một điều rồi thổi nến nhé 🎂
       </h2>
@@ -223,7 +223,7 @@
               <span class="vdrip d7"></span>
             </div>
             <div class="vcake-ribbon">
-              <span class="vcake-age-badge" id="cakeAgeBadge">Tuổi 20 ✦</span>
+              <span class="vcake-age-badge" id="cakeAgeBadge">Tuổi 22 ✦</span>
             </div>
           </div>
           <div class="vcake-stand">
@@ -265,52 +265,52 @@
     <div class="interlude-wrap" id="interludeWrap" role="button" tabindex="0">
       <p class="script-poetic" id="interludeLine1">Một năm nữa lại nhẹ nhàng đi qua...</p>
       <p class="script-poetic script-poetic--gold" id="interludeLine2">
-        nhưng cậu không đi qua tuổi mới một mình đâu.
+        nhưng Phương Anh không đi qua tuổi mới một mình đâu.
       </p>
       <span class="interlude-skip">Chạm nhẹ để tiếp tục ✦</span>
     </div>
   </section>
 
   <!-- =========================================================
-       CHƯƠNG 4: CHỌN MỘT ĐIỀU ƯỚC SINH NHẬT (4 THẺ GIẤY TREO)
+       CHƯƠNG 4: CHỌN MỘT ĐIỀU ƯỚC SINH NHẬT (4 THIỆP LOÀI HOA)
        ========================================================= -->
   <section class="scene" id="sceneWishes" data-scene="3" aria-label="Chọn một điều ước">
     <div class="scene-inner">
-      <span class="kicker">MỘT ĐIỀU ƯỚC</span>
+      <span class="kicker">MỘT ĐIỀU ƯỚC · 07 / 01</span>
       <h2 class="editorial-title">
-        Bây giờ… chọn một điều ước cho ngày sinh nhật của cậu.
+        Bây giờ… chọn một tấm thiệp điều ước cho <span class="gold-text" id="wishRecipientName">Phương Anh</span>.
       </h2>
 
       <div class="wish-tags-grid" id="wishTagsGrid"></div>
 
       <p class="wish-feedback" id="wishFeedback" aria-live="polite">
-        Chọn một tấm thiệp để giữ lại điều ước và thả thành sao băng ở cuối nhé ✨
+        Mỗi tấm thiệp là một loài hoa khác nhau — chọn một điều ước để thả thành sao băng ở cuối nhé ✨
       </p>
     </div>
   </section>
 
   <!-- =========================================================
-       CHƯƠNG 5: DÂY ĐÈN TREO 5 ẢNH & BÓ HOA HỒNG CHUYỂN ĐỘNG
+       CHƯƠNG 5: TRÁI TIM GHÉP 69 Ô ẢNH & BÓ HOA CHUYỂN ĐỘNG
        ========================================================= -->
-  <section class="scene" id="sceneBouquet" data-scene="4" aria-label="Dây ảnh kỷ niệm và bó hoa chuyển động">
+  <section class="scene" id="sceneBouquet" data-scene="4" aria-label="Trái tim ảnh kỷ niệm và bó hoa chuyển động">
     <div class="scene-inner scene-inner--wide">
       <div class="hero-badge-row">
         <span class="kicker">CHÚC MỪNG SINH NHẬT</span>
-        <span class="date-chip">✨ Tuổi <strong id="heroAge">20</strong> • <span id="heroDate">28 / 12</span></span>
+        <span class="date-chip">✨ Tuổi <strong id="heroAge">22</strong> • <span id="heroDate">07 / 01</span></span>
       </div>
 
       <h1 class="editorial-title editorial-title--hero">
-        Chúc Mừng Sinh Nhật, <span class="gold-text" id="heroName">Minh Anh</span>.
+        Chúc Mừng Sinh Nhật, <span class="gold-text" id="heroName">Phương Anh</span>.
       </h1>
       <p class="soft-subtitle" id="heroSubtitle">
-        Hôm nay là ngày thật đặc biệt — ngày cậu nhất định phải được dịu dàng và ăn mừng.
+        Hôm nay 07/01 là ngày thật đặc biệt — ngày Phương Anh nhất định phải được dịu dàng và ăn mừng.
       </p>
 
       <!-- TRÁI TIM GHÉP 69 Ô ẢNH KỶ NIỆM -->
       <div class="heart-mosaic-wrap" id="heartMosaicWrap">
         <div class="heart-mosaic-glow" aria-hidden="true"></div>
         <div class="heart-mosaic-grid" id="heartMosaicGrid" role="group" aria-label="Trái tim ghép ảnh kỷ niệm"></div>
-        <p class="heart-mosaic-hint">Chạm vào bất kỳ bức ảnh nào trong trái tim để mở lá thư 💌</p>
+        <p class="heart-mosaic-hint">Chạm vào bất kỳ bức ảnh nào trong trái tim để mở thiệp loài hoa 💌</p>
         <button type="button" class="gold-pill heart-upload-prompt hidden" id="heartAddPhotosBtn">
           <span aria-hidden="true">📷</span>
           <span>Thêm ảnh của bạn vào trái tim</span>
@@ -342,9 +342,9 @@
 
         <div class="bouquet-ground-shadow" aria-hidden="true"></div>
 
-        <h3 class="script-title" id="bouquetTitle">Tặng cậu bó hoa xinh nhất hôm nay 💐</h3>
+        <h3 class="script-title" id="bouquetTitle">Tặng Phương Anh bó hoa xinh nhất hôm nay 💐</h3>
         <p class="soft-subtitle" id="bouquetMessage">
-          Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!
+          Chúc Phương Anh tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!
         </p>
 
         <div class="scene-nav-row">
@@ -368,7 +368,7 @@
         <span class="corner bl" aria-hidden="true"></span>
         <span class="corner br" aria-hidden="true"></span>
 
-        <span class="kicker">DÀNH CHO CẬU</span>
+        <span class="kicker">DÀNH CHO PHƯƠNG ANH · <span id="summaryDate">07 / 01</span></span>
         <h3 class="editorial-title editorial-title--sm">
           Chúc Mừng Sinh Nhật, <span class="gold-text" id="summaryName">Phương Anh</span>
         </h3>
@@ -376,7 +376,7 @@
         <div class="gold-divider" aria-hidden="true"></div>
         <p class="soft-subtitle">
           Mong điều ước <strong class="gold-text" id="summaryWishInline">“Hạnh phúc hơn”</strong>
-          sẽ thật sự tìm được đường đến với cậu trong năm nay.
+          sẽ thật sự tìm được đường đến với Phương Anh trong năm nay.
         </p>
       </div>
     </div>
@@ -389,7 +389,7 @@
     <div class="meteor-layer" id="meteorLayer" aria-hidden="true"></div>
 
     <div class="scene-inner sky-inner">
-      <span class="kicker">GỬI LÊN TRỜI</span>
+      <span class="kicker">GỬI LÊN TRỜI · 07 / 01</span>
       <h2 class="editorial-title">Biến điều ước thành sao băng</h2>
 
       <div class="wish-star-launcher" id="wishStarLauncher">
@@ -405,7 +405,7 @@
 
         <p class="chosen-wish-quote" id="skyWishQuote">“Hạnh phúc hơn”</p>
         <p class="soft-subtitle" id="skyPromptText">
-          Chạm vào ngôi sao ✦ để gửi điều ước của cậu lên bầu trời đêm.
+          Chạm vào ngôi sao ✦ để gửi điều ước của Phương Anh lên bầu trời đêm.
         </p>
       </div>
 
@@ -413,13 +413,13 @@
         <p class="chosen-wish-quote" id="skySentWishQuote">“Hạnh phúc hơn”</p>
         <h3 class="editorial-title editorial-title--sm">Điều ước đã được gửi đi ✨</h3>
         <p class="soft-subtitle">
-          Người ta nói điều ước theo sao băng sớm muộn cũng thành hiện thực. Từ đêm nay, sẽ luôn có một ngôi sao giữ lời ước ấy giúp cậu.
+          Người ta nói điều ước theo sao băng sớm muộn cũng thành hiện thực. Từ đêm 07/01 này, sẽ luôn có một ngôi sao giữ lời ước ấy giúp Phương Anh.
         </p>
         <p class="tiny-hint">Chạm vào bất kỳ đâu trên bầu trời để thả thêm sao băng &amp; pháo hoa nhé ✧</p>
 
         <div class="scene-nav-row">
           <button type="button" class="gold-cta" id="skyBackToBouquetBtn">
-            <span>Quay lại bó hoa &amp; ảnh</span>
+            <span>Quay lại trái tim &amp; bó hoa</span>
           </button>
           <button type="button" class="text-link-btn" id="restartJourneyBtn">
             Bắt đầu lại từ đầu
@@ -430,48 +430,101 @@
   </section>
 
   <!-- =========================================================
-       HỘP LÁ THƯ TAY KÈM ẢNH DÁN GÓC (MỞ KHI NHẤN TỪNG ẢNH)
+       HỘP THIỆP GIẤY MỸ THUẬT LOÀI HOA (MỞ KHI NHẤN TỪNG ẢNH)
        ========================================================= -->
-  <div class="modal-backdrop modal-backdrop--opaque hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Lá thư sinh nhật kèm ảnh kỷ niệm">
+  <div class="modal-backdrop modal-backdrop--opaque hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Thiệp loài hoa sinh nhật Phương Anh">
     <div class="photo-letter-modal">
       <div class="photo-letter-topbar">
-        <span class="kicker" style="margin: 0;">LÁ THƯ NHỎ</span>
+        <span class="kicker" style="margin: 0;">THIỆP LOÀI HOA</span>
         <div class="photo-letter-nav">
-          <button type="button" class="lightbox-arrow" id="lightboxPrevBtn" aria-label="Ảnh trước">‹</button>
+          <button type="button" class="lightbox-arrow" id="lightboxPrevBtn" aria-label="Thiệp trước">‹</button>
           <span class="photo-letter-counter" id="photoLetterCounter">1 / 29</span>
-          <button type="button" class="lightbox-arrow" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">›</button>
+          <button type="button" class="lightbox-arrow" id="lightboxNextBtn" aria-label="Thiệp tiếp theo">›</button>
           <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Đóng">✕</button>
         </div>
       </div>
 
-      <article class="deckle-letter deckle-letter--modal" id="deckleLetter" title="Chạm vào thư để hiện toàn bộ ngay">
-        <div class="letter-polaroid letter-polaroid--modal" id="letterPolaroid">
-          <span class="letter-tape" aria-hidden="true"></span>
-          <div class="letter-polaroid-img" id="letterPolaroidImg"></div>
+      <article class="deckle-letter deckle-letter--modal botanical-card" id="deckleLetter" title="Chạm vào thiệp để hiện toàn bộ lời chúc ngay">
+        <p class="botanical-kicker" id="letterDateTop">HỒ SƠ LOÀI HOA · #01 · 07 / 01</p>
+
+        <div class="botanical-visual-stage">
+          <div class="botanical-photo-frame">
+            <img
+              id="letterFlowerImg"
+              class="botanical-flower-img"
+              src="images/flowers/flower-cam-chuong.jpg"
+              alt="Hoa Cẩm Chướng"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="letter-polaroid letter-polaroid--botanical"
+            id="letterPolaroid"
+            aria-label="Phóng to ảnh kỷ niệm của Phương Anh"
+            title="Chạm để phóng to hoặc thu nhỏ ảnh"
+          >
+            <span class="letter-tape" aria-hidden="true"></span>
+            <span class="letter-polaroid-img" id="letterPolaroidImg"></span>
+          </button>
         </div>
 
-        <p class="letter-date-top" id="letterDateTop">Ngày 28 / 12</p>
-        <p class="letter-photo-caption" id="lightboxCaption"></p>
-        <h3 class="letter-salutation" id="letterTitle">Gửi cậu,</h3>
+        <header class="botanical-header">
+          <h3 class="botanical-flower-name" id="letterFlowerName">Hoa Cẩm Chướng</h3>
+          <p class="botanical-flower-sub" id="letterFlowerSubtitle">Dianthus · Loài Hoa Tháng Một Của Phương Anh</p>
+        </header>
 
-        <div class="letter-typed-body" id="letterTypedBody" aria-live="polite"></div>
+        <hr class="botanical-rule" aria-hidden="true" />
 
-        <p class="letter-signature hidden" id="letterSignature">— Tớ</p>
+        <div class="botanical-sections">
+          <div class="botanical-row">
+            <span class="botanical-num" aria-hidden="true">01</span>
+            <div class="botanical-col">
+              <h4 class="botanical-sec-title" id="letterSec1Title">Loài hoa sinh nhật tháng 1</h4>
+              <p class="botanical-sec-body" id="letterSec1Body"></p>
+            </div>
+          </div>
+
+          <div class="botanical-row">
+            <span class="botanical-num" aria-hidden="true">02</span>
+            <div class="botanical-col">
+              <h4 class="botanical-sec-title" id="letterTitle">Gửi Phương Anh,</h4>
+              <div class="botanical-sec-body botanical-typed-body" id="letterTypedBody" aria-live="polite"></div>
+              <p class="botanical-signature hidden" id="letterSignature">— Tớ</p>
+            </div>
+          </div>
+
+          <div class="botanical-row">
+            <span class="botanical-num" aria-hidden="true">03</span>
+            <div class="botanical-col">
+              <h4 class="botanical-sec-title" id="letterSec3Title">Khoảnh khắc lưu giữ</h4>
+              <p class="botanical-sec-body botanical-photo-caption" id="lightboxCaption"></p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="botanical-rule botanical-rule--soft" aria-hidden="true" />
+
+        <blockquote class="botanical-quote" id="letterFlowerQuote">
+          “Giữa những ngày đầu tháng Một se lạnh, sự xuất hiện của Phương Anh luôn là điều ấm áp nhất.”
+        </blockquote>
+
+        <p class="botanical-colophon" id="letterColophon">PHƯƠNG ANH · 07 / 01</p>
       </article>
 
-      <p class="tiny-hint" id="letterSkipHint">Chạm vào tờ thư để hiện toàn bộ ngay • Vuốt trái/phải để xem ảnh khác ✦</p>
+      <p class="tiny-hint" id="letterSkipHint">Chạm vào tờ thiệp để hiện ngay • Vuốt trái/phải để xem loài hoa tiếp theo ✦</p>
     </div>
   </div>
 
   <!-- =========================================================
-       BẢNG TÙY CHỈNH NHANH (TÊN, TUỔI, KHÓA, 5 ẢNH, BÓ HOA, THƯ)
+       BẢNG TÙY CHỈNH NHANH (TÊN, TUỔI, KHÓA, ẢNH, BÓ HOA, THƯ)
        ========================================================= -->
   <div class="modal-backdrop hidden" id="customizerModal" role="dialog" aria-modal="true" aria-labelledby="customizerHeading">
     <div class="customizer-drawer">
       <div class="customizer-header">
         <div>
           <h2 id="customizerHeading">✏️ Tùy chỉnh thiệp sinh nhật</h2>
-          <p>Đổi tên, tuổi, ngày mở khóa, 5 ảnh treo dây, bó hoa và lá thư tay ngay tại đây!</p>
+          <p>Đổi tên, tuổi, ngày mở khóa, ảnh kỷ niệm, bó hoa và lời chúc ngay tại đây!</p>
         </div>
         <button type="button" class="modal-close-btn" id="closeCustomizerBtn" aria-label="Đóng">✕</button>
       </div>
@@ -502,7 +555,7 @@
           <div class="form-row-2">
             <label class="field">
               <span>Ngày sinh nhật hiển thị</span>
-              <input type="text" id="inputDate" maxlength="30" placeholder="VD: 28 / 12" />
+              <input type="text" id="inputDate" maxlength="30" placeholder="VD: 07 / 01" />
             </label>
             <label class="field">
               <span>Lời chào dưới tiêu đề</span>
@@ -524,8 +577,8 @@
                 </select>
               </label>
               <label class="field" id="passcodeSettingField">
-                <span>Ngày sinh nhật bắt buộc (VD: 28/12 hoặc 28/12/2006)</span>
-                <input type="text" id="inputBirthdayPasscode" maxlength="20" placeholder="VD: 28/12" />
+                <span>Ngày sinh nhật bắt buộc (VD: 07/01 hoặc 07/01/2004)</span>
+                <input type="text" id="inputBirthdayPasscode" maxlength="20" placeholder="VD: 07/01" />
               </label>
             </div>
           </div>
@@ -533,7 +586,7 @@
 
         <div class="form-section">
           <div class="form-section-head">
-            <h3>2. Ảnh ghép Trái Tim Kỷ Niệm (4–7 ảnh)</h3>
+            <h3>2. Ảnh ghép Trái Tim Kỷ Niệm</h3>
             <div class="form-head-actions">
               <label class="mini-btn mini-btn--fill">
                 <span>📷 Chọn nhiều ảnh</span>
@@ -542,12 +595,12 @@
               <button type="button" class="mini-btn" id="addBannerPhotoBtn">+ Thêm ảnh</button>
             </div>
           </div>
-          <p class="field-help">Chọn 4–7 ảnh từ máy tính hoặc điện thoại — web sẽ tự động ghép thành hình trái tim 69 ô lấp lánh!</p>
+          <p class="field-help">Chọn ảnh từ máy tính hoặc điện thoại — web tự động ghép thành trái tim 69 ô, chạm từng ảnh sẽ mở thiệp một loài hoa riêng!</p>
           <div class="photo-editor-list" id="bannerPhotoEditorList"></div>
         </div>
 
         <div class="form-section">
-          <h3>3. Bó hoa chuyển động &amp; Lá thư tay</h3>
+          <h3>3. Bó hoa chuyển động &amp; Lời chúc</h3>
           <label class="field">
             <span>Tiêu đề dưới bó hoa</span>
             <input type="text" id="inputBouquetTitle" maxlength="90" />
@@ -564,11 +617,11 @@
             <button type="button" class="remove-memory-btn" id="resetBouquetImgBtn">Dùng lại bó hoa gốc</button>
           </div>
           <label class="field" style="margin-top: 12px;">
-            <span>Lời mở đầu lá thư</span>
+            <span>Lời mở đầu mục 02 trên thiệp</span>
             <input type="text" id="inputLetterTitle" maxlength="80" />
           </label>
           <label class="field">
-            <span>Nội dung lá thư tay (tự đánh máy từng chữ)</span>
+            <span>Lời chúc tùy chỉnh (giữ nguyên mặc định để mỗi loài hoa hiện 1 lời chúc riêng)</span>
             <textarea id="inputLetterBody" rows="5" placeholder="Viết lời chúc thật ấm áp..."></textarea>
           </label>
         </div>
@@ -593,9 +646,9 @@
     </div>
   </div>
 
-  <script src="config.js?v=20261228k"></script>
-  <script src="audio.js?v=20261228k"></script>
-  <script src="fireworks.js?v=20261228k"></script>
-  <script src="app.js?v=20261228k"></script>
+  <script src="config.js?v=20261228l"></script>
+  <script src="audio.js?v=20261228l"></script>
+  <script src="fireworks.js?v=20261228l"></script>
+  <script src="app.js?v=20261228l"></script>
 </body>
 </html>

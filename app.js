@@ -10,10 +10,25 @@
  */
 
 (function () {
-  const STORAGE_KEY = "birthday_web_custom_v1";
+  const STORAGE_KEY = "birthday_web_custom_v2";
   const RING_CIRCUMFERENCE = 2 * Math.PI * 46; // 289.027
 
   const DEFAULT_CONFIG = deepClone(window.BIRTHDAY_CONFIG || {});
+  const FALLBACK_FLOWERS = [
+    {
+      id: "cam-chuong",
+      image: "images/flowers/flower-cam-chuong.jpg",
+      name: "Hoa Cẩm Chướng",
+      subtitle: "Dianthus · Loài Hoa Tháng Một Của Phương Anh",
+      sec1Title: "Loài hoa sinh nhật tháng 1",
+      sec1Body:
+        "Hoa Cẩm Chướng là biểu tượng của sự dịu dàng, kiên cường và một trái tim luôn ấm áp giữa tiết trời đầu năm.",
+      sec2Title: "Lời chúc sinh nhật",
+      sec2Body:
+        "Chúc Phương Anh tuổi mới thật nhiều dịu dàng, bình an và ngập tràn tiếng cười!",
+      quote: "“Giữa những ngày đầu tháng Một se lạnh, sự xuất hiện của Phương Anh luôn là điều ấm áp nhất.”"
+    }
+  ];
   const FALLBACK_BANNER_PHOTOS = [
     { image: "", caption: "Khoảnh khắc #1" },
     { image: "", caption: "Khoảnh khắc #2" },
@@ -106,6 +121,7 @@
 
     // Chương 1: Bánh kem nhấn giữ nến
     sceneCake: document.getElementById("sceneCake"),
+    cakeKicker: document.getElementById("cakeKicker"),
     candleCakeStage: document.getElementById("candleCakeStage"),
     cakeDimLayer: document.getElementById("cakeDimLayer"),
     candleWarmHalo: document.getElementById("candleWarmHalo"),
@@ -130,6 +146,7 @@
 
     // Chương 3: Chọn điều ước
     sceneWishes: document.getElementById("sceneWishes"),
+    wishRecipientName: document.getElementById("wishRecipientName"),
     wishTagsGrid: document.getElementById("wishTagsGrid"),
     wishFeedback: document.getElementById("wishFeedback"),
 
@@ -151,6 +168,7 @@
     acceptBouquetBtn: document.getElementById("acceptBouquetBtn"),
     flowerCount: document.getElementById("flowerCount"),
     goldSummaryCard: document.getElementById("goldSummaryCard"),
+    summaryDate: document.getElementById("summaryDate"),
     summaryName: document.getElementById("summaryName"),
     summarySender: document.getElementById("summarySender"),
     summaryWishInline: document.getElementById("summaryWishInline"),
@@ -168,13 +186,22 @@
     skyBackToBouquetBtn: document.getElementById("skyBackToBouquetBtn"),
     restartJourneyBtn: document.getElementById("restartJourneyBtn"),
 
-    // Hộp Lá Thư Tay kèm ảnh Polaroid (mở khi bấm vào từng ảnh trong Trái Tim)
+    // Hộp Thiệp Giấy Mỹ Thuật Loài Hoa (mở khi bấm vào từng ảnh trong Trái Tim)
     lightboxModal: document.getElementById("lightboxModal"),
     closeLightboxBtn: document.getElementById("closeLightboxBtn"),
     lightboxPrevBtn: document.getElementById("lightboxPrevBtn"),
     lightboxNextBtn: document.getElementById("lightboxNextBtn"),
     photoLetterCounter: document.getElementById("photoLetterCounter"),
     deckleLetter: document.getElementById("deckleLetter"),
+    letterFlowerImg: document.getElementById("letterFlowerImg"),
+    letterFlowerName: document.getElementById("letterFlowerName"),
+    letterFlowerSubtitle: document.getElementById("letterFlowerSubtitle"),
+    letterSec1Title: document.getElementById("letterSec1Title"),
+    letterSec1Body: document.getElementById("letterSec1Body"),
+    letterSec3Title: document.getElementById("letterSec3Title"),
+    letterFlowerQuote: document.getElementById("letterFlowerQuote"),
+    letterColophon: document.getElementById("letterColophon"),
+    letterPolaroid: document.getElementById("letterPolaroid"),
     letterPolaroidImg: document.getElementById("letterPolaroidImg"),
     letterDateTop: document.getElementById("letterDateTop"),
     lightboxCaption: document.getElementById("lightboxCaption"),
@@ -419,7 +446,7 @@
     if (requireLock) {
       const targetParts = mode === "exact" ? parseBirthdayParts(getExpectedPasscode(cfg)) : null;
       els.birthdayPasscodeInput.placeholder =
-        targetParts && targetParts.year ? "dd/mm/yyyy (VD: 15/08/2005)" : "dd/mm (VD: 15/08)";
+        targetParts && targetParts.year ? "dd/mm/yyyy (VD: 07/01/2004)" : "dd/mm (VD: 07/01)";
       els.passcodeError.textContent = "";
     }
 
@@ -434,13 +461,19 @@
     }
 
     // Chương 1: Bánh kem
+    if (els.cakeKicker) {
+      els.cakeKicker.textContent = `DÀNH RIÊNG CHO ${(cfg.recipientName || "PHƯƠNG ANH").toUpperCase()} · ${cfg.birthdayDate || "07 / 01"}`;
+    }
     els.cakeAgeBadge.textContent = `Tuổi ${cfg.age} ✦`;
 
     // Chương 2: Khoảng lặng
     els.interludeLine1.textContent = cfg.interludeLine1 || DEFAULT_CONFIG.interludeLine1;
     els.interludeLine2.textContent = cfg.interludeLine2 || DEFAULT_CONFIG.interludeLine2;
 
-    // Chương 3: Thẻ điều ước
+    // Chương 3: Thiệp điều ước loài hoa
+    if (els.wishRecipientName) {
+      els.wishRecipientName.textContent = cfg.recipientName || "Phương Anh";
+    }
     renderWishTags(cfg.wishOptions || FALLBACK_WISHES);
 
     // Chương 4: Trái tim ghép 69 ô ảnh & Bó hoa chuyển động
@@ -455,12 +488,18 @@
       cfg.bouquetTitle || `Tặng ${cfg.recipientName} bó hoa xinh nhất hôm nay 💐`;
     els.bouquetMessage.textContent =
       cfg.bouquetMessage ||
-      "Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!";
+      `Chúc ${cfg.recipientName} tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!`;
 
-    // Chương 5: Lá thư tay & Thiệp tổng kết
-    els.letterDateTop.textContent = `Ngày ${cfg.birthdayDate}`;
+    // Thiệp loài hoa & Thiệp tổng kết
+    els.letterDateTop.textContent = `HỒ SƠ LOÀI HOA · #01 · ${cfg.birthdayDate || "07 / 01"}`;
     els.letterTitle.textContent = cfg.letterTitle || `Gửi ${cfg.recipientName},`;
     els.letterSignature.textContent = `— ${cfg.senderName || "Tớ"}`;
+    if (els.letterColophon) {
+      els.letterColophon.textContent = `${(cfg.recipientName || "PHƯƠNG ANH").toUpperCase()} · ${cfg.birthdayDate || "07 / 01"}`;
+    }
+    if (els.summaryDate) {
+      els.summaryDate.textContent = cfg.birthdayDate || "07 / 01";
+    }
     els.summaryName.textContent = cfg.recipientName;
     els.summarySender.textContent = cfg.senderName || "Tớ";
     updateLetterCornerPhoto(cfg);
@@ -545,10 +584,10 @@
 
     if (mode === "any") {
       if (!trimmed) {
-        return { ok: false, message: "Hãy nhập ngày sinh nhật của cậu để mở quà nhé 💌" };
+        return { ok: false, message: "Hãy nhập ngày sinh nhật của Phương Anh để mở quà nhé 💌" };
       }
       if (!/\d/.test(trimmed)) {
-        return { ok: false, message: "Hãy nhập ngày sinh nhật bằng số nhé (VD: 15/08) 🎂" };
+        return { ok: false, message: "Hãy nhập ngày sinh nhật bằng số nhé (VD: 07/01) 🎂" };
       }
       const parsed = parseBirthdayParts(trimmed);
       let formattedDate = null;
@@ -609,8 +648,15 @@
         return;
       }
       if (check.formattedDate) {
+        activeConfig.birthdayDate = check.formattedDate;
         els.heroDate.textContent = check.formattedDate;
-        els.letterDateTop.textContent = `Ngày ${check.formattedDate}`;
+        if (els.summaryDate) els.summaryDate.textContent = check.formattedDate;
+        if (els.cakeKicker) {
+          els.cakeKicker.textContent = `DÀNH RIÊNG CHO ${(activeConfig.recipientName || "PHƯƠNG ANH").toUpperCase()} · ${check.formattedDate}`;
+        }
+        if (els.letterColophon) {
+          els.letterColophon.textContent = `${(activeConfig.recipientName || "PHƯƠNG ANH").toUpperCase()} · ${check.formattedDate}`;
+        }
         els.wheelDateNote.textContent = `Ngày ${check.formattedDate} thật rực rỡ ✨`;
       }
       els.passcodeError.textContent = "";
@@ -923,49 +969,35 @@
   }
 
   /* ============================================================
-     CHƯƠNG 3: CHỌN MỘT ĐIỀU ƯỚC (4 TẤM THIỆP VIỀN VÀNG TINH TẾ)
+     CHƯƠNG 3: CHỌN MỘT ĐIỀU ƯỚC (4 TẤM THIỆP GIẤY MỸ THUẬT LOÀI HOA)
      ============================================================ */
 
   const WISH_CARD_THEMES = [
     {
-      seal: "♥",
-      sub: "Mỗi sớm mai đều mỉm cười thật tươi",
-      rot: "-1.4deg",
-      paper:
-        "radial-gradient(circle at 86% 16%, rgba(242, 167, 184, 0.28), transparent 52%), linear-gradient(165deg, #fbf2e6 0%, #f2dccb 100%)"
+      flowerImg: "images/flowers/flower-cam-chuong.jpg",
+      flowerName: "Hoa Cẩm Chướng · Tháng 1",
+      note: "Mỗi sớm mai đều mỉm cười thật tươi",
+      rot: "-1deg"
     },
     {
-      seal: "☾",
-      sub: "Nhẹ lòng giữa những ngày vội vã",
-      rot: "1.3deg",
-      paper:
-        "radial-gradient(circle at 16% 84%, rgba(216, 188, 247, 0.2), transparent 54%), linear-gradient(165deg, #fbf5e8 0%, #eee0c6 100%)"
+      flowerImg: "images/flowers/flower-oai-huong.jpg",
+      flowerName: "Hoa Oải Hương · An yên",
+      note: "Nhẹ lòng giữa những ngày vội vã",
+      rot: "0.9deg"
     },
     {
-      seal: "✿",
-      sub: "Tràn đầy năng lượng đi muôn nơi",
-      rot: "1.1deg",
-      paper:
-        "radial-gradient(circle at 84% 82%, rgba(168, 214, 188, 0.22), transparent 54%), linear-gradient(165deg, #faf4e4 0%, #ede0c4 100%)"
+      flowerImg: "images/flowers/flower-linh-lan.jpg",
+      flowerName: "Hoa Linh Lan · Thuần khiết",
+      note: "Tràn đầy năng lượng đi muôn nơi",
+      rot: "0.8deg"
     },
     {
-      seal: "✦",
-      sub: "Tỏa sáng theo cách của riêng cậu",
-      rot: "-1.2deg",
-      paper:
-        "radial-gradient(circle at 20% 18%, rgba(255, 217, 142, 0.3), transparent 54%), linear-gradient(165deg, #fcf5e7 0%, #f0dbba 100%)"
+      flowerImg: "images/flowers/flower-huong-duong.jpg",
+      flowerName: "Hoa Hướng Dương · Rực rỡ",
+      note: "Tỏa sáng theo cách của riêng Phương Anh",
+      rot: "-0.9deg"
     }
   ];
-
-  const CARD_CORNER_SVG = `
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M5 42 C6 24, 16 12, 40 6" stroke="#b8843b" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M12 28 C11 20, 17 15, 24 15" stroke="#c99852" stroke-width="1.1" stroke-linecap="round"/>
-      <circle cx="15" cy="15" r="2.6" fill="#d9899b"/>
-      <circle cx="23" cy="11" r="1.8" fill="#c9a24b"/>
-      <circle cx="10" cy="24" r="1.8" fill="#c9a24b"/>
-    </svg>
-  `;
 
   function renderWishTags(wishes) {
     els.wishTagsGrid.innerHTML = "";
@@ -977,27 +1009,22 @@
       btn.type = "button";
       btn.className = "wish-card-btn";
       btn.style.setProperty("--card-rot", theme.rot);
-      btn.style.setProperty("--card-paper", theme.paper);
 
       const inner = document.createElement("span");
       inner.className = "wish-card-inner";
 
-      const ornTL = document.createElement("span");
-      ornTL.className = "wish-card-ornament wish-card-ornament--tl";
-      ornTL.innerHTML = CARD_CORNER_SVG;
-
-      const ornBR = document.createElement("span");
-      ornBR.className = "wish-card-ornament wish-card-ornament--br";
-      ornBR.innerHTML = CARD_CORNER_SVG;
-
-      const seal = document.createElement("span");
-      seal.className = "wish-card-seal";
-      seal.setAttribute("aria-hidden", "true");
-      seal.textContent = theme.seal;
-
       const num = document.createElement("span");
       num.className = "wish-card-num";
-      num.textContent = `Thiệp 0${idx + 1}`;
+      num.textContent = `THIỆP LOÀI HOA · #0${idx + 1}`;
+
+      const frame = document.createElement("span");
+      frame.className = "wish-card-flower-frame";
+      const img = document.createElement("img");
+      img.className = "wish-card-flower-img";
+      img.src = theme.flowerImg;
+      img.alt = theme.flowerName;
+      img.loading = "lazy";
+      frame.appendChild(img);
 
       const title = document.createElement("span");
       title.className = "wish-card-title";
@@ -1005,13 +1032,21 @@
 
       const sub = document.createElement("span");
       sub.className = "wish-card-sub";
-      sub.textContent = theme.sub;
+      sub.textContent = theme.flowerName;
+
+      const rule = document.createElement("span");
+      rule.className = "wish-card-rule";
+      rule.setAttribute("aria-hidden", "true");
+
+      const note = document.createElement("span");
+      note.className = "wish-card-note";
+      note.textContent = theme.note;
 
       const stamp = document.createElement("span");
       stamp.className = "wish-card-stamp";
       stamp.textContent = "✓ Đã chọn thiệp này";
 
-      inner.append(ornTL, ornBR, seal, num, title, sub, stamp);
+      inner.append(num, frame, title, sub, rule, note, stamp);
       btn.appendChild(inner);
 
       btn.addEventListener("click", () => {
@@ -1046,7 +1081,7 @@
       b.classList.remove("is-chosen", "is-dimmed");
     });
     els.wishFeedback.textContent =
-      "Chọn một tấm thiệp để giữ lại điều ước và thả thành sao băng ở cuối nhé ✨";
+      "Mỗi tấm thiệp là một loài hoa khác nhau — chọn một điều ước để thả thành sao băng ở cuối nhé ✨";
   }
 
   /* ============================================================
@@ -1180,13 +1215,71 @@
     renderPhotoLetterModal();
   }
 
+  function getFlowerProfiles() {
+    if (Array.isArray(activeConfig.flowerProfiles) && activeConfig.flowerProfiles.length > 0) {
+      return activeConfig.flowerProfiles;
+    }
+    if (Array.isArray(DEFAULT_CONFIG.flowerProfiles) && DEFAULT_CONFIG.flowerProfiles.length > 0) {
+      return DEFAULT_CONFIG.flowerProfiles;
+    }
+    return FALLBACK_FLOWERS;
+  }
+
   function renderPhotoLetterModal() {
     const photos = getActiveLightboxPhotos();
     const item = photos[lightboxIndex] || { image: "", caption: "" };
+    const flowers = getFlowerProfiles();
+    const flower = flowers[lightboxIndex % flowers.length] || FALLBACK_FLOWERS[0];
+    const cardCode = String(lightboxIndex + 1).padStart(2, "0");
+    const displayDate = activeConfig.birthdayDate || "07 / 01";
+    const displayName = activeConfig.recipientName || "Phương Anh";
 
     els.photoLetterCounter.textContent = `${lightboxIndex + 1} / ${photos.length}`;
-    els.lightboxCaption.textContent = item.caption || `Khoảnh khắc #${lightboxIndex + 1}`;
+    els.letterDateTop.textContent = `HỒ SƠ LOÀI HOA · #${cardCode} · ${displayDate}`;
 
+    if (els.letterFlowerImg) {
+      els.letterFlowerImg.src = flower.image;
+      els.letterFlowerImg.alt = flower.name;
+    }
+    if (els.letterFlowerName) {
+      els.letterFlowerName.textContent = flower.name;
+    }
+    if (els.letterFlowerSubtitle) {
+      els.letterFlowerSubtitle.textContent = flower.subtitle;
+    }
+    if (els.letterSec1Title) {
+      els.letterSec1Title.textContent = flower.sec1Title || "Ý nghĩa loài hoa";
+    }
+    if (els.letterSec1Body) {
+      els.letterSec1Body.textContent = flower.sec1Body || "";
+    }
+
+    // Nếu người dùng tự viết lời chúc riêng trong Tùy chỉnh thì ưu tiên hiện lời chúc đó;
+    // mặc định mỗi loài hoa hiển thị một lời chúc riêng dành cho Phương Anh
+    const hasCustomBody =
+      activeConfig.letterBody &&
+      DEFAULT_CONFIG.letterBody &&
+      activeConfig.letterBody.trim() !== DEFAULT_CONFIG.letterBody.trim();
+    const wishHeading = hasCustomBody
+      ? activeConfig.letterTitle || `Gửi ${displayName},`
+      : flower.sec2Title || `Lời chúc gửi ${displayName}`;
+    const wishBody = item.message || (hasCustomBody ? activeConfig.letterBody : flower.sec2Body);
+
+    els.letterTitle.textContent = wishHeading;
+    if (els.letterSec3Title) {
+      els.letterSec3Title.textContent = `Khoảnh khắc lưu giữ · #${cardCode}`;
+    }
+    els.lightboxCaption.textContent = item.caption || `Khoảnh khắc #${cardCode} cùng ${displayName}`;
+    if (els.letterFlowerQuote) {
+      els.letterFlowerQuote.textContent = flower.quote || "";
+    }
+    if (els.letterColophon) {
+      els.letterColophon.textContent = `${displayName.toUpperCase()} · ${displayDate}`;
+    }
+
+    if (els.letterPolaroid) {
+      els.letterPolaroid.classList.remove("is-zoomed");
+    }
     els.letterPolaroidImg.innerHTML = "";
     const img = document.createElement("img");
     img.src =
@@ -1197,13 +1290,16 @@
     els.letterPolaroidImg.appendChild(img);
 
     if (window.BirthdayAudio) window.BirthdayAudio.playChime();
-    startLetterTypewriter(item.message);
+    startLetterTypewriter(wishBody);
   }
 
   function closeLightbox() {
     if (typewriterTimer) {
       clearTimeout(typewriterTimer);
       typewriterTimer = null;
+    }
+    if (els.letterPolaroid) {
+      els.letterPolaroid.classList.remove("is-zoomed");
     }
     els.lightboxModal.classList.add("hidden");
     document.body.classList.remove("modal-open");
@@ -1609,7 +1705,7 @@
         els.inputBirthdayPasscode.value.trim() ||
         els.inputDate.value.trim() ||
         DEFAULT_CONFIG.birthdayPasscode ||
-        "28/12",
+        "07/01",
       bannerPhotos: deepClone(draftBannerPhotos),
       bouquetImage: draftBouquetImage || "images/bouquet.png",
       bouquetTitle:
@@ -1816,8 +1912,21 @@
       goToScene(0);
     });
 
-    // Hộp Lá Thư Tay kèm ảnh Polaroid (hỗ trợ cả vuốt ngang trái/phải trên điện thoại)
-    els.deckleLetter.addEventListener("click", finishLetterTypewriter);
+    // Hộp Thiệp Giấy Mỹ Thuật Loài Hoa (hỗ trợ vuốt trái/phải + bấm ảnh nhỏ để phóng to)
+    if (els.letterPolaroid) {
+      els.letterPolaroid.addEventListener("click", (e) => {
+        e.stopPropagation();
+        els.letterPolaroid.classList.toggle("is-zoomed");
+      });
+    }
+    els.deckleLetter.addEventListener("click", (e) => {
+      if (e.target.closest("#letterPolaroid")) return;
+      if (els.letterPolaroid && els.letterPolaroid.classList.contains("is-zoomed")) {
+        els.letterPolaroid.classList.remove("is-zoomed");
+        return;
+      }
+      finishLetterTypewriter();
+    });
     let letterTouchStartX = 0;
     let letterTouchStartY = 0;
     els.deckleLetter.addEventListener(
