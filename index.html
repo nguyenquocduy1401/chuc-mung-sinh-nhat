@@ -77,8 +77,23 @@
         <span id="introNickname">cậu bạn đáng yêu nhất hệ mặt trời</span>.
       </p>
 
-      <div class="intro-actions">
-        <button type="button" class="primary-btn" id="openCardBtn">
+      <form class="intro-actions" id="introUnlockForm" novalidate>
+        <div class="passcode-box" id="passcodeBox">
+          <label class="passcode-label" for="birthdayPasscodeInput">
+            🔐 Nhập ngày sinh nhật để mở thiệp
+          </label>
+          <input
+            type="text"
+            id="birthdayPasscodeInput"
+            class="passcode-input"
+            autocomplete="off"
+            placeholder="dd/mm (VD: 15/08)"
+            aria-describedby="passcodeError"
+          />
+          <p class="passcode-error" id="passcodeError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="primary-btn" id="openCardBtn">
           <span>Mở thiệp sinh nhật</span>
           <span aria-hidden="true">🎂</span>
         </button>
@@ -86,7 +101,10 @@
           <input type="checkbox" id="startWithMusicCheck" checked />
           <span>Phát nhạc hộp âm Happy Birthday nhẹ nhàng</span>
         </label>
-      </div>
+        <button type="button" class="link-btn intro-customize-link" id="introCustomizeBtn">
+          ✏️ Đổi ngày mở khóa &amp; nội dung
+        </button>
+      </form>
     </div>
   </section>
 
@@ -368,6 +386,21 @@
             <span>Lời chào dưới tiêu đề</span>
             <input type="text" id="inputHeroSubtitle" maxlength="140" />
           </label>
+          <div class="passcode-config-box">
+            <label class="checkbox-field">
+              <input type="checkbox" id="inputRequirePasscode" checked />
+              <span>🔐 Yêu cầu nhập ngày sinh nhật mới mở được thiệp</span>
+            </label>
+            <label class="field" id="passcodeSettingField">
+              <span>Ngày sinh nhật mở khóa (VD: 28/12 hoặc 28/12/2006)</span>
+              <input
+                type="text"
+                id="inputBirthdayPasscode"
+                maxlength="20"
+                placeholder="VD: 28/12 hoặc 28/12/2006"
+              />
+            </label>
+          </div>
         </div>
 
         <div class="form-section">
