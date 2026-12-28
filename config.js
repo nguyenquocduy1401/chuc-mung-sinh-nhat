@@ -32,6 +32,16 @@ window.BIRTHDAY_CONFIG = {
   // Dòng lời chào dưới tiêu đề Chúc Mừng Sinh Nhật
   heroSubtitle: "Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!",
 
+  // Banner dây treo 5 ảnh kỷ niệm phía trên bó hoa
+  // Bấm "✏️ Tùy chỉnh" để chọn ảnh từ máy, hoặc chép ảnh vào thư mục images/ rồi điền "images/anh1.jpg"
+  bannerPhotos: [
+    { image: "", caption: "Khoảnh khắc #1" },
+    { image: "", caption: "Khoảnh khắc #2" },
+    { image: "", caption: "Khoảnh khắc #3" },
+    { image: "", caption: "Khoảnh khắc #4" },
+    { image: "", caption: "Khoảnh khắc #5" }
+  ],
+
   // Bó hoa chuyển động trung tâm
   bouquetImage: "images/bouquet.png",
   bouquetTitle: "Tặng cậu bó hoa xinh nhất hôm nay 💐",
