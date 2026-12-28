@@ -62,7 +62,7 @@
         <div class="envelope-back"></div>
         <div class="envelope-letter-peek">
           <span>Happy Birthday!</span>
-          <small>🎂 ✨ 💖</small>
+          <small>💐 ✨ 💖</small>
         </div>
         <div class="envelope-front"></div>
         <div class="envelope-flap"></div>
@@ -73,7 +73,7 @@
         Gửi đến <span id="introRecipientName">Minh Anh</span>
       </h1>
       <p class="intro-subtitle">
-        Có một chiếc bánh kem thắp sẵn nến và bó hoa thật xinh dành riêng cho
+        Có một bó hoa thật xinh và màn pháo hoa chúc mừng dành riêng cho
         <span id="introNickname">cậu bạn đáng yêu nhất hệ mặt trời</span>.
       </p>
 
@@ -95,7 +95,7 @@
 
         <button type="submit" class="primary-btn" id="openCardBtn">
           <span>Mở thiệp sinh nhật</span>
-          <span aria-hidden="true">🎂</span>
+          <span aria-hidden="true">💐</span>
         </button>
         <label class="sound-opt">
           <input type="checkbox" id="startWithMusicCheck" checked />
@@ -108,7 +108,7 @@
     </div>
   </section>
 
-  <!-- NỘI DUNG CHÍNH TRANG WEB -->
+  <!-- NỘI DUNG CHÍNH TRANG WEB: TIÊU ĐỀ + BÓ HOA CHUYỂN ĐỘNG + PHÁO HOA -->
   <main class="page-wrapper" id="mainContent">
     <!-- Dây cờ trang trí pastel đung đưa trên đầu -->
     <div class="bunting-bar" aria-hidden="true">
@@ -131,8 +131,8 @@
       </svg>
     </div>
 
-    <!-- PHẦN 1: CHÀO MỪNG & BÁNH KEM THỔI NẾN -->
-    <section class="hero-section" id="cakeSection">
+    <!-- TIÊU ĐỀ CHÚC MỪNG SINH NHẬT -->
+    <section class="hero-section" id="heroSection">
       <div class="hero-header">
         <div class="age-pill">
           <span>✨ Chào tuổi <strong id="heroAge">20</strong></span>
@@ -147,118 +147,9 @@
           Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!
         </p>
       </div>
-
-      <!-- Sân khấu bánh kem tương tác -->
-      <div class="cake-stage" id="cakeStage">
-        <div class="candlelight-halo" id="candlelightHalo" aria-hidden="true"></div>
-
-        <!-- Trạng thái & lời nhắc ước -->
-        <div class="wish-status-banner" id="wishStatusBanner" role="status" aria-live="polite">
-          <span class="status-sparkle" aria-hidden="true">🕯️</span>
-          <span id="wishStatusText">Nhắm mắt lại, ước một điều thật đẹp rồi thổi nến nhé!</span>
-        </div>
-
-        <!-- Chiếc bánh kem pastel 2 tầng -->
-        <div class="cake-scene" id="cakeScene">
-          <!-- Hàng nến sinh nhật -->
-          <div class="candles-row" id="candlesRow" aria-label="Các ngọn nến sinh nhật"></div>
-
-          <!-- Tầng trên của bánh -->
-          <div class="cake-tier cake-tier--top">
-            <div class="cake-toppings" aria-hidden="true">
-              <span class="strawberry s1"></span>
-              <span class="cream-puff p1"></span>
-              <span class="strawberry s2"></span>
-              <span class="cream-puff p2"></span>
-              <span class="strawberry s3"></span>
-            </div>
-            <div class="frosting frosting--top">
-              <span class="drip d1"></span>
-              <span class="drip d2"></span>
-              <span class="drip d3"></span>
-              <span class="drip d4"></span>
-              <span class="drip d5"></span>
-            </div>
-            <div class="sprinkles sprinkles--top" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-
-          <!-- Tầng dưới của bánh -->
-          <div class="cake-tier cake-tier--bottom">
-            <div class="frosting frosting--bottom">
-              <span class="drip d1"></span>
-              <span class="drip d2"></span>
-              <span class="drip d3"></span>
-              <span class="drip d4"></span>
-              <span class="drip d5"></span>
-              <span class="drip d6"></span>
-              <span class="drip d7"></span>
-            </div>
-            <div class="cake-ribbon">
-              <span class="cake-ribbon-tag" id="cakeTag">Tuổi 20 ✨</span>
-            </div>
-            <div class="sprinkles sprinkles--bottom" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-
-          <!-- Đĩa bánh sứ -->
-          <div class="cake-plate" aria-hidden="true">
-            <div class="plate-rim"></div>
-            <div class="plate-base"></div>
-          </div>
-          <div class="cake-shadow" aria-hidden="true"></div>
-        </div>
-
-        <!-- Thanh đo lực thổi micro (chỉ hiện khi bật Micro) -->
-        <div class="mic-meter-box hidden" id="micMeterBox">
-          <div class="mic-meter-header">
-            <span>🎤 Đang lắng nghe hơi thổi... hãy thổi nhẹ vào micro nhé!</span>
-            <button type="button" class="link-btn" id="stopMicBtn">Tắt mic</button>
-          </div>
-          <div class="mic-bar-track">
-            <div class="mic-bar-fill" id="micBarFill"></div>
-          </div>
-        </div>
-
-        <!-- Bộ nút tương tác thổi nến -->
-        <div class="cake-controls">
-          <button type="button" class="primary-btn" id="blowAllBtn">
-            <span aria-hidden="true">💨</span>
-            <span>Thổi tắt nến</span>
-          </button>
-
-          <button type="button" class="secondary-btn" id="micBlowBtn">
-            <span aria-hidden="true">🎤</span>
-            <span>Thổi bằng Micro</span>
-          </button>
-
-          <button type="button" class="ghost-btn hidden" id="relightBtn">
-            <span aria-hidden="true">🕯️</span>
-            <span>Thắp lại nến</span>
-          </button>
-        </div>
-
-        <p class="cake-hint" id="cakeHint">
-          Mẹo nhỏ: Cậu có thể <strong>bấm trực tiếp vào từng ngọn nến</strong>, bấm nút <strong>Thổi tắt nến</strong>, hoặc dùng <strong>Micro</strong> để thổi thật luôn đó!
-        </p>
-
-        <!-- Thông điệp ăn mừng hiện ra sau khi thổi tắt toàn bộ nến -->
-        <div class="celebration-toast hidden" id="celebrationToast">
-          <div class="celebration-toast__inner">
-            <span class="celebration-emoji" aria-hidden="true">🎉</span>
-            <div>
-              <strong>Yayyy! Chúc mừng sinh nhật <span id="toastName">Minh Anh</span>!</strong>
-              <p>Điều ước vừa rồi chắc chắn sẽ thành hiện thực. Kéo xuống nhận bó hoa xinh tặng cậu nha! ✨</p>
-            </div>
-          </div>
-          <a href="#bouquetSection" class="scroll-down-chip">Nhận bó hoa tặng cậu 💐 ↓</a>
-        </div>
-      </div>
     </section>
 
-    <!-- PHẦN 2: BÓ HOA CHUYỂN ĐỘNG TẶNG SINH NHẬT -->
+    <!-- BÓ HOA CHUYỂN ĐỘNG TRUNG TÂM -->
     <section class="bouquet-section" id="bouquetSection" aria-label="Bó hoa chúc mừng sinh nhật">
       <div class="bouquet-stage" id="bouquetStage">
         <div class="bouquet-aura" aria-hidden="true"></div>
@@ -268,7 +159,7 @@
           type="button"
           class="bouquet-interactive"
           id="bouquetInteractive"
-          aria-label="Chạm vào bó hoa để tung cánh hoa chúc mừng"
+          aria-label="Chạm vào bó hoa để tung cánh hoa và bắn pháo hoa chúc mừng"
         >
           <span class="bouquet-parallax" id="bouquetParallax">
             <span class="bouquet-motion">
@@ -289,11 +180,14 @@
           <p class="bouquet-message" id="bouquetMessage">
             Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!
           </p>
-          <button type="button" class="heart-burst-btn" id="acceptBouquetBtn">
-            <span aria-hidden="true">🌸</span>
-            <span>Chạm nhận hoa &amp; tung cánh hoa</span>
-            <span class="hug-count" id="flowerCount">0</span>
-          </button>
+          <div class="bouquet-actions">
+            <button type="button" class="heart-burst-btn" id="acceptBouquetBtn">
+              <span aria-hidden="true">🌸</span>
+              <span>Chạm nhận hoa &amp; tung cánh hoa</span>
+              <span class="hug-count" id="flowerCount">0</span>
+            </button>
+          </div>
+          <p class="tap-hint">Chạm vào bó hoa hoặc bất kỳ đâu trên màn hình để bắn thêm pháo hoa nha ✨</p>
         </div>
       </div>
     </section>
@@ -333,16 +227,10 @@
               <input type="text" id="inputDate" maxlength="30" placeholder="VD: 28 / 12" />
             </label>
           </div>
-          <div class="form-row-2">
-            <label class="field">
-              <span>Số nến trên bánh (3 - 7)</span>
-              <input type="number" id="inputCandleCount" min="3" max="7" />
-            </label>
-            <label class="field">
-              <span>Lời chào dưới tiêu đề</span>
-              <input type="text" id="inputHeroSubtitle" maxlength="140" />
-            </label>
-          </div>
+          <label class="field">
+            <span>Lời chào dưới tiêu đề</span>
+            <input type="text" id="inputHeroSubtitle" maxlength="140" />
+          </label>
           <div class="passcode-config-box">
             <label class="checkbox-field">
               <input type="checkbox" id="inputRequirePasscode" checked />
