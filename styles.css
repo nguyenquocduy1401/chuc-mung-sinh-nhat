@@ -663,11 +663,348 @@ body.modal-open {
 }
 
 /* ============================================================
+   BANNER DÂY ĐÈN TREO 5 ẢNH KỶ NIỆM PHÍA TRÊN BÓ HOA
+   ============================================================ */
+
+.photo-banner-section {
+  margin-top: 16px;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 6;
+}
+
+.photo-banner-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 6px 6px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 118, 116, 0.35) transparent;
+}
+
+.photo-garland {
+  position: relative;
+  width: 100%;
+  min-width: 780px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+.garland-string-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.fairy-lights circle {
+  filter: drop-shadow(0 0 6px rgba(255, 205, 86, 0.95));
+  animation: fairyGlow 2.4s ease-in-out infinite alternate;
+}
+
+.fairy-lights circle:nth-child(2n) {
+  animation-delay: -1.1s;
+}
+
+.fairy-lights circle:nth-child(3n) {
+  animation-duration: 3s;
+}
+
+@keyframes fairyGlow {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+.hanging-photos-row {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+}
+
+/* Từng khung ảnh Polaroid kẹp trên dây, đung đưa nhẹ theo vòng cung dây */
+.hanging-photo {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 168px;
+  margin-top: var(--drop, 12px);
+  border: 1px solid rgba(232, 209, 198, 0.85);
+  background: #ffffff;
+  padding: 8px 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(145, 88, 74, 0.15);
+  cursor: pointer;
+  text-align: center;
+  transform-origin: top center;
+  animation: photoSway var(--sway-dur, 4.8s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  transition: box-shadow 0.25s ease, z-index 0.1s ease;
+  outline: none;
+}
+
+.hanging-photo:hover,
+.hanging-photo:focus-visible {
+  animation-play-state: paused;
+  transform: rotate(0deg) translateY(-4px) scale(1.06);
+  box-shadow: 0 20px 34px rgba(145, 88, 74, 0.24);
+  z-index: 12;
+}
+
+/* Kẹp gỗ pastel nhỏ ở đỉnh khung ảnh */
+.photo-clip {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f3c8a4 0%, #dfa67a 100%);
+  border: 1px solid rgba(160, 104, 68, 0.32);
+  box-shadow: 0 3px 6px rgba(132, 82, 54, 0.22);
+  z-index: 4;
+}
+
+.photo-clip::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: rgba(124, 72, 46, 0.35);
+  border-radius: 2px;
+}
+
+@keyframes photoSway {
+  0%, 100% {
+    transform: rotate(var(--base-rot, -3deg));
+  }
+  50% {
+    transform: rotate(var(--alt-rot, 3deg));
+  }
+}
+
+.hanging-photo__frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--slot-bg, linear-gradient(135deg, #fff1eb, #ffe5ee));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  position: relative;
+}
+
+.hanging-photo__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.photo-placeholder-hint {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 0 8px;
+  line-height: 1.3;
+}
+
+.hanging-photo__caption {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Lightbox xem ảnh lớn */
+.lightbox-card {
+  position: relative;
+  width: min(540px, 100%);
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 28px 64px rgba(55, 31, 26, 0.32);
+  animation: cardPopIn 0.3s ease both;
+}
+
+.lightbox-card .modal-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+.lightbox-media {
+  width: 100%;
+  max-height: 64vh;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff6f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-media img {
+  width: 100%;
+  max-height: 64vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-empty {
+  padding: 46px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-empty span {
+  font-size: 2.8rem;
+}
+
+.lightbox-empty p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.lightbox-caption-wrap {
+  text-align: center;
+  margin-top: 14px;
+}
+
+.lightbox-caption {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--ink-primary);
+}
+
+/* Danh sách chỉnh sửa 5 ảnh trong bảng Tùy chỉnh */
+.form-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.form-section-head h3 {
+  margin: 0;
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(239, 118, 116, 0.35);
+  background: #fff5f3;
+  color: var(--accent-coral-dark);
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  background: #ffe8e5;
+}
+
+.photo-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.photo-editor-item {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 15px;
+  background: #fff7f2;
+  border: 1px solid rgba(164, 114, 98, 0.18);
+  align-items: center;
+}
+
+.photo-editor-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(164, 114, 98, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.photo-editor-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photo-editor-fields input[type="text"] {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(164, 114, 98, 0.24);
+  background: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.photo-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================================
    SÂN KHẤU BÓ HOA CHUYỂN ĐỘNG TRUNG TÂM
    ============================================================ */
 
 .bouquet-section {
-  margin-top: 14px;
+  margin-top: 2px;
   text-align: center;
   flex: 1;
   display: flex;
