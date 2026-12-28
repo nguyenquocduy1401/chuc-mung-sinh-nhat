@@ -1195,62 +1195,181 @@ body.modal-open {
 }
 
 /* ============================================================
-   CHƯƠNG 4: CHỌN MỘT ĐIỀU ƯỚC (4 THẺ GIẤY TREO)
+   CHƯƠNG 4: CHỌN MỘT ĐIỀU ƯỚC (4 TẤM THIỆP VIỀN VÀNG TINH TẾ)
    ============================================================ */
 
 .wish-tags-grid {
-  width: min(540px, 100%);
+  width: min(620px, 100%);
   margin: 28px auto 18px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
-.wish-tag-btn {
+.wish-card-btn {
   position: relative;
-  padding: 28px 18px 22px;
-  border-radius: 16px;
-  border: 1.5px solid rgba(226, 189, 118, 0.55);
-  background:
-    radial-gradient(circle at 85% 20%, rgba(242, 167, 184, 0.25), transparent 55%),
-    linear-gradient(170deg, #faf0e0 0%, #eedbc1 100%);
+  overflow: hidden;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(226, 189, 118, 0.65);
+  background: var(--card-paper, linear-gradient(165deg, #fbf3e6 0%, #efdec5 100%));
   color: #4b2d22;
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 700;
+  text-align: center;
   cursor: pointer;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.36);
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, opacity 0.4s ease;
+  transform: rotate(var(--card-rot, 0deg));
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.3s ease,
+    opacity 0.4s ease;
 }
 
-/* Lỗ xỏ dây nhỏ trên thẻ điều ước */
-.wish-tag-btn::before {
+/* Ánh sáng lướt chéo nhẹ trên mặt thiệp khi rê chuột */
+.wish-card-btn::after {
   content: "";
   position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #2c1520;
-  border: 1.5px solid #c9a24b;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 252, 240, 0.55) 50%,
+    transparent 65%
+  );
+  transform: translateX(-70%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
 }
 
-.wish-tag-btn:hover {
-  transform: translateY(-5px) scale(1.03);
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 217, 142, 0.34);
+.wish-card-btn:hover::after {
+  transform: translateX(70%);
 }
 
-.wish-tag-btn.is-chosen {
-  transform: translateY(-4px) scale(1.05);
+.wish-card-btn:hover {
+  transform: translateY(-7px) rotate(0deg) scale(1.03);
   border-color: var(--gold-bright);
-  box-shadow: 0 0 32px rgba(255, 217, 142, 0.72), 0 16px 32px rgba(0, 0, 0, 0.42);
+  box-shadow:
+    0 24px 44px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(255, 217, 142, 0.38);
+  z-index: 4;
 }
 
-.wish-tag-btn.is-dimmed {
-  opacity: 0.32;
-  transform: scale(0.96);
+.wish-card-btn.is-chosen {
+  transform: translateY(-6px) rotate(0deg) scale(1.05);
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 0 38px rgba(255, 217, 142, 0.76),
+    0 20px 40px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+
+.wish-card-btn.is-dimmed {
+  opacity: 0.3;
+  transform: scale(0.95) rotate(var(--card-rot, 0deg));
+}
+
+/* Khung viền đôi bên trong giống thiệp giấy mỹ thuật cao cấp */
+.wish-card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 158px;
+  padding: 20px 14px 18px;
+  border-radius: 9px;
+  border: 1px solid rgba(196, 152, 76, 0.48);
+  box-shadow: inset 0 0 0 3px rgba(255, 250, 240, 0.55), inset 0 0 0 4px rgba(196, 152, 76, 0.22);
+}
+
+/* Họa tiết cành hoa/ngôi sao ở góc thiệp */
+.wish-card-ornament {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.wish-card-ornament--tl {
+  top: 4px;
+  left: 4px;
+}
+
+.wish-card-ornament--br {
+  bottom: 4px;
+  right: 4px;
+  transform: rotate(180deg);
+}
+
+/* Con dấu sáp vàng nổi ở đầu tấm thiệp */
+.wish-card-seal {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f7d98b, #ba7e32);
+  color: #361722;
+  font-size: 0.86rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  box-shadow:
+    0 4px 10px rgba(112, 66, 28, 0.28),
+    inset 0 1px 1px rgba(255, 250, 232, 0.65);
+  transition: transform 0.28s ease;
+}
+
+.wish-card-btn:hover .wish-card-seal,
+.wish-card-btn.is-chosen .wish-card-seal {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.wish-card-num {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9e7242;
+  margin-bottom: 5px;
+}
+
+.wish-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #4a291f;
+}
+
+.wish-card-sub {
+  margin-top: 6px;
+  font-family: var(--font-script);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: #825842;
+}
+
+.wish-card-stamp {
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(186, 126, 50, 0.14);
+  border: 1px solid rgba(186, 126, 50, 0.42);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #8c541f;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.wish-card-btn.is-chosen .wish-card-stamp {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .wish-feedback {
@@ -2351,9 +2470,21 @@ body.modal-open {
     gap: 12px;
   }
 
-  .wish-tag-btn {
-    padding: 24px 12px 18px;
-    font-size: 1.15rem;
+  .wish-card-btn {
+    padding: 8px;
+  }
+
+  .wish-card-inner {
+    min-height: 144px;
+    padding: 16px 10px 14px;
+  }
+
+  .wish-card-title {
+    font-size: 1.18rem;
+  }
+
+  .wish-card-sub {
+    font-size: 0.94rem;
   }
 
   .deckle-letter {
