@@ -1,43 +1,21 @@
 /**
  * LOGIC TƯƠNG TÁC CHÍNH CHO TRANG WEB CHÚC MỪNG SINH NHẬT
- * - Mở phong thư bằng ngày sinh nhật & phát nhạc
- * - Thổi nến tương tác (bấm từng nến, nút thổi, phím Space, hoặc thổi bằng Micro)
- * - Pháo hoa chúc mừng & chạm màn hình bắn thêm pháo hoa
- * - Bó hoa chuyển động lung linh có hiệu ứng tương tác tung cánh hoa & nghiêng nhẹ theo chuột
+ * - Mở phong thư bằng ngày sinh nhật (mặc định nhập số bất kỳ đều mở được) & phát nhạc
+ * - Pháo hoa & pháo giấy chúc mừng tự động bùng nổ khi mở thiệp, bấm bất kỳ đâu bắn thêm pháo hoa
+ * - Bó hoa hồng pastel chuyển động lung linh, nghiêng nhẹ theo chuột và tung cánh hoa khi chạm
  * - Bảng tùy chỉnh nhanh (đổi tên, tuổi, ngày mở khóa, lời chúc & ảnh bó hoa)
  */
 
 (function () {
   const STORAGE_KEY = "birthday_web_custom_v1";
 
-  const CANDLE_COLORS = [
-    ["#f99fa5", "#fff6f4"],
-    ["#f9d07a", "#fffaf0"],
-    ["#9adbc5", "#f4fdf9"],
-    ["#c7b7f5", "#f8f6ff"],
-    ["#f8b498", "#fff6f0"],
-    ["#f5a7c8", "#fff5fa"],
-    ["#9fd3f0", "#f4faff"]
-  ];
-
   const DEFAULT_CONFIG = deepClone(window.BIRTHDAY_CONFIG || {});
   let activeConfig = loadInitialConfig();
   let isGiftMode = false;
-
-  // Trạng thái nến, hoa & micro
-  let litCount = 0;
-  let totalCandles = 5;
-  let hasCelebrated = false;
+  let hasOpened = false;
   let flowerCounter = 0;
   let draftBouquetImage = activeConfig.bouquetImage || "images/bouquet.png";
 
-  let micStream = null;
-  let micAudioCtx = null;
-  let micAnalyser = null;
-  let micRafId = null;
-  let blowHoldFrames = 0;
-
-  // Tham chiếu DOM
   const els = {
     canvas: document.getElementById("fireworksCanvas"),
     ambientParticles: document.getElementById("ambientParticles"),
@@ -63,20 +41,6 @@
     heroDate: document.getElementById("heroDate"),
     heroName: document.getElementById("heroName"),
     heroSubtitle: document.getElementById("heroSubtitle"),
-    cakeTag: document.getElementById("cakeTag"),
-
-    cakeStage: document.getElementById("cakeStage"),
-    candlesRow: document.getElementById("candlesRow"),
-    wishStatusText: document.getElementById("wishStatusText"),
-    micMeterBox: document.getElementById("micMeterBox"),
-    micBarFill: document.getElementById("micBarFill"),
-    stopMicBtn: document.getElementById("stopMicBtn"),
-    blowAllBtn: document.getElementById("blowAllBtn"),
-    micBlowBtn: document.getElementById("micBlowBtn"),
-    relightBtn: document.getElementById("relightBtn"),
-    cakeHint: document.getElementById("cakeHint"),
-    celebrationToast: document.getElementById("celebrationToast"),
-    toastName: document.getElementById("toastName"),
 
     bouquetStage: document.getElementById("bouquetStage"),
     bouquetPetals: document.getElementById("bouquetPetals"),
@@ -95,7 +59,6 @@
     inputAge: document.getElementById("inputAge"),
     inputNickname: document.getElementById("inputNickname"),
     inputDate: document.getElementById("inputDate"),
-    inputCandleCount: document.getElementById("inputCandleCount"),
     inputHeroSubtitle: document.getElementById("inputHeroSubtitle"),
     inputRequirePasscode: document.getElementById("inputRequirePasscode"),
     passcodeSettingsGroup: document.getElementById("passcodeSettingsGroup"),
@@ -200,18 +163,13 @@
       els.introCustomizeBtn.classList.remove("hidden");
     }
 
-    // Phần bánh kem
+    // Tiêu đề chúc mừng
     els.heroAge.textContent = cfg.age;
     els.heroDate.textContent = cfg.birthdayDate;
     els.heroName.textContent = cfg.recipientName;
     els.heroSubtitle.textContent = cfg.heroSubtitle;
-    els.cakeTag.textContent = `Tuổi ${cfg.age} ✨`;
-    els.toastName.textContent = cfg.recipientName;
 
-    // Dựng hàng nến sinh nhật
-    renderCandles(cfg.candleCount || 5);
-
-    // Phần bó hoa chuyển động
+    // Bó hoa chuyển động
     els.bouquetImg.src = cfg.bouquetImage || "images/bouquet.png";
     els.bouquetTitle.textContent =
       cfg.bouquetTitle || `Tặng ${cfg.recipientName} bó hoa xinh nhất hôm nay 💐`;
@@ -220,232 +178,8 @@
       "Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!";
   }
 
-  function renderCandles(count) {
-    totalCandles = Math.max(3, Math.min(7, Number(count) || 5));
-    litCount = totalCandles;
-    hasCelebrated = false;
-
-    els.candlesRow.innerHTML = "";
-    els.candlesRow.classList.toggle("candles-row--many", totalCandles >= 6);
-    els.cakeStage.classList.remove("all-out", "is-celebrating");
-    els.celebrationToast.classList.add("hidden");
-    els.relightBtn.classList.add("hidden");
-    els.blowAllBtn.classList.remove("hidden");
-    els.wishStatusText.textContent =
-      "Nhắm mắt lại, ước một điều thật đẹp rồi thổi nến nhé!";
-
-    for (let i = 0; i < totalCandles; i++) {
-      const [colA, colB] = CANDLE_COLORS[i % CANDLE_COLORS.length];
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "candle";
-      btn.setAttribute("aria-label", `Thổi tắt ngọn nến số ${i + 1}`);
-      btn.dataset.index = String(i);
-      btn.style.setProperty("--candle-a", colA);
-      btn.style.setProperty("--candle-b", colB);
-
-      const heightOffset = i === Math.floor(totalCandles / 2) ? 6 : i % 2 === 0 ? 0 : 3;
-
-      btn.innerHTML = `
-        <span class="candle-flame-wrap">
-          <span class="candle-smoke s1"></span>
-          <span class="candle-smoke s2"></span>
-          <span class="candle-flame"></span>
-        </span>
-        <span class="candle-wick"></span>
-        <span class="candle-body" style="height: ${44 + heightOffset}px"></span>
-      `;
-
-      btn.addEventListener("click", () => {
-        extinguishCandle(btn);
-      });
-
-      els.candlesRow.appendChild(btn);
-    }
-  }
-
   /* ============================================================
-     TƯƠNG TÁC THỔI NẾN (BẤM NẾN, NÚT THỔI, MICROPHONE)
-     ============================================================ */
-
-  function extinguishCandle(candleEl, silent = false) {
-    if (
-      !candleEl ||
-      candleEl.classList.contains("is-out") ||
-      candleEl.dataset.extinguishing === "1"
-    ) {
-      return;
-    }
-
-    candleEl.dataset.extinguishing = "1";
-    candleEl.classList.add("is-blowing");
-    if (!silent && window.BirthdayAudio) {
-      window.BirthdayAudio.playCandleBlow();
-    }
-
-    window.setTimeout(() => {
-      candleEl.classList.remove("is-blowing");
-      candleEl.classList.add("is-out", "just-blown");
-      candleEl.setAttribute("aria-disabled", "true");
-
-      window.setTimeout(() => {
-        candleEl.classList.remove("just-blown");
-      }, 1500);
-
-      litCount = els.candlesRow.querySelectorAll(".candle:not(.is-out)").length;
-      updateWishProgress();
-    }, 140);
-  }
-
-  function updateWishProgress() {
-    if (litCount > 0) {
-      els.wishStatusText.textContent = `Còn ${litCount} ngọn nến đang cháy — thổi nốt để bắn pháo hoa nhé! ✨`;
-      return;
-    }
-
-    if (hasCelebrated) return;
-    hasCelebrated = true;
-
-    stopMicListening();
-
-    els.cakeStage.classList.add("all-out", "is-celebrating");
-    els.wishStatusText.textContent = `Chúc mừng sinh nhật ${activeConfig.recipientName}! 🎆🎂`;
-    els.blowAllBtn.classList.add("hidden");
-    els.relightBtn.classList.remove("hidden");
-    els.celebrationToast.classList.remove("hidden");
-
-    if (window.BirthdayAudio) {
-      window.BirthdayAudio.playCelebrationFanfare();
-    }
-    if (window.FireworksEngine) {
-      window.FireworksEngine.startGrandShow();
-    }
-  }
-
-  function blowAllCandlesSweep() {
-    const litCandles = Array.from(els.candlesRow.querySelectorAll(".candle:not(.is-out)"));
-    if (litCandles.length === 0) return;
-
-    if (window.BirthdayAudio) {
-      window.BirthdayAudio.playCandleBlow();
-    }
-
-    litCandles.forEach((candleEl, idx) => {
-      candleEl.classList.add("is-blowing");
-      window.setTimeout(() => {
-        extinguishCandle(candleEl, true);
-      }, idx * 120);
-    });
-  }
-
-  function relightCandles() {
-    if (window.BirthdayAudio) {
-      window.BirthdayAudio.playRelight();
-    }
-    renderCandles(activeConfig.candleCount || 5);
-  }
-
-  async function toggleMicBlow() {
-    if (micStream) {
-      stopMicListening();
-      return;
-    }
-
-    if (litCount === 0) {
-      relightCandles();
-    }
-
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      els.wishStatusText.textContent =
-        "Trình duyệt chưa hỗ trợ Micro ở chế độ này — cậu bấm trực tiếp vào nến hoặc nút 'Thổi tắt nến' nhé!";
-      return;
-    }
-
-    try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      micAudioCtx = new AudioCtx();
-      const source = micAudioCtx.createMediaStreamSource(micStream);
-      micAnalyser = micAudioCtx.createAnalyser();
-      micAnalyser.fftSize = 512;
-      source.connect(micAnalyser);
-
-      els.micMeterBox.classList.remove("hidden");
-      els.micBlowBtn.classList.add("is-listening");
-      els.micBlowBtn.innerHTML = `<span aria-hidden="true">🎤</span><span>Đang bật Micro...</span>`;
-      els.wishStatusText.textContent = "Đưa gần micro và thổi một hơi nhẹ nhàng vào bánh kem nhé! 💨";
-
-      blowHoldFrames = 0;
-      monitorMicBlow();
-    } catch (_) {
-      els.wishStatusText.textContent =
-        "Không truy cập được Micro — không sao đâu, cậu bấm trực tiếp vào nến hoặc nút 'Thổi tắt nến' nha! 💨";
-      stopMicListening();
-    }
-  }
-
-  function monitorMicBlow() {
-    if (!micAnalyser) return;
-    const data = new Uint8Array(micAnalyser.fftSize);
-    micAnalyser.getByteTimeDomainData(data);
-
-    let sumSq = 0;
-    for (let i = 0; i < data.length; i++) {
-      const normalized = (data[i] - 128) / 128;
-      sumSq += normalized * normalized;
-    }
-    const rms = Math.sqrt(sumSq / data.length);
-    const levelPct = Math.min(100, Math.round(rms * 380));
-    els.micBarFill.style.width = `${levelPct}%`;
-
-    const litCandles = Array.from(els.candlesRow.querySelectorAll(".candle:not(.is-out)"));
-
-    if (rms > 0.085) {
-      litCandles.forEach((c) => c.classList.add("is-blowing"));
-      blowHoldFrames += 1;
-
-      if (rms > 0.19 && blowHoldFrames > 6) {
-        blowAllCandlesSweep();
-        blowHoldFrames = 0;
-      } else if (blowHoldFrames >= 10 && litCandles.length > 0) {
-        const pick = litCandles[Math.floor(Math.random() * litCandles.length)];
-        extinguishCandle(pick);
-        blowHoldFrames = 0;
-      }
-    } else {
-      litCandles.forEach((c) => c.classList.remove("is-blowing"));
-      blowHoldFrames = Math.max(0, blowHoldFrames - 1);
-    }
-
-    if (micStream && litCount > 0) {
-      micRafId = requestAnimationFrame(monitorMicBlow);
-    }
-  }
-
-  function stopMicListening() {
-    if (micRafId) {
-      cancelAnimationFrame(micRafId);
-      micRafId = null;
-    }
-    if (micStream) {
-      micStream.getTracks().forEach((track) => track.stop());
-      micStream = null;
-    }
-    if (micAudioCtx) {
-      micAudioCtx.close().catch(() => {});
-      micAudioCtx = null;
-    }
-    micAnalyser = null;
-
-    els.candlesRow.querySelectorAll(".candle").forEach((c) => c.classList.remove("is-blowing"));
-    els.micMeterBox.classList.add("hidden");
-    els.micBarFill.style.width = "0%";
-    els.micBlowBtn.classList.remove("is-listening");
-    els.micBlowBtn.innerHTML = `<span aria-hidden="true">🎤</span><span>Thổi bằng Micro</span>`;
-  }
-
-  /* ============================================================
-     MỞ PHONG THƯ BẰNG NGÀY SINH NHẬT & HIỆU ỨNG BÓ HOA
+     MỞ PHONG THƯ BẰNG NGÀY SINH NHẬT, PHÁO HOA & BÓ HOA
      ============================================================ */
 
   function updateMusicButtonUI(isPlaying) {
@@ -611,19 +345,20 @@
       els.birthdayPasscodeInput.classList.add("is-success");
     }
 
+    hasOpened = true;
     els.envelopeVisual.classList.add("is-opening");
 
     if (els.startWithMusicCheck.checked && window.BirthdayAudio) {
       window.BirthdayAudio.startMusic();
       updateMusicButtonUI(true);
     } else if (window.BirthdayAudio) {
-      window.BirthdayAudio.playChime();
+      window.BirthdayAudio.playCelebrationFanfare();
     }
 
     window.setTimeout(() => {
       els.introOverlay.classList.add("is-hidden");
       if (window.FireworksEngine) {
-        window.FireworksEngine.rainConfetti(42);
+        window.FireworksEngine.startGrandShow();
       }
     }, 480);
   }
@@ -664,16 +399,15 @@
     els.bouquetPetals.innerHTML = "";
     const petalColors = ["#ffb8c9", "#ffd1dc", "#ffdfe5", "#f9a7b8", "#ffe6cf"];
 
-    // 11 cánh hoa hồng bay nhẹ xung quanh bó hoa
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 12; i++) {
       const petal = document.createElement("span");
       petal.className = "floating-petal";
       const w = 10 + Math.random() * 8;
       const h = 12 + Math.random() * 10;
       petal.style.width = `${w}px`;
       petal.style.height = `${h}px`;
-      petal.style.left = `${16 + Math.random() * 68}%`;
-      petal.style.top = `${36 + Math.random() * 44}%`;
+      petal.style.left = `${14 + Math.random() * 72}%`;
+      petal.style.top = `${34 + Math.random() * 46}%`;
       petal.style.background = petalColors[i % petalColors.length];
       petal.style.setProperty("--petal-dx", `${Math.round((Math.random() - 0.5) * 110)}px`);
       petal.style.setProperty("--petal-rot", `${Math.round((Math.random() - 0.5) * 320)}deg`);
@@ -682,13 +416,12 @@
       els.bouquetPetals.appendChild(petal);
     }
 
-    // 7 ngôi sao lấp lánh quanh bó hoa
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 8; i++) {
       const star = document.createElement("span");
       star.className = "floating-twinkle";
       star.textContent = "✦";
-      star.style.left = `${14 + Math.random() * 72}%`;
-      star.style.top = `${14 + Math.random() * 58}%`;
+      star.style.left = `${12 + Math.random() * 76}%`;
+      star.style.top = `${12 + Math.random() * 60}%`;
       star.style.fontSize = `${0.8 + Math.random() * 0.7}rem`;
       star.style.animationDuration = `${2.2 + Math.random() * 2.2}s`;
       star.style.animationDelay = `${-Math.random() * 4}s`;
@@ -716,7 +449,7 @@
     }
     spawnFloatingEmojis(cx, cy, ["🌸", "🌷", "💐", "💖", "✨"]);
     if (window.FireworksEngine) {
-      window.FireworksEngine.burstAt(cx, cy, 22);
+      window.FireworksEngine.burstAt(cx, cy, 24);
     }
   }
 
@@ -729,7 +462,6 @@
     els.inputAge.value = activeConfig.age || 20;
     els.inputNickname.value = activeConfig.nickname || "";
     els.inputDate.value = activeConfig.birthdayDate || "";
-    els.inputCandleCount.value = activeConfig.candleCount || 5;
     els.inputHeroSubtitle.value = activeConfig.heroSubtitle || "";
 
     const lockEnabled = activeConfig.requireBirthdayPasscode !== false;
@@ -791,7 +523,6 @@
   function collectFormConfig() {
     const name = els.inputRecipientName.value.trim() || "Bạn thân";
     const age = Math.max(1, Math.min(120, Number(els.inputAge.value) || 20));
-    const candles = Math.max(3, Math.min(7, Number(els.inputCandleCount.value) || 5));
 
     return {
       ...activeConfig,
@@ -799,7 +530,6 @@
       age,
       nickname: els.inputNickname.value.trim() || name,
       birthdayDate: els.inputDate.value.trim() || "Hôm nay",
-      candleCount: candles,
       heroSubtitle:
         els.inputHeroSubtitle.value.trim() ||
         "Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!",
@@ -852,7 +582,6 @@
       requireBirthdayPasscode: cfg.requireBirthdayPasscode,
       passcodeMode: cfg.passcodeMode,
       birthdayPasscode: cfg.birthdayPasscode,
-      candleCount: cfg.candleCount,
       bouquetTitle: cfg.bouquetTitle,
       bouquetMessage: cfg.bouquetMessage
     };
@@ -922,12 +651,6 @@
 
     els.openCustomizerBtn.addEventListener("click", openCustomizer);
 
-    // Tương tác bánh kem & nến
-    els.blowAllBtn.addEventListener("click", blowAllCandlesSweep);
-    els.micBlowBtn.addEventListener("click", toggleMicBlow);
-    els.stopMicBtn.addEventListener("click", stopMicListening);
-    els.relightBtn.addEventListener("click", relightCandles);
-
     // Tương tác bó hoa chuyển động
     els.bouquetInteractive.addEventListener("click", (e) => {
       triggerBouquetBloom(e.clientX, e.clientY);
@@ -951,28 +674,16 @@
       els.bouquetParallax.style.setProperty("--tilt-x", "0deg");
     });
 
-    // Phím Space để thổi nến nhanh, Esc để đóng bảng tùy chỉnh
+    // Đóng bảng tùy chỉnh bằng Esc
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (!els.customizerModal.classList.contains("hidden")) closeCustomizer();
-        return;
-      }
-
-      const tag = document.activeElement && document.activeElement.tagName;
-      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON";
-      const modalVisible =
-        !els.customizerModal.classList.contains("hidden") ||
-        !els.introOverlay.classList.contains("is-hidden");
-
-      if (e.code === "Space" && !isTyping && !modalVisible && litCount > 0) {
-        e.preventDefault();
-        blowAllCandlesSweep();
+      if (e.key === "Escape" && !els.customizerModal.classList.contains("hidden")) {
+        closeCustomizer();
       }
     });
 
-    // Bấm chỗ trống sau khi đã thổi nến để bắn pháo hoa ngay vị trí bấm
+    // Bấm chỗ trống sau khi đã mở thiệp để bắn pháo hoa ngay vị trí bấm
     document.addEventListener("click", (e) => {
-      if (!hasCelebrated) return;
+      if (!hasOpened) return;
       if (!els.customizerModal.classList.contains("hidden")) return;
       if (e.target.closest("button, a, input, textarea, select, label")) return;
 
