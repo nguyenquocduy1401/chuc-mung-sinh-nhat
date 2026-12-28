@@ -10,11 +10,20 @@
   const STORAGE_KEY = "birthday_web_custom_v1";
 
   const DEFAULT_CONFIG = deepClone(window.BIRTHDAY_CONFIG || {});
+  const SLOT_DECOR = [
+    { icon: "📸", bg: "linear-gradient(135deg, #fff0eb, #ffe2e8)" },
+    { icon: "🌷", bg: "linear-gradient(135deg, #fff6e0, #ffe8d6)" },
+    { icon: "💖", bg: "linear-gradient(135deg, #fde8f1, #f3e8ff)" },
+    { icon: "✨", bg: "linear-gradient(135deg, #e8f8f1, #fff4df)" },
+    { icon: "🎂", bg: "linear-gradient(135deg, #ffece6, #ffe3f0)" }
+  ];
+
   let activeConfig = loadInitialConfig();
   let isGiftMode = false;
   let hasOpened = false;
   let flowerCounter = 0;
   let draftBouquetImage = activeConfig.bouquetImage || "images/bouquet.png";
+  let draftBannerPhotos = [];
 
   const els = {
     canvas: document.getElementById("fireworksCanvas"),
@@ -42,6 +51,12 @@
     heroName: document.getElementById("heroName"),
     heroSubtitle: document.getElementById("heroSubtitle"),
 
+    hangingPhotosRow: document.getElementById("hangingPhotosRow"),
+    lightboxModal: document.getElementById("lightboxModal"),
+    closeLightboxBtn: document.getElementById("closeLightboxBtn"),
+    lightboxMedia: document.getElementById("lightboxMedia"),
+    lightboxCaption: document.getElementById("lightboxCaption"),
+
     bouquetStage: document.getElementById("bouquetStage"),
     bouquetPetals: document.getElementById("bouquetPetals"),
     bouquetInteractive: document.getElementById("bouquetInteractive"),
@@ -65,6 +80,8 @@
     inputPasscodeMode: document.getElementById("inputPasscodeMode"),
     passcodeSettingField: document.getElementById("passcodeSettingField"),
     inputBirthdayPasscode: document.getElementById("inputBirthdayPasscode"),
+    addBannerPhotoBtn: document.getElementById("addBannerPhotoBtn"),
+    bannerPhotoEditorList: document.getElementById("bannerPhotoEditorList"),
     inputBouquetTitle: document.getElementById("inputBouquetTitle"),
     inputBouquetMessage: document.getElementById("inputBouquetMessage"),
     inputBouquetFile: document.getElementById("inputBouquetFile"),
@@ -169,6 +186,9 @@
     els.heroName.textContent = cfg.recipientName;
     els.heroSubtitle.textContent = cfg.heroSubtitle;
 
+    // Banner dây treo 5 ảnh kỷ niệm phía trên bó hoa
+    renderBannerPhotos(cfg.bannerPhotos || DEFAULT_CONFIG.bannerPhotos || []);
+
     // Bó hoa chuyển động
     els.bouquetImg.src = cfg.bouquetImage || "images/bouquet.png";
     els.bouquetTitle.textContent =
@@ -176,6 +196,103 @@
     els.bouquetMessage.textContent =
       cfg.bouquetMessage ||
       "Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!";
+  }
+
+  function renderBannerPhotos(photos) {
+    els.hangingPhotosRow.innerHTML = "";
+    const list = Array.isArray(photos) && photos.length > 0 ? photos : DEFAULT_CONFIG.bannerPhotos || [];
+    const total = list.length;
+
+    list.forEach((item, idx) => {
+      const decor = SLOT_DECOR[idx % SLOT_DECOR.length];
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "hanging-photo";
+      card.setAttribute("aria-label", `Xem ảnh treo: ${item.caption || `Khoảnh khắc #${idx + 1}`}`);
+
+      // Tính tọa độ chính xác theo đường cong Bezier của dây treo để kẹp gỗ bám khít lên dây
+      const ratio = total > 1 ? idx / (total - 1) : 0.5;
+      const t = 0.11 + ratio * 0.78;
+      const ropeY = (14 + 120 * t * (1 - t)) * (68 / 76);
+      const dropPx = Math.round(ropeY - 15);
+      const baseRot = idx % 2 === 0 ? -3.4 : 2.8;
+      const altRot = idx % 2 === 0 ? 2.6 : -3.2;
+
+      card.style.setProperty("--drop", `${dropPx}px`);
+      card.style.setProperty("--base-rot", `${baseRot}deg`);
+      card.style.setProperty("--alt-rot", `${altRot}deg`);
+      card.style.setProperty("--sway-dur", `${4.4 + (idx % 3) * 0.7}s`);
+      card.style.setProperty("--sway-delay", `${-idx * 0.85}s`);
+
+      const clip = document.createElement("span");
+      clip.className = "photo-clip";
+      clip.setAttribute("aria-hidden", "true");
+
+      const frame = document.createElement("div");
+      frame.className = "hanging-photo__frame";
+      frame.style.setProperty("--slot-bg", decor.bg);
+
+      if (item.image && item.image.trim()) {
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.caption || `Ảnh kỷ niệm ${idx + 1}`;
+        img.loading = "lazy";
+        img.onerror = () => {
+          frame.innerHTML = `
+            <span class="photo-placeholder-icon" aria-hidden="true">${decor.icon}</span>
+            <span class="photo-placeholder-hint">Thêm ảnh #${idx + 1}</span>
+          `;
+        };
+        frame.appendChild(img);
+      } else {
+        const hintLabel = isGiftMode ? `Ảnh #${idx + 1}` : `Bấm để thêm ảnh #${idx + 1}`;
+        frame.innerHTML = `
+          <span class="photo-placeholder-icon" aria-hidden="true">${decor.icon}</span>
+          <span class="photo-placeholder-hint">${hintLabel}</span>
+        `;
+      }
+
+      const caption = document.createElement("p");
+      caption.className = "hanging-photo__caption";
+      caption.textContent = item.caption || `Khoảnh khắc #${idx + 1}`;
+
+      card.append(clip, frame, caption);
+      card.addEventListener("click", () => {
+        if ((!item.image || !item.image.trim()) && !isGiftMode) {
+          openCustomizer();
+          return;
+        }
+        openLightbox(item, idx);
+      });
+
+      els.hangingPhotosRow.appendChild(card);
+    });
+  }
+
+  function openLightbox(item, idx) {
+    els.lightboxMedia.innerHTML = "";
+    if (item.image && item.image.trim()) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.caption || `Ảnh kỷ niệm ${idx + 1}`;
+      els.lightboxMedia.appendChild(img);
+    } else {
+      const decor = SLOT_DECOR[idx % SLOT_DECOR.length];
+      els.lightboxMedia.innerHTML = `
+        <div class="lightbox-empty">
+          <span aria-hidden="true">${decor.icon}</span>
+          <p>Khung ảnh #${idx + 1} đang chờ ảnh của bạn!</p>
+        </div>
+      `;
+    }
+    els.lightboxCaption.textContent = item.caption || `Khoảnh khắc #${idx + 1}`;
+    els.lightboxModal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+  }
+
+  function closeLightbox() {
+    els.lightboxModal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
   }
 
   /* ============================================================
@@ -475,11 +592,130 @@
     els.inputBouquetTitle.value = activeConfig.bouquetTitle || "";
     els.inputBouquetMessage.value = activeConfig.bouquetMessage || "";
     draftBouquetImage = activeConfig.bouquetImage || "images/bouquet.png";
+    draftBannerPhotos = deepClone(activeConfig.bannerPhotos || DEFAULT_CONFIG.bannerPhotos || []);
+    renderBannerPhotoEditor();
     els.inputBouquetFile.value = "";
     els.shareFeedback.textContent = "";
 
     els.customizerModal.classList.remove("hidden");
     document.body.classList.add("modal-open");
+  }
+
+  function compressBannerPhotoFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const cctx = c.getContext("2d");
+          cctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/jpeg", 0.8));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderBannerPhotoEditor() {
+    els.bannerPhotoEditorList.innerHTML = "";
+
+    draftBannerPhotos.forEach((photo, idx) => {
+      const decor = SLOT_DECOR[idx % SLOT_DECOR.length];
+      const item = document.createElement("div");
+      item.className = "photo-editor-item";
+
+      const thumb = document.createElement("div");
+      thumb.className = "photo-editor-thumb";
+      if (photo.image && photo.image.trim()) {
+        const img = document.createElement("img");
+        img.src = photo.image;
+        img.alt = `Ảnh ${idx + 1}`;
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = decor.icon;
+      }
+
+      const fields = document.createElement("div");
+      fields.className = "photo-editor-fields";
+
+      const captionInput = document.createElement("input");
+      captionInput.type = "text";
+      captionInput.placeholder = `Chú thích ảnh #${idx + 1}...`;
+      captionInput.value = photo.caption || "";
+      captionInput.addEventListener("input", (e) => {
+        draftBannerPhotos[idx].caption = e.target.value;
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "photo-editor-actions";
+
+      const uploadLabel = document.createElement("label");
+      uploadLabel.className = "upload-label";
+      uploadLabel.innerHTML = `<span>📷 Chọn ảnh #${idx + 1}</span>`;
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = "image/*";
+      fileInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressBannerPhotoFile(file);
+          draftBannerPhotos[idx].image = dataUrl;
+          renderBannerPhotoEditor();
+          els.shareFeedback.textContent = `Đã chọn ảnh #${idx + 1} — nhớ bấm "Lưu & Áp dụng ✨" nhé!`;
+        } catch (_) {
+          els.shareFeedback.textContent = "Không đọc được tệp ảnh này, bạn thử chọn ảnh khác nhé!";
+        }
+      });
+      uploadLabel.appendChild(fileInput);
+      actions.appendChild(uploadLabel);
+
+      if (photo.image) {
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "remove-memory-btn";
+        clearBtn.textContent = "Bỏ ảnh";
+        clearBtn.addEventListener("click", () => {
+          draftBannerPhotos[idx].image = "";
+          renderBannerPhotoEditor();
+        });
+        actions.appendChild(clearBtn);
+      }
+
+      if (draftBannerPhotos.length > 1) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "remove-memory-btn";
+        delBtn.textContent = "Xóa khung";
+        delBtn.addEventListener("click", () => {
+          draftBannerPhotos.splice(idx, 1);
+          renderBannerPhotoEditor();
+        });
+        actions.appendChild(delBtn);
+      }
+
+      fields.append(captionInput, actions);
+      item.append(thumb, fields);
+      els.bannerPhotoEditorList.appendChild(item);
+    });
   }
 
   function closeCustomizer() {
@@ -540,6 +776,7 @@
         els.inputDate.value.trim() ||
         DEFAULT_CONFIG.birthdayPasscode ||
         "28/12",
+      bannerPhotos: deepClone(draftBannerPhotos),
       bouquetImage: draftBouquetImage || "images/bouquet.png",
       bouquetTitle:
         els.inputBouquetTitle.value.trim() || `Tặng ${name} bó hoa xinh nhất hôm nay 💐`,
@@ -674,22 +911,43 @@
       els.bouquetParallax.style.setProperty("--tilt-x", "0deg");
     });
 
-    // Đóng bảng tùy chỉnh bằng Esc
+    // Đóng Lightbox / bảng tùy chỉnh bằng Esc
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !els.customizerModal.classList.contains("hidden")) {
-        closeCustomizer();
+      if (e.key === "Escape") {
+        if (!els.lightboxModal.classList.contains("hidden")) closeLightbox();
+        if (!els.customizerModal.classList.contains("hidden")) closeCustomizer();
       }
+    });
+
+    // Lightbox ảnh
+    els.closeLightboxBtn.addEventListener("click", closeLightbox);
+    els.lightboxModal.addEventListener("click", (e) => {
+      if (e.target === els.lightboxModal) closeLightbox();
     });
 
     // Bấm chỗ trống sau khi đã mở thiệp để bắn pháo hoa ngay vị trí bấm
     document.addEventListener("click", (e) => {
       if (!hasOpened) return;
       if (!els.customizerModal.classList.contains("hidden")) return;
+      if (!els.lightboxModal.classList.contains("hidden")) return;
       if (e.target.closest("button, a, input, textarea, select, label")) return;
 
       if (window.FireworksEngine) {
         window.FireworksEngine.burstAt(e.clientX, e.clientY, 18);
       }
+    });
+
+    // Thêm khung ảnh trên banner
+    els.addBannerPhotoBtn.addEventListener("click", () => {
+      if (draftBannerPhotos.length >= 7) {
+        els.shareFeedback.textContent = "Tối đa 7 khung ảnh để dây treo luôn gọn đẹp nhé!";
+        return;
+      }
+      draftBannerPhotos.push({
+        image: "",
+        caption: `Khoảnh khắc #${draftBannerPhotos.length + 1}`
+      });
+      renderBannerPhotoEditor();
     });
 
     // Bảng tùy chỉnh
