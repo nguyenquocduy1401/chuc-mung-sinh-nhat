@@ -416,10 +416,12 @@
       resetWishScene();
     } else if (currentSceneIndex === 4) {
       replayHeartSpiralAnimation();
-      if (window.FireworksEngine) {
-        window.FireworksEngine.rainConfetti(38);
-        window.FireworksEngine.launchFirework();
-      }
+      window.setTimeout(() => {
+        if (currentSceneIndex === 4 && window.FireworksEngine) {
+          window.FireworksEngine.rainConfetti(22);
+          window.FireworksEngine.launchFirework();
+        }
+      }, 420);
     } else if (currentSceneIndex === 5) {
       prepareSkyScene();
     }
@@ -1125,7 +1127,7 @@
     els.heartMosaicGrid.classList.add("is-animating");
     heartAnimClearTimer = window.setTimeout(() => {
       els.heartMosaicGrid.classList.remove("is-animating");
-    }, 1900);
+    }, 1150);
   }
 
   function renderHeartMosaic(photos) {
@@ -1161,15 +1163,13 @@
         btn.type = "button";
         btn.className = "heart-tile";
 
-        // Hiệu ứng xoay tụ từ ngoài vào tâm trái tim
-        const dx = (c - 5) * 18;
-        const dy = (r - 4) * 16;
-        const rot = ((tileOrdinal % 2 === 0 ? 1 : -1) * (14 + (tileOrdinal % 5) * 7));
-        const delayMs = Math.round(tileOrdinal * 14);
+        // Hiệu ứng tụ mượt vào tâm trái tim (nhẹ & nhanh trên mọi thiết bị)
+        const dx = (c - 5) * 12;
+        const dy = (r - 4) * 10;
+        const delayMs = Math.round(tileOrdinal * 7);
 
         btn.style.setProperty("--tx", `${dx}px`);
         btn.style.setProperty("--ty", `${dy}px`);
-        btn.style.setProperty("--trot", `${rot}deg`);
         btn.style.setProperty("--tile-delay", `${delayMs}ms`);
 
         if (hasRealPhotos) {
@@ -1179,6 +1179,7 @@
           img.src = item.image;
           img.alt = item.caption || `Ảnh kỷ niệm ${photoIdx + 1}`;
           img.loading = "lazy";
+          img.decoding = "async";
           btn.appendChild(img);
         } else {
           const warm = HEART_WARM_TILES[photoIdx];
@@ -1347,7 +1348,7 @@
     let pos = 0;
     const step = () => {
       if (typewriterDone) return;
-      pos += 1;
+      pos = Math.min(typewriterFullText.length, pos + 2);
       els.letterTypedBody.textContent = typewriterFullText.slice(0, pos);
 
       if (pos >= typewriterFullText.length) {
@@ -1356,11 +1357,11 @@
       }
 
       const ch = typewriterFullText[pos - 1];
-      const delay = ch === "\n" ? 210 : ch === "." || ch === "!" || ch === "?" ? 140 : 22;
+      const delay = ch === "\n" ? 160 : ch === "." || ch === "!" || ch === "?" ? 110 : 30;
       typewriterTimer = window.setTimeout(step, delay);
     };
 
-    typewriterTimer = window.setTimeout(step, 260);
+    typewriterTimer = window.setTimeout(step, 180);
   }
 
   function finishLetterTypewriter() {
@@ -1411,11 +1412,11 @@
     els.launchStarBtn.classList.add("is-launching");
     if (window.BirthdayAudio) window.BirthdayAudio.playCelebrationFanfare();
 
-    // Loạt 14 sao băng chéo rực rỡ + pháo hoa đêm
-    for (let i = 0; i < 14; i++) {
+    // Loạt 8 sao băng mượt mà + pháo hoa đêm tối ưu
+    for (let i = 0; i < 8; i++) {
       window.setTimeout(() => {
         spawnShootingStar();
-      }, 280 + i * 240);
+      }, 280 + i * 320);
     }
 
     if (window.FireworksEngine) {
@@ -1434,16 +1435,16 @@
 
   function createNightStars() {
     els.nightStars.innerHTML = "";
-    const count = window.innerWidth < 640 ? 32 : 55;
+    const count = window.innerWidth < 640 ? 16 : 24;
     for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
       s.className = "bg-star";
-      const size = 1.6 + Math.random() * 2.6;
+      const size = 1.6 + Math.random() * 2.4;
       s.style.width = `${size}px`;
       s.style.height = `${size}px`;
       s.style.left = `${Math.random() * 100}%`;
       s.style.top = `${Math.random() * 100}%`;
-      s.style.animationDuration = `${2.2 + Math.random() * 3.4}s`;
+      s.style.animationDuration = `${2.6 + Math.random() * 3.4}s`;
       s.style.animationDelay = `${-Math.random() * 5}s`;
       els.nightStars.appendChild(s);
     }
@@ -1452,19 +1453,19 @@
   function createFallingPetals() {
     els.fallingPetals.innerHTML = "";
     const colors = ["#f8d6dc", "#fbdcc8", "#f3b8c6", "#f7e5cf", "#f5c5b8"];
-    const count = window.innerWidth < 640 ? 10 : 16;
+    const count = window.innerWidth < 640 ? 6 : 10;
     for (let i = 0; i < count; i++) {
       const p = document.createElement("span");
       p.className = "fall-petal";
-      const w = 10 + Math.random() * 8;
-      const h = 13 + Math.random() * 9;
+      const w = 10 + Math.random() * 7;
+      const h = 13 + Math.random() * 8;
       p.style.width = `${w}px`;
       p.style.height = `${h}px`;
       p.style.left = `${Math.random() * 100}%`;
       p.style.background = colors[i % colors.length];
-      p.style.setProperty("--fall-dx", `${Math.round((Math.random() - 0.5) * 160)}px`);
-      p.style.setProperty("--fall-rot", `${Math.round(220 + Math.random() * 320)}deg`);
-      p.style.animationDuration = `${8 + Math.random() * 7}s`;
+      p.style.setProperty("--fall-dx", `${Math.round((Math.random() - 0.5) * 140)}px`);
+      p.style.setProperty("--fall-rot", `${Math.round(220 + Math.random() * 280)}deg`);
+      p.style.animationDuration = `${9 + Math.random() * 6}s`;
       p.style.animationDelay = `${-Math.random() * 12}s`;
       els.fallingPetals.appendChild(p);
     }
@@ -1473,8 +1474,8 @@
   function createBouquetPetals() {
     els.bouquetPetals.innerHTML = "";
     const petalColors = ["#ffb8c9", "#ffd1dc", "#ffdfe5", "#f9a7b8", "#ffe6cf"];
-    const petalCount = window.innerWidth < 640 ? 8 : 12;
-    const starCount = window.innerWidth < 640 ? 5 : 8;
+    const petalCount = window.innerWidth < 640 ? 5 : 7;
+    const starCount = window.innerWidth < 640 ? 3 : 4;
 
     for (let i = 0; i < petalCount; i++) {
       const petal = document.createElement("span");
@@ -1877,13 +1878,19 @@
     els.acceptBouquetBtn.addEventListener("click", (e) => {
       triggerBouquetBloom(e.clientX, e.clientY);
     });
+    let tiltRaf = null;
     els.bouquetStage.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const rect = els.bouquetStage.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width - 0.5;
-      const relY = (e.clientY - rect.top) / rect.height - 0.5;
-      els.bouquetParallax.style.setProperty("--tilt-y", `${(relX * 10).toFixed(2)}deg`);
-      els.bouquetParallax.style.setProperty("--tilt-x", `${(-relY * 8).toFixed(2)}deg`);
+      if (e.pointerType !== "mouse" || tiltRaf) return;
+      const cx = e.clientX;
+      const cy = e.clientY;
+      tiltRaf = requestAnimationFrame(() => {
+        tiltRaf = null;
+        const rect = els.bouquetStage.getBoundingClientRect();
+        const relX = (cx - rect.left) / rect.width - 0.5;
+        const relY = (cy - rect.top) / rect.height - 0.5;
+        els.bouquetParallax.style.setProperty("--tilt-y", `${(relX * 8).toFixed(2)}deg`);
+        els.bouquetParallax.style.setProperty("--tilt-x", `${(-relY * 6).toFixed(2)}deg`);
+      });
     });
     els.bouquetStage.addEventListener("pointerleave", () => {
       els.bouquetParallax.style.setProperty("--tilt-y", "0deg");
