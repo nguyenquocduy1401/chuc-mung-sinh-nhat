@@ -46,7 +46,7 @@
       type="button"
       class="pill-btn pill-btn--soft"
       id="openCustomizerBtn"
-      title="Đổi tên, tuổi, lời chúc và ảnh kỷ niệm"
+      title="Đổi tên, tuổi, ngày mở khóa và bó hoa"
     >
       <span class="btn-icon" aria-hidden="true">✏️</span>
       <span class="btn-label">Tùy chỉnh</span>
@@ -73,7 +73,7 @@
         Gửi đến <span id="introRecipientName">Minh Anh</span>
       </h1>
       <p class="intro-subtitle">
-        Có một chiếc bánh kem thắp sẵn nến và vài dòng nhắn gửi dành riêng cho
+        Có một chiếc bánh kem thắp sẵn nến và bó hoa thật xinh dành riêng cho
         <span id="introNickname">cậu bạn đáng yêu nhất hệ mặt trời</span>.
       </p>
 
@@ -160,7 +160,7 @@
 
         <!-- Chiếc bánh kem pastel 2 tầng -->
         <div class="cake-scene" id="cakeScene">
-          <!-- Hàng nến sinh nhật (được sinh động bằng JS theo candleCount) -->
+          <!-- Hàng nến sinh nhật -->
           <div class="candles-row" id="candlesRow" aria-label="Các ngọn nến sinh nhật"></div>
 
           <!-- Tầng trên của bánh -->
@@ -250,101 +250,62 @@
             <span class="celebration-emoji" aria-hidden="true">🎉</span>
             <div>
               <strong>Yayyy! Chúc mừng sinh nhật <span id="toastName">Minh Anh</span>!</strong>
-              <p>Điều ước vừa rồi chắc chắn sẽ thành hiện thực. Bấm bất kỳ đâu trên màn hình để bắn thêm pháo hoa nha! ✨</p>
+              <p>Điều ước vừa rồi chắc chắn sẽ thành hiện thực. Kéo xuống nhận bó hoa xinh tặng cậu nha! ✨</p>
             </div>
           </div>
-          <a href="#letterSection" class="scroll-down-chip">Đọc thư chúc mừng ↓</a>
+          <a href="#bouquetSection" class="scroll-down-chip">Nhận bó hoa tặng cậu 💐 ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- PHẦN 2: BỨC THƯ TAY CHÚC MỪNG -->
-    <section class="content-section letter-section" id="letterSection">
-      <div class="section-heading">
-        <span class="section-kicker">💌 Đôi lời nhắn gửi</span>
-        <h2>Một tấm thiệp nhỏ gửi cậu</h2>
-      </div>
+    <!-- PHẦN 2: BÓ HOA CHUYỂN ĐỘNG TẶNG SINH NHẬT -->
+    <section class="bouquet-section" id="bouquetSection" aria-label="Bó hoa chúc mừng sinh nhật">
+      <div class="bouquet-stage" id="bouquetStage">
+        <div class="bouquet-aura" aria-hidden="true"></div>
+        <div class="bouquet-petals" id="bouquetPetals" aria-hidden="true"></div>
 
-      <article class="letter-paper">
-        <span class="washi-tape washi-tape--left" aria-hidden="true"></span>
-        <span class="washi-tape washi-tape--right" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="bouquet-interactive"
+          id="bouquetInteractive"
+          aria-label="Chạm vào bó hoa để tung cánh hoa chúc mừng"
+        >
+          <span class="bouquet-parallax" id="bouquetParallax">
+            <span class="bouquet-motion">
+              <img
+                id="bouquetImg"
+                class="bouquet-img"
+                src="images/bouquet.png"
+                alt="Bó hoa hồng pastel chúc mừng sinh nhật"
+              />
+            </span>
+          </span>
+        </button>
 
-        <div class="letter-paper__header">
-          <span class="letter-stamp" aria-hidden="true">🎂</span>
-          <div class="letter-meta">
-            <span class="letter-date-label" id="letterDateLabel">Ngày 28 / 12</span>
-            <h3 class="letter-greeting" id="letterTitle">Gửi Minh Anh thân mến,</h3>
-          </div>
-        </div>
+        <div class="bouquet-ground-shadow" aria-hidden="true"></div>
 
-        <div class="letter-body" id="letterBody"></div>
-
-        <div class="letter-footer">
-          <div class="letter-signature-wrap">
-            <span class="signature-note">Thương mến,</span>
-            <p class="letter-signature" id="letterSender">Người bạn thân của cậu</p>
-          </div>
-          <button type="button" class="heart-burst-btn" id="sendHugBtn">
-            <span aria-hidden="true">🤗</span>
-            <span>Nhận một cái ôm</span>
-            <span class="hug-count" id="hugCount">0</span>
+        <div class="bouquet-caption-box">
+          <h2 class="bouquet-title" id="bouquetTitle">Tặng cậu bó hoa xinh nhất hôm nay 💐</h2>
+          <p class="bouquet-message" id="bouquetMessage">
+            Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!
+          </p>
+          <button type="button" class="heart-burst-btn" id="acceptBouquetBtn">
+            <span aria-hidden="true">🌸</span>
+            <span>Chạm nhận hoa &amp; tung cánh hoa</span>
+            <span class="hug-count" id="flowerCount">0</span>
           </button>
         </div>
-      </article>
-    </section>
-
-    <!-- PHẦN 3: HŨ LỜI CHÚC NHỎ XINH -->
-    <section class="content-section wishes-section" id="wishesSection">
-      <div class="section-heading">
-        <span class="section-kicker">🌟 Gói trọn yêu thương</span>
-        <h2>Chạm vào từng điều ước nhỏ cho tuổi <span id="wishesAge">20</span></h2>
       </div>
-
-      <div class="wishes-grid" id="wishesGrid"></div>
     </section>
-
-    <!-- PHẦN 4: ALBUM ẢNH KỶ NIỆM POLAROID -->
-    <section class="content-section gallery-section" id="gallerySection">
-      <div class="section-heading">
-        <span class="section-kicker">📸 Góc kỷ niệm</span>
-        <h2>Những khoảnh khắc đáng nhớ</h2>
-      </div>
-
-      <div class="polaroid-grid" id="polaroidGrid"></div>
-    </section>
-
-    <!-- CHÂN TRANG -->
-    <footer class="site-footer">
-      <p>
-        Làm riêng với thật nhiều thương mến dành tặng <strong id="footerName">Minh Anh</strong> 💖
-      </p>
-      <div class="footer-actions">
-        <button type="button" class="link-btn" id="footerReplayFireworks">🎇 Xem lại pháo hoa</button>
-        <span aria-hidden="true">•</span>
-        <button type="button" class="link-btn" id="footerCustomizeBtn">✏️ Tự chỉnh sửa mẫu này</button>
-      </div>
-    </footer>
   </main>
 
-  <!-- LIGHTBOX XEM ẢNH LỚN -->
-  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
-    <div class="lightbox-card">
-      <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Đóng">✕</button>
-      <div class="lightbox-media" id="lightboxMedia"></div>
-      <div class="lightbox-caption-wrap">
-        <span class="lightbox-date" id="lightboxDate"></span>
-        <p class="lightbox-caption" id="lightboxCaption"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- BẢNG TÙY CHỈNH NHANH (ĐỔI TÊN, TUỔI, LỜI CHÚC, TẢI ẢNH & XUẤT CONFIG) -->
+  <!-- BẢNG TÙY CHỈNH NHANH -->
   <div class="modal-backdrop hidden" id="customizerModal" role="dialog" aria-modal="true" aria-labelledby="customizerHeading">
     <div class="customizer-drawer">
       <div class="customizer-header">
         <div>
           <h2 id="customizerHeading">✏️ Tùy chỉnh thiệp sinh nhật</h2>
-          <p>Đổi tên, tuổi, lời chúc và ảnh ngay tại đây — xem thay đổi tức thì!</p>
+          <p>Đổi tên, tuổi, ngày mở khóa và lời nhắn bên bó hoa ngay tại đây!</p>
         </div>
         <button type="button" class="modal-close-btn" id="closeCustomizerBtn" aria-label="Đóng bảng tùy chỉnh">✕</button>
       </div>
@@ -368,24 +329,20 @@
               <input type="text" id="inputNickname" maxlength="60" />
             </label>
             <label class="field">
-              <span>Ngày sinh nhật</span>
+              <span>Ngày sinh nhật hiển thị</span>
               <input type="text" id="inputDate" maxlength="30" placeholder="VD: 28 / 12" />
             </label>
           </div>
           <div class="form-row-2">
             <label class="field">
-              <span>Tên người gửi</span>
-              <input type="text" id="inputSenderName" maxlength="50" />
-            </label>
-            <label class="field">
               <span>Số nến trên bánh (3 - 7)</span>
               <input type="number" id="inputCandleCount" min="3" max="7" />
             </label>
+            <label class="field">
+              <span>Lời chào dưới tiêu đề</span>
+              <input type="text" id="inputHeroSubtitle" maxlength="140" />
+            </label>
           </div>
-          <label class="field">
-            <span>Lời chào dưới tiêu đề</span>
-            <input type="text" id="inputHeroSubtitle" maxlength="140" />
-          </label>
           <div class="passcode-config-box">
             <label class="checkbox-field">
               <input type="checkbox" id="inputRequirePasscode" checked />
@@ -413,30 +370,28 @@
         </div>
 
         <div class="form-section">
-          <h3>2. Bức thư chúc mừng</h3>
+          <h3>2. Bó hoa chúc mừng</h3>
           <label class="field">
-            <span>Tiêu đề thư</span>
-            <input type="text" id="inputLetterTitle" maxlength="80" />
+            <span>Tiêu đề dưới bó hoa</span>
+            <input type="text" id="inputBouquetTitle" maxlength="90" />
           </label>
           <label class="field">
-            <span>Nội dung lời chúc</span>
-            <textarea id="inputLetterBody" rows="6" placeholder="Viết những điều thật ấm áp gửi bạn ấy..."></textarea>
+            <span>Lời chúc ngắn bên bó hoa</span>
+            <textarea id="inputBouquetMessage" rows="3" placeholder="Viết lời chúc ngọt ngào..."></textarea>
           </label>
-        </div>
-
-        <div class="form-section">
-          <div class="form-section-head">
-            <h3>3. Ảnh kỷ niệm Polaroid</h3>
-            <button type="button" class="mini-btn" id="addMemoryBtn">+ Thêm khung ảnh</button>
+          <div class="bouquet-upload-row">
+            <label class="upload-label">
+              <span>💐 Đổi ảnh bó hoa khác (tùy chọn)</span>
+              <input type="file" id="inputBouquetFile" accept="image/*" />
+            </label>
+            <button type="button" class="remove-memory-btn" id="resetBouquetImgBtn">Dùng lại bó hoa gốc</button>
           </div>
-          <p class="field-help">Chọn ảnh trực tiếp từ máy tính/điện thoại để gắn ngay lên khung Polaroid.</p>
-          <div class="memory-editor-list" id="memoryEditorList"></div>
         </div>
 
         <div class="form-section form-section--share">
-          <h3>4. Lưu & gửi tặng bạn bè</h3>
+          <h3>3. Lưu &amp; gửi tặng bạn bè</h3>
           <p class="field-help">
-            Bấm <strong>Áp dụng</strong> để lưu trên trình duyệt này. Muốn gửi cả thư mục web hoặc đưa lên mạng với thông tin đã sửa, bấm <strong>Tải file config.js</strong> rồi chép đè vào thư mục web!
+            Bấm <strong>Áp dụng</strong> để lưu trên trình duyệt này, hoặc bấm <strong>Sao chép link gửi tặng</strong> để gửi trực tiếp cho bạn thân!
           </p>
           <div class="share-tools">
             <button type="button" class="secondary-btn" id="downloadConfigBtn">💾 Tải file config.js</button>
@@ -447,7 +402,7 @@
 
         <div class="customizer-footer">
           <button type="button" class="ghost-btn" id="resetDefaultBtn">Khôi phục mẫu gốc</button>
-          <button type="submit" class="primary-btn">Lưu & Áp dụng ✨</button>
+          <button type="submit" class="primary-btn">Lưu &amp; Áp dụng ✨</button>
         </div>
       </form>
     </div>
