@@ -38,8 +38,7 @@
     "Thổi nến",
     "Khoảng lặng",
     "Điều ước",
-    "Bó hoa & Ảnh",
-    "Lá thư tay",
+    "Trái tim & Bó hoa",
     "Sao băng"
   ];
 
@@ -145,25 +144,13 @@
     bouquetMessage: document.getElementById("bouquetMessage"),
     acceptBouquetBtn: document.getElementById("acceptBouquetBtn"),
     flowerCount: document.getElementById("flowerCount"),
-    goToLetterBtn: document.getElementById("goToLetterBtn"),
-
-    // Chương 5: Lá thư tay & Thiệp tổng kết
-    sceneLetter: document.getElementById("sceneLetter"),
-    deckleLetter: document.getElementById("deckleLetter"),
-    letterPolaroidImg: document.getElementById("letterPolaroidImg"),
-    letterDateTop: document.getElementById("letterDateTop"),
-    letterTitle: document.getElementById("letterTitle"),
-    letterTypedBody: document.getElementById("letterTypedBody"),
-    letterSignature: document.getElementById("letterSignature"),
-    letterSkipHint: document.getElementById("letterSkipHint"),
     goldSummaryCard: document.getElementById("goldSummaryCard"),
     summaryName: document.getElementById("summaryName"),
     summarySender: document.getElementById("summarySender"),
     summaryWishInline: document.getElementById("summaryWishInline"),
     goToSkyBtn: document.getElementById("goToSkyBtn"),
-    backToBouquetFromLetter: document.getElementById("backToBouquetFromLetter"),
 
-    // Chương 6: Bầu trời sao băng
+    // Chương 5: Bầu trời sao băng
     sceneSky: document.getElementById("sceneSky"),
     meteorLayer: document.getElementById("meteorLayer"),
     wishStarLauncher: document.getElementById("wishStarLauncher"),
@@ -175,14 +162,20 @@
     skyBackToBouquetBtn: document.getElementById("skyBackToBouquetBtn"),
     restartJourneyBtn: document.getElementById("restartJourneyBtn"),
 
-    // Lightbox Ken Burns
+    // Hộp Lá Thư Tay kèm ảnh Polaroid (mở khi bấm vào từng ảnh trong Trái Tim)
     lightboxModal: document.getElementById("lightboxModal"),
     closeLightboxBtn: document.getElementById("closeLightboxBtn"),
     lightboxPrevBtn: document.getElementById("lightboxPrevBtn"),
     lightboxNextBtn: document.getElementById("lightboxNextBtn"),
-    lightboxMedia: document.getElementById("lightboxMedia"),
+    photoLetterCounter: document.getElementById("photoLetterCounter"),
+    deckleLetter: document.getElementById("deckleLetter"),
+    letterPolaroidImg: document.getElementById("letterPolaroidImg"),
+    letterDateTop: document.getElementById("letterDateTop"),
     lightboxCaption: document.getElementById("lightboxCaption"),
-    lightboxDots: document.getElementById("lightboxDots"),
+    letterTitle: document.getElementById("letterTitle"),
+    letterTypedBody: document.getElementById("letterTypedBody"),
+    letterSignature: document.getElementById("letterSignature"),
+    letterSkipHint: document.getElementById("letterSkipHint"),
 
     // Bảng tùy chỉnh
     customizerModal: document.getElementById("customizerModal"),
@@ -220,7 +213,6 @@
     els.sceneInterlude,
     els.sceneWishes,
     els.sceneBouquet,
-    els.sceneLetter,
     els.sceneSky
   ];
 
@@ -357,8 +349,8 @@
     });
     window.scrollTo({ top: 0, behavior: "instant" });
 
-    // Cánh hoa rơi nhẹ ở chương Bó hoa (4) và Lá thư (5)
-    const showPetals = currentSceneIndex === 4 || currentSceneIndex === 5;
+    // Cánh hoa rơi nhẹ ở chương Trái tim & Bó hoa (4)
+    const showPetals = currentSceneIndex === 4;
     els.fallingPetals.classList.toggle("is-visible", showPetals);
 
     syncChapterDots();
@@ -377,8 +369,6 @@
         window.FireworksEngine.launchFirework();
       }
     } else if (currentSceneIndex === 5) {
-      startLetterTypewriter();
-    } else if (currentSceneIndex === 6) {
       prepareSkyScene();
     }
   }
@@ -1096,49 +1086,36 @@
   function openLightbox(index) {
     const photos = getActiveLightboxPhotos();
     lightboxIndex = ((index % photos.length) + photos.length) % photos.length;
-    renderLightboxSlide();
     els.lightboxModal.classList.remove("hidden");
     document.body.classList.add("modal-open");
+    renderPhotoLetterModal();
   }
 
-  function renderLightboxSlide() {
+  function renderPhotoLetterModal() {
     const photos = getActiveLightboxPhotos();
     const item = photos[lightboxIndex] || { image: "", caption: "" };
-    const decor = SLOT_DECOR[lightboxIndex % SLOT_DECOR.length];
 
-    els.lightboxMedia.innerHTML = "";
-    if (item.image && item.image.trim()) {
-      const img = document.createElement("img");
-      img.src = item.image;
-      img.alt = item.caption || `Ảnh kỷ niệm ${lightboxIndex + 1}`;
-      els.lightboxMedia.appendChild(img);
-    } else {
-      els.lightboxMedia.innerHTML = `
-        <div class="lightbox-empty">
-          <span aria-hidden="true">${decor.icon}</span>
-          <p>Trái tim đang chờ những tấm ảnh kỷ niệm của bạn!</p>
-        </div>
-      `;
-    }
-
+    els.photoLetterCounter.textContent = `${lightboxIndex + 1} / ${photos.length}`;
     els.lightboxCaption.textContent = item.caption || `Khoảnh khắc #${lightboxIndex + 1}`;
 
-    els.lightboxDots.innerHTML = "";
-    photos.forEach((_, idx) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "lightbox-dot";
-      dot.classList.toggle("is-active", idx === lightboxIndex);
-      dot.setAttribute("aria-label", `Ảnh số ${idx + 1}`);
-      dot.addEventListener("click", () => {
-        lightboxIndex = idx;
-        renderLightboxSlide();
-      });
-      els.lightboxDots.appendChild(dot);
-    });
+    els.letterPolaroidImg.innerHTML = "";
+    const img = document.createElement("img");
+    img.src =
+      item.image && item.image.trim()
+        ? item.image
+        : activeConfig.bouquetImage || "images/bouquet.png";
+    img.alt = item.caption || `Ảnh kỷ niệm ${lightboxIndex + 1}`;
+    els.letterPolaroidImg.appendChild(img);
+
+    if (window.BirthdayAudio) window.BirthdayAudio.playChime();
+    startLetterTypewriter(item.message);
   }
 
   function closeLightbox() {
+    if (typewriterTimer) {
+      clearTimeout(typewriterTimer);
+      typewriterTimer = null;
+    }
     els.lightboxModal.classList.add("hidden");
     document.body.classList.remove("modal-open");
   }
@@ -1164,21 +1141,22 @@
   }
 
   /* ============================================================
-     CHƯƠNG 5: LÁ THƯ TAY ĐÁNH MÁY TỪNG CHỮ & THIỆP KHUNG VÀNG
+     HIỆU ỨNG ĐÁNH MÁY TỪNG CHỮ TRONG LÁ THƯ MỞ TỪ ẢNH
      ============================================================ */
 
-  function startLetterTypewriter() {
+  function startLetterTypewriter(customBody) {
     if (typewriterTimer) {
       clearTimeout(typewriterTimer);
       typewriterTimer = null;
     }
 
-    typewriterFullText = String(activeConfig.letterBody || DEFAULT_CONFIG.letterBody || "").trim();
+    typewriterFullText = String(
+      customBody || activeConfig.letterBody || DEFAULT_CONFIG.letterBody || ""
+    ).trim();
     typewriterDone = false;
 
     els.letterTypedBody.textContent = "";
     els.letterSignature.classList.add("hidden");
-    els.goldSummaryCard.classList.add("hidden");
     els.letterSkipHint.classList.remove("hidden");
 
     let pos = 0;
@@ -1193,11 +1171,11 @@
       }
 
       const ch = typewriterFullText[pos - 1];
-      const delay = ch === "\n" ? 240 : ch === "." || ch === "!" || ch === "?" ? 160 : 26;
+      const delay = ch === "\n" ? 210 : ch === "." || ch === "!" || ch === "?" ? 140 : 22;
       typewriterTimer = window.setTimeout(step, delay);
     };
 
-    typewriterTimer = window.setTimeout(step, 320);
+    typewriterTimer = window.setTimeout(step, 260);
   }
 
   function finishLetterTypewriter() {
@@ -1211,7 +1189,6 @@
     els.letterTypedBody.textContent = typewriterFullText;
     els.letterSignature.classList.remove("hidden");
     els.letterSkipHint.classList.add("hidden");
-    els.goldSummaryCard.classList.remove("hidden");
   }
 
   /* ============================================================
@@ -1639,7 +1616,7 @@
         window.setTimeout(() => window.FireworksEngine.launchFirework(), 180);
         window.setTimeout(() => window.FireworksEngine.launchFirework(), 360);
       }
-      if (currentSceneIndex === 6) {
+      if (currentSceneIndex === 5) {
         spawnShootingStar();
       }
     });
@@ -1692,14 +1669,9 @@
       els.bouquetParallax.style.setProperty("--tilt-y", "0deg");
       els.bouquetParallax.style.setProperty("--tilt-x", "0deg");
     });
-    els.goToLetterBtn.addEventListener("click", () => goToScene(5));
+    els.goToSkyBtn.addEventListener("click", () => goToScene(5));
 
-    // Chương 5: Lá thư tay đánh máy & chuyển sang bầu trời sao băng
-    els.deckleLetter.addEventListener("click", finishLetterTypewriter);
-    els.goToSkyBtn.addEventListener("click", () => goToScene(6));
-    els.backToBouquetFromLetter.addEventListener("click", () => goToScene(4));
-
-    // Chương 6: Bầu trời sao băng
+    // Chương 5: Bầu trời sao băng
     els.launchStarBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       launchWishToSky();
@@ -1720,7 +1692,8 @@
       goToScene(0);
     });
 
-    // Lightbox Ken Burns
+    // Hộp Lá Thư Tay kèm ảnh Polaroid
+    els.deckleLetter.addEventListener("click", finishLetterTypewriter);
     els.closeLightboxBtn.addEventListener("click", closeLightbox);
     els.lightboxModal.addEventListener("click", (e) => {
       if (e.target === els.lightboxModal) closeLightbox();
@@ -1728,12 +1701,12 @@
     els.lightboxPrevBtn.addEventListener("click", () => {
       const len = getActiveLightboxPhotos().length;
       lightboxIndex = (lightboxIndex - 1 + len) % len;
-      renderLightboxSlide();
+      renderPhotoLetterModal();
     });
     els.lightboxNextBtn.addEventListener("click", () => {
       const len = getActiveLightboxPhotos().length;
       lightboxIndex = (lightboxIndex + 1) % len;
-      renderLightboxSlide();
+      renderPhotoLetterModal();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -1746,10 +1719,10 @@
         const len = getActiveLightboxPhotos().length;
         if (e.key === "ArrowLeft") {
           lightboxIndex = (lightboxIndex - 1 + len) % len;
-          renderLightboxSlide();
+          renderPhotoLetterModal();
         } else if (e.key === "ArrowRight") {
           lightboxIndex = (lightboxIndex + 1) % len;
-          renderLightboxSlide();
+          renderPhotoLetterModal();
         }
       }
     });
@@ -1827,7 +1800,7 @@
       activeConfig = collectFormConfig();
       saveConfigToStorage(activeConfig);
       renderPage(activeConfig);
-      if (currentSceneIndex === 5) {
+      if (!els.lightboxModal.classList.contains("hidden")) {
         finishLetterTypewriter();
         els.letterTypedBody.textContent = activeConfig.letterBody;
       }
