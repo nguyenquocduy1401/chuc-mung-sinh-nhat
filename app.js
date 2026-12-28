@@ -157,6 +157,7 @@
     heroName: document.getElementById("heroName"),
     heroSubtitle: document.getElementById("heroSubtitle"),
     heartMosaicGrid: document.getElementById("heartMosaicGrid"),
+    scrollToBouquetBtn: document.getElementById("scrollToBouquetBtn"),
     heartAddPhotosBtn: document.getElementById("heartAddPhotosBtn"),
     bouquetStage: document.getElementById("bouquetStage"),
     bouquetPetals: document.getElementById("bouquetPetals"),
@@ -394,12 +395,17 @@
 
   function goToScene(index) {
     clearSceneTimers();
+    // Đảm bảo mở khóa cuộn trang nếu có modal đang mở trước đó
+    if (els.lightboxModal) els.lightboxModal.classList.add("hidden");
+    if (els.customizerModal) els.customizerModal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+
     currentSceneIndex = Math.max(0, Math.min(SCENE_LIST.length - 1, index));
 
     SCENE_LIST.forEach((sec, idx) => {
       sec.classList.toggle("is-active", idx === currentSceneIndex);
     });
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo(0, 0);
 
     // Cánh hoa rơi nhẹ ở chương Trái tim & Bó hoa (4)
     const showPetals = currentSceneIndex === 4;
@@ -1871,7 +1877,12 @@
       }
     });
 
-    // Chương 4: Trái tim ảnh, bó hoa chuyển động & chuyển sang lá thư
+    // Chương 4: Trái tim ảnh, nút cuộn xuống bó hoa & chuyển sang sao băng
+    if (els.scrollToBouquetBtn && els.bouquetStage) {
+      els.scrollToBouquetBtn.addEventListener("click", () => {
+        els.bouquetStage.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
     if (els.heartAddPhotosBtn) {
       els.heartAddPhotosBtn.addEventListener("click", openCustomizer);
     }
