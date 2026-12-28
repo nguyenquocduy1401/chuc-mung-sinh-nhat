@@ -1846,7 +1846,8 @@ body.modal-open {
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   width: 100%;
   padding: 10px 13px;
   border-radius: 12px;
@@ -1859,7 +1860,8 @@ body.modal-open {
 }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   outline: none;
   border-color: var(--accent-coral);
   box-shadow: 0 0 0 3px rgba(239, 118, 116, 0.16);
