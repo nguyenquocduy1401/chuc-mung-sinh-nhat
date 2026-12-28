@@ -259,6 +259,16 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
+        // Nếu bản lưu cũ chỉ chứa các khung ảnh trống thì vẫn ưu tiên dùng bộ ảnh thật mới trong config.js
+        const savedHasRealPhotos =
+          Array.isArray(parsed.bannerPhotos) &&
+          parsed.bannerPhotos.some((p) => p && p.image && p.image.trim());
+        const defaultHasRealPhotos =
+          Array.isArray(DEFAULT_CONFIG.bannerPhotos) &&
+          DEFAULT_CONFIG.bannerPhotos.some((p) => p && p.image && p.image.trim());
+        if (!savedHasRealPhotos && defaultHasRealPhotos) {
+          delete parsed.bannerPhotos;
+        }
         merged = { ...merged, ...parsed };
       }
     } catch (_) {}
@@ -1026,9 +1036,11 @@
           return;
         }
 
-        // Phân bổ chỉ số ảnh đều và xen kẽ để các ô liền kề không bị lặp cùng 1 ảnh
+        // Phân bổ đều toàn bộ ảnh (kể cả 29 ảnh) sao cho các ô liền kề ngang/dọc không trùng nhau
         const photoIdx = hasRealPhotos
-          ? (r * 3 + c * 2 + (tileOrdinal % 2)) % uploaded.length
+          ? uploaded.length >= 12
+            ? (tileOrdinal + r * 5) % uploaded.length
+            : (r * 3 + c * 2 + (tileOrdinal % 2)) % uploaded.length
           : tileOrdinal % HEART_WARM_TILES.length;
 
         const btn = document.createElement("button");
@@ -1756,16 +1768,16 @@
     });
 
     els.batchBannerPhotosInput.addEventListener("change", async (e) => {
-      const files = Array.from((e.target && e.target.files) || []).slice(0, 7);
+      const files = Array.from((e.target && e.target.files) || []).slice(0, 35);
       if (files.length === 0) return;
 
-      els.shareFeedback.textContent = "Đang nén và gắn các ảnh vào khung...";
+      els.shareFeedback.textContent = "Đang nén và gắn các ảnh vào trái tim...";
       try {
         for (let i = 0; i < files.length; i++) {
           const dataUrl = await compressImage(files[i], 720, "image/jpeg", 0.8);
           if (i < draftBannerPhotos.length) {
             draftBannerPhotos[i].image = dataUrl;
-          } else if (draftBannerPhotos.length < 7) {
+          } else if (draftBannerPhotos.length < 35) {
             draftBannerPhotos.push({
               image: dataUrl,
               caption: `Khoảnh khắc #${draftBannerPhotos.length + 1}`
@@ -1781,8 +1793,8 @@
     });
 
     els.addBannerPhotoBtn.addEventListener("click", () => {
-      if (draftBannerPhotos.length >= 7) {
-        els.shareFeedback.textContent = "Tối đa 7 khung ảnh để dây treo luôn gọn đẹp nhé!";
+      if (draftBannerPhotos.length >= 35) {
+        els.shareFeedback.textContent = "Tối đa 35 ảnh cho trái tim kỷ niệm nhé!";
         return;
       }
       draftBannerPhotos.push({
