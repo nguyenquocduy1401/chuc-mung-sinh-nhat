@@ -197,6 +197,8 @@
     inputCandleCount: document.getElementById("inputCandleCount"),
     inputHeroSubtitle: document.getElementById("inputHeroSubtitle"),
     inputRequirePasscode: document.getElementById("inputRequirePasscode"),
+    passcodeSettingsGroup: document.getElementById("passcodeSettingsGroup"),
+    inputPasscodeMode: document.getElementById("inputPasscodeMode"),
     passcodeSettingField: document.getElementById("passcodeSettingField"),
     inputBirthdayPasscode: document.getElementById("inputBirthdayPasscode"),
     inputLetterTitle: document.getElementById("inputLetterTitle"),
@@ -294,10 +296,13 @@
     // Màn chào mở phong thư & khóa ngày sinh nhật
     els.introRecipientName.textContent = cfg.recipientName;
     els.introNickname.textContent = cfg.nickname || cfg.recipientName;
-    const requireLock = cfg.requireBirthdayPasscode !== false && Boolean(getExpectedPasscode(cfg));
+    const mode = cfg.passcodeMode || "any";
+    const requireLock =
+      cfg.requireBirthdayPasscode !== false &&
+      (mode === "any" || Boolean(getExpectedPasscode(cfg)));
     els.passcodeBox.classList.toggle("hidden", !requireLock);
     if (requireLock) {
-      const targetParts = parseBirthdayParts(getExpectedPasscode(cfg));
+      const targetParts = mode === "exact" ? parseBirthdayParts(getExpectedPasscode(cfg)) : null;
       els.birthdayPasscodeInput.placeholder =
         targetParts && targetParts.year ? "dd/mm/yyyy (VD: 15/08/2005)" : "dd/mm (VD: 15/08)";
       els.passcodeError.textContent = "";
@@ -729,12 +734,41 @@
   }
 
   function validateBirthdayPasscode(inputRaw) {
-    const targetRaw = getExpectedPasscode(activeConfig);
-    if (!targetRaw || activeConfig.requireBirthdayPasscode === false) {
+    if (activeConfig.requireBirthdayPasscode === false) {
       return { ok: true };
     }
 
+    const mode = activeConfig.passcodeMode || "any";
     const trimmed = String(inputRaw || "").trim();
+
+    if (mode === "any") {
+      if (!trimmed) {
+        return {
+          ok: false,
+          message: "Hãy nhập ngày sinh nhật của cậu để mở thiệp nhé 💌"
+        };
+      }
+      if (!/\d/.test(trimmed)) {
+        return {
+          ok: false,
+          message: "Hãy nhập ngày sinh nhật bằng số nhé (VD: 15/08) 🎂"
+        };
+      }
+      const parsed = parseBirthdayParts(trimmed);
+      let formattedDate = null;
+      if (parsed && parsed.day >= 1 && parsed.day <= 31 && parsed.month >= 1 && parsed.month <= 12) {
+        const dd = String(parsed.day).padStart(2, "0");
+        const mm = String(parsed.month).padStart(2, "0");
+        formattedDate = `${dd} / ${mm}`;
+      }
+      return { ok: true, formattedDate };
+    }
+
+    const targetRaw = getExpectedPasscode(activeConfig);
+    if (!targetRaw) {
+      return { ok: true };
+    }
+
     if (!trimmed) {
       const targetParts = parseBirthdayParts(targetRaw);
       const hint = targetParts && targetParts.year ? "dd/mm/yyyy" : "dd/mm";
@@ -786,14 +820,20 @@
   function openBirthdayEnvelope() {
     if (els.introOverlay.classList.contains("is-hidden")) return;
 
+    const mode = activeConfig.passcodeMode || "any";
     const requireLock =
-      activeConfig.requireBirthdayPasscode !== false && Boolean(getExpectedPasscode(activeConfig));
+      activeConfig.requireBirthdayPasscode !== false &&
+      (mode === "any" || Boolean(getExpectedPasscode(activeConfig)));
 
     if (requireLock) {
       const check = validateBirthdayPasscode(els.birthdayPasscodeInput.value);
       if (!check.ok) {
         showPasscodeError(check.message);
         return;
+      }
+      if (check.formattedDate) {
+        els.heroDate.textContent = check.formattedDate;
+        els.letterDateLabel.textContent = `Ngày ${check.formattedDate}`;
       }
       els.passcodeError.textContent = "";
       els.birthdayPasscodeInput.classList.remove("is-error");
@@ -884,9 +924,12 @@
     els.inputCandleCount.value = activeConfig.candleCount || 5;
     els.inputHeroSubtitle.value = activeConfig.heroSubtitle || "";
     const lockEnabled = activeConfig.requireBirthdayPasscode !== false;
+    const mode = activeConfig.passcodeMode || "any";
     els.inputRequirePasscode.checked = lockEnabled;
+    els.inputPasscodeMode.value = mode;
     els.inputBirthdayPasscode.value = getExpectedPasscode(activeConfig);
-    els.passcodeSettingField.classList.toggle("hidden", !lockEnabled);
+    els.passcodeSettingsGroup.classList.toggle("hidden", !lockEnabled);
+    els.passcodeSettingField.classList.toggle("hidden", mode !== "exact");
     els.inputLetterTitle.value = activeConfig.letterTitle || "";
     els.inputLetterBody.value = activeConfig.letterBody || "";
     els.shareFeedback.textContent = "";
@@ -1044,6 +1087,7 @@
         els.inputHeroSubtitle.value.trim() ||
         "Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!",
       requireBirthdayPasscode: Boolean(els.inputRequirePasscode.checked),
+      passcodeMode: els.inputPasscodeMode.value === "exact" ? "exact" : "any",
       birthdayPasscode:
         els.inputBirthdayPasscode.value.trim() ||
         els.inputDate.value.trim() ||
@@ -1087,6 +1131,7 @@
       senderName: cfg.senderName,
       heroSubtitle: cfg.heroSubtitle,
       requireBirthdayPasscode: cfg.requireBirthdayPasscode,
+      passcodeMode: cfg.passcodeMode,
       birthdayPasscode: cfg.birthdayPasscode,
       candleCount: cfg.candleCount,
       letterTitle: cfg.letterTitle,
@@ -1133,9 +1178,12 @@
       }
     });
     els.introCustomizeBtn.addEventListener("click", openCustomizer);
-    els.inputRequirePasscode.addEventListener("change", () => {
-      els.passcodeSettingField.classList.toggle("hidden", !els.inputRequirePasscode.checked);
-    });
+    const syncPasscodeSettingUI = () => {
+      els.passcodeSettingsGroup.classList.toggle("hidden", !els.inputRequirePasscode.checked);
+      els.passcodeSettingField.classList.toggle("hidden", els.inputPasscodeMode.value !== "exact");
+    };
+    els.inputRequirePasscode.addEventListener("change", syncPasscodeSettingUI);
+    els.inputPasscodeMode.addEventListener("change", syncPasscodeSettingUI);
 
     // Thanh điều khiển nổi
     els.musicToggleBtn.addEventListener("click", () => {
