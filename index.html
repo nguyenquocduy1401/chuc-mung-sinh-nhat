@@ -389,17 +389,26 @@
           <div class="passcode-config-box">
             <label class="checkbox-field">
               <input type="checkbox" id="inputRequirePasscode" checked />
-              <span>🔐 Yêu cầu nhập ngày sinh nhật mới mở được thiệp</span>
+              <span>🔐 Hiện ô nhập ngày sinh nhật trước khi mở thiệp</span>
             </label>
-            <label class="field" id="passcodeSettingField">
-              <span>Ngày sinh nhật mở khóa (VD: 28/12 hoặc 28/12/2006)</span>
-              <input
-                type="text"
-                id="inputBirthdayPasscode"
-                maxlength="20"
-                placeholder="VD: 28/12 hoặc 28/12/2006"
-              />
-            </label>
+            <div id="passcodeSettingsGroup">
+              <label class="field">
+                <span>Kiểu mở khóa</span>
+                <select id="inputPasscodeMode">
+                  <option value="any">Nhập số / ngày sinh nhật bất kỳ đều mở được</option>
+                  <option value="exact">Bắt buộc nhập đúng ngày cài sẵn</option>
+                </select>
+              </label>
+              <label class="field" id="passcodeSettingField">
+                <span>Ngày sinh nhật bắt buộc (VD: 28/12 hoặc 28/12/2006)</span>
+                <input
+                  type="text"
+                  id="inputBirthdayPasscode"
+                  maxlength="20"
+                  placeholder="VD: 28/12 hoặc 28/12/2006"
+                />
+              </label>
+            </div>
           </div>
         </div>
 
