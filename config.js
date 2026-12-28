@@ -1,39 +1,38 @@
 /**
- * CẤU HÌNH TRANG WEB CHÚC MỪNG SINH NHẬT
- * ---------------------------------------
- * Bạn có thể sửa trực tiếp thông tin ở file này,
- * HOẶC bấm nút "Tùy chỉnh" ở góc phải trên trang web rồi tải file config.js mới về ghi đè.
+ * CẤU HÌNH TRANG WEB CHÚC MỪNG SINH NHẬT (PHIÊN BẢN ÁNH NẾN & SAO BĂNG)
+ * ----------------------------------------------------------------------
+ * Sửa trực tiếp file này hoặc bấm nút "✏️ Tùy chỉnh" ở góc trên bên phải trang web.
  */
 
 window.BIRTHDAY_CONFIG = {
-  // Tên người bạn thân nhận lời chúc
+  // Thông tin người nhận & người gửi
   recipientName: "Minh Anh",
-
-  // Biệt danh thân mật (hiện trên phong bì và lời chào)
   nickname: "cậu bạn đáng yêu nhất hệ mặt trời",
-
-  // Tuổi mới
+  senderName: "Tớ",
   age: 20,
-
-  // Ngày sinh nhật hiển thị trên thiệp
   birthdayDate: "28 / 12",
 
-  // Khóa mở thiệp bằng ngày sinh nhật (true = hiện ô nhập ngày sinh nhật trước khi mở)
+  // Khóa mở thiệp bằng ngày sinh nhật
   requireBirthdayPasscode: true,
-
-  // Chế độ kiểm tra:
-  // "any"   = nhập bất kỳ số / ngày sinh nhật nào cũng mở được (và tự hiển thị ngày đó lên thiệp nếu hợp lệ)
-  // "exact" = bắt buộc nhập đúng với birthdayPasscode bên dưới mới mở được
+  // "any"   = nhập số / ngày sinh nhật bất kỳ đều mở được (tự hiển thị ngày đó lên thiệp)
+  // "exact" = bắt buộc nhập đúng birthdayPasscode bên dưới
   passcodeMode: "any",
-
-  // Ngày sinh nhật mở khóa (chỉ dùng khi passcodeMode là "exact")
   birthdayPasscode: "28/12",
 
-  // Dòng lời chào dưới tiêu đề Chúc Mừng Sinh Nhật
-  heroSubtitle: "Chào tuổi mới thật rực rỡ, bình an và ngập tràn tiếng cười nhé!",
+  // Lời dẫn mở đầu & câu thơ khoảng lặng sau khi thổi nến
+  heroSubtitle: "Hôm nay là ngày thật đặc biệt — ngày cậu nhất định phải được dịu dàng và ăn mừng.",
+  interludeLine1: "Một năm nữa lại nhẹ nhàng đi qua...",
+  interludeLine2: "nhưng cậu không đi qua tuổi mới một mình đâu.",
 
-  // Banner dây treo 5 ảnh kỷ niệm phía trên bó hoa
-  // Bấm "✏️ Tùy chỉnh" để chọn ảnh từ máy, hoặc chép ảnh vào thư mục images/ rồi điền "images/anh1.jpg"
+  // 4 thẻ điều ước ở chương Chọn Điều Ước
+  wishOptions: [
+    "Hạnh phúc hơn",
+    "Bình yên hơn",
+    "Khỏe mạnh hơn",
+    "Rực rỡ & thành công hơn"
+  ],
+
+  // Banner dây đèn treo 5 ảnh kỷ niệm phía trên bó hoa
   bannerPhotos: [
     { image: "", caption: "Khoảnh khắc #1" },
     { image: "", caption: "Khoảnh khắc #2" },
@@ -42,9 +41,14 @@ window.BIRTHDAY_CONFIG = {
     { image: "", caption: "Khoảnh khắc #5" }
   ],
 
-  // Bó hoa chuyển động trung tâm
+  // Bó hoa chuyển động
   bouquetImage: "images/bouquet.png",
   bouquetTitle: "Tặng cậu bó hoa xinh nhất hôm nay 💐",
   bouquetMessage:
-    "Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!"
+    "Chúc cậu tuổi mới luôn rạng rỡ, ngọt ngào và bình yên như những đóa hoa này nhé!",
+
+  // Lá thư tay đánh máy từng chữ
+  letterTitle: "Gửi cậu,",
+  letterBody:
+    "Chúc mừng sinh nhật! Cảm ơn cậu vì đã xuất hiện và khiến những ngày bình thường trở nên ấm áp và đáng nhớ hơn rất nhiều.\n\nBước sang tuổi mới, mong mọi điều dịu dàng nhất sẽ luôn tìm đến cậu — đủ khỏe mạnh để đi đến nơi cậu thích, đủ bình yên giữa những ngày bận rộn và luôn giữ được nụ cười rạng rỡ này.\n\nDù thời gian có trôi nhanh thế nào, mong cậu nhớ rằng luôn có một người ở đây chúc cậu thật nhiều hạnh phúc mỗi ngày."
 };
