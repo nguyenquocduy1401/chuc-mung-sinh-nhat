@@ -10,6 +10,13 @@
   const STORAGE_KEY = "birthday_web_custom_v1";
 
   const DEFAULT_CONFIG = deepClone(window.BIRTHDAY_CONFIG || {});
+  const FALLBACK_BANNER_PHOTOS = [
+    { image: "", caption: "Khoảnh khắc #1" },
+    { image: "", caption: "Khoảnh khắc #2" },
+    { image: "", caption: "Khoảnh khắc #3" },
+    { image: "", caption: "Khoảnh khắc #4" },
+    { image: "", caption: "Khoảnh khắc #5" }
+  ];
   const SLOT_DECOR = [
     { icon: "📸", bg: "linear-gradient(135deg, #fff0eb, #ffe2e8)" },
     { icon: "🌷", bg: "linear-gradient(135deg, #fff6e0, #ffe8d6)" },
@@ -80,6 +87,7 @@
     inputPasscodeMode: document.getElementById("inputPasscodeMode"),
     passcodeSettingField: document.getElementById("passcodeSettingField"),
     inputBirthdayPasscode: document.getElementById("inputBirthdayPasscode"),
+    batchBannerPhotosInput: document.getElementById("batchBannerPhotosInput"),
     addBannerPhotoBtn: document.getElementById("addBannerPhotoBtn"),
     bannerPhotoEditorList: document.getElementById("bannerPhotoEditorList"),
     inputBouquetTitle: document.getElementById("inputBouquetTitle"),
@@ -187,7 +195,13 @@
     els.heroSubtitle.textContent = cfg.heroSubtitle;
 
     // Banner dây treo 5 ảnh kỷ niệm phía trên bó hoa
-    renderBannerPhotos(cfg.bannerPhotos || DEFAULT_CONFIG.bannerPhotos || []);
+    const photosToShow =
+      Array.isArray(cfg.bannerPhotos) && cfg.bannerPhotos.length > 0
+        ? cfg.bannerPhotos
+        : Array.isArray(DEFAULT_CONFIG.bannerPhotos) && DEFAULT_CONFIG.bannerPhotos.length > 0
+          ? DEFAULT_CONFIG.bannerPhotos
+          : FALLBACK_BANNER_PHOTOS;
+    renderBannerPhotos(photosToShow);
 
     // Bó hoa chuyển động
     els.bouquetImg.src = cfg.bouquetImage || "images/bouquet.png";
@@ -592,8 +606,15 @@
     els.inputBouquetTitle.value = activeConfig.bouquetTitle || "";
     els.inputBouquetMessage.value = activeConfig.bouquetMessage || "";
     draftBouquetImage = activeConfig.bouquetImage || "images/bouquet.png";
-    draftBannerPhotos = deepClone(activeConfig.bannerPhotos || DEFAULT_CONFIG.bannerPhotos || []);
+    const initialPhotos =
+      Array.isArray(activeConfig.bannerPhotos) && activeConfig.bannerPhotos.length > 0
+        ? activeConfig.bannerPhotos
+        : Array.isArray(DEFAULT_CONFIG.bannerPhotos) && DEFAULT_CONFIG.bannerPhotos.length > 0
+          ? DEFAULT_CONFIG.bannerPhotos
+          : FALLBACK_BANNER_PHOTOS;
+    draftBannerPhotos = deepClone(initialPhotos);
     renderBannerPhotoEditor();
+    els.batchBannerPhotosInput.value = "";
     els.inputBouquetFile.value = "";
     els.shareFeedback.textContent = "";
 
@@ -934,6 +955,32 @@
 
       if (window.FireworksEngine) {
         window.FireworksEngine.burstAt(e.clientX, e.clientY, 18);
+      }
+    });
+
+    // Chọn nhanh nhiều ảnh cùng lúc cho banner treo ảnh
+    els.batchBannerPhotosInput.addEventListener("change", async (e) => {
+      const files = Array.from((e.target && e.target.files) || []).slice(0, 7);
+      if (files.length === 0) return;
+
+      els.shareFeedback.textContent = "Đang nén và gắn các ảnh vào khung...";
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const dataUrl = await compressBannerPhotoFile(files[i]);
+          if (i < draftBannerPhotos.length) {
+            draftBannerPhotos[i].image = dataUrl;
+          } else if (draftBannerPhotos.length < 7) {
+            draftBannerPhotos.push({
+              image: dataUrl,
+              caption: `Khoảnh khắc #${draftBannerPhotos.length + 1}`
+            });
+          }
+        }
+        renderBannerPhotoEditor();
+        els.batchBannerPhotosInput.value = "";
+        els.shareFeedback.textContent = `Đã gắn ${files.length} ảnh xong! Bấm "Lưu & Áp dụng ✨" để xem ngay trên dây treo.`;
+      } catch (_) {
+        els.shareFeedback.textContent = "Có ảnh chưa đọc được, bạn thử chọn định dạng JPG/PNG nhé!";
       }
     });
 
