@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228g" />
+  <link rel="stylesheet" href="styles.css?v=20261228h" />
 </head>
 <body>
   <!-- Nền sao đêm & pháo hoa / sao băng toàn màn hình -->
@@ -298,7 +298,7 @@
       <div class="heart-mosaic-wrap" id="heartMosaicWrap">
         <div class="heart-mosaic-glow" aria-hidden="true"></div>
         <div class="heart-mosaic-grid" id="heartMosaicGrid" role="group" aria-label="Trái tim ghép ảnh kỷ niệm"></div>
-        <p class="heart-mosaic-hint">Chạm vào trái tim để xem ảnh ♡</p>
+        <p class="heart-mosaic-hint">Chạm vào bất kỳ bức ảnh nào trong trái tim để mở lá thư 💌</p>
         <button type="button" class="gold-pill heart-upload-prompt hidden" id="heartAddPhotosBtn">
           <span aria-hidden="true">📷</span>
           <span>Thêm ảnh của bạn vào trái tim</span>
@@ -342,41 +342,15 @@
             <span class="count-badge" id="flowerCount">0</span>
           </button>
 
-          <button type="button" class="gold-cta" id="goToLetterBtn">
-            <span>Có một lá thư dành cho cậu</span>
-            <span aria-hidden="true">→</span>
+          <button type="button" class="gold-cta" id="goToSkyBtn">
+            <span>Gửi điều ước lên trời</span>
+            <span aria-hidden="true">✨</span>
           </button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- =========================================================
-       CHƯƠNG 6: LÁ THƯ TAY ĐÁNH MÁY TỪNG CHỮ + ẢNH DÁN GÓC
-       ========================================================= -->
-  <section class="scene" id="sceneLetter" data-scene="5" aria-label="Lá thư tay chúc mừng sinh nhật">
-    <div class="scene-inner">
-      <span class="kicker">LÁ THƯ NHỎ</span>
-
-      <article class="deckle-letter" id="deckleLetter" title="Chạm vào thư để hiện toàn bộ ngay">
-        <!-- Ảnh Polaroid nhỏ dán bằng băng dính mờ ở góc phải trên -->
-        <div class="letter-polaroid" id="letterPolaroid">
-          <span class="letter-tape" aria-hidden="true"></span>
-          <div class="letter-polaroid-img" id="letterPolaroidImg"></div>
-        </div>
-
-        <p class="letter-date-top" id="letterDateTop">Ngày 28 / 12</p>
-        <h3 class="letter-salutation" id="letterTitle">Gửi cậu,</h3>
-
-        <div class="letter-typed-body" id="letterTypedBody" aria-live="polite"></div>
-
-        <p class="letter-signature hidden" id="letterSignature">— Tớ</p>
-      </article>
-
-      <p class="tiny-hint" id="letterSkipHint">Chạm vào tờ thư nếu cậu muốn hiện toàn bộ ngay ✦</p>
-
-      <!-- Thiệp khung vàng tổng kết + nút gửi sao băng -->
-      <div class="gold-summary-card hidden" id="goldSummaryCard">
+      <!-- Thiệp khung vàng tổng kết điều ước -->
+      <div class="gold-summary-card" id="goldSummaryCard">
         <span class="corner tl" aria-hidden="true"></span>
         <span class="corner tr" aria-hidden="true"></span>
         <span class="corner bl" aria-hidden="true"></span>
@@ -384,7 +358,7 @@
 
         <span class="kicker">DÀNH CHO CẬU</span>
         <h3 class="editorial-title editorial-title--sm">
-          Chúc Mừng Sinh Nhật, <span class="gold-text" id="summaryName">Minh Anh</span>
+          Chúc Mừng Sinh Nhật, <span class="gold-text" id="summaryName">Phương Anh</span>
         </h3>
         <p class="summary-from">từ <span id="summarySender">Tớ</span></p>
         <div class="gold-divider" aria-hidden="true"></div>
@@ -392,24 +366,14 @@
           Mong điều ước <strong class="gold-text" id="summaryWishInline">“Hạnh phúc hơn”</strong>
           sẽ thật sự tìm được đường đến với cậu trong năm nay.
         </p>
-
-        <div class="scene-nav-row">
-          <button type="button" class="gold-cta" id="goToSkyBtn">
-            <span>Gửi điều ước lên trời</span>
-            <span aria-hidden="true">✨</span>
-          </button>
-          <button type="button" class="text-link-btn" id="backToBouquetFromLetter">
-            ← Xem lại bó hoa &amp; ảnh
-          </button>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       CHƯƠNG 7: BẦU TRỜI SAO BĂNG & PHÁO HOA ĐÊM
+       CHƯƠNG 6: BẦU TRỜI SAO BĂNG & PHÁO HOA ĐÊM
        ========================================================= -->
-  <section class="scene scene--sky" id="sceneSky" data-scene="6" aria-label="Bầu trời sao băng">
+  <section class="scene scene--sky" id="sceneSky" data-scene="5" aria-label="Bầu trời sao băng">
     <div class="meteor-layer" id="meteorLayer" aria-hidden="true"></div>
 
     <div class="scene-inner sky-inner">
@@ -454,23 +418,36 @@
   </section>
 
   <!-- =========================================================
-       LIGHTBOX KEN BURNS XEM ẢNH KỶ NIỆM (KHÔNG LỘ CHỮ NỀN)
+       HỘP LÁ THƯ TAY KÈM ẢNH DÁN GÓC (MỞ KHI NHẤN TỪNG ẢNH)
        ========================================================= -->
-  <div class="modal-backdrop modal-backdrop--opaque hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
-    <div class="lightbox-card">
-      <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Đóng">✕</button>
-
-      <div class="lightbox-stage">
-        <button type="button" class="lightbox-arrow lightbox-arrow--prev" id="lightboxPrevBtn" aria-label="Ảnh trước">‹</button>
-        <div class="lightbox-media" id="lightboxMedia"></div>
-        <button type="button" class="lightbox-arrow lightbox-arrow--next" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">›</button>
+  <div class="modal-backdrop modal-backdrop--opaque hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Lá thư sinh nhật kèm ảnh kỷ niệm">
+    <div class="photo-letter-modal">
+      <div class="photo-letter-topbar">
+        <span class="kicker" style="margin: 0;">LÁ THƯ NHỎ</span>
+        <div class="photo-letter-nav">
+          <button type="button" class="lightbox-arrow" id="lightboxPrevBtn" aria-label="Ảnh trước">‹</button>
+          <span class="photo-letter-counter" id="photoLetterCounter">1 / 29</span>
+          <button type="button" class="lightbox-arrow" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">›</button>
+          <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Đóng">✕</button>
+        </div>
       </div>
 
-      <div class="lightbox-caption-wrap">
-        <p class="lightbox-caption" id="lightboxCaption"></p>
-        <div class="lightbox-dots" id="lightboxDots"></div>
-        <p class="tiny-hint">Chạm nút mũi tên để chuyển ảnh hoặc bấm bên ngoài để đóng</p>
-      </div>
+      <article class="deckle-letter deckle-letter--modal" id="deckleLetter" title="Chạm vào thư để hiện toàn bộ ngay">
+        <div class="letter-polaroid letter-polaroid--modal" id="letterPolaroid">
+          <span class="letter-tape" aria-hidden="true"></span>
+          <div class="letter-polaroid-img" id="letterPolaroidImg"></div>
+        </div>
+
+        <p class="letter-date-top" id="letterDateTop">Ngày 28 / 12</p>
+        <p class="letter-photo-caption" id="lightboxCaption"></p>
+        <h3 class="letter-salutation" id="letterTitle">Gửi cậu,</h3>
+
+        <div class="letter-typed-body" id="letterTypedBody" aria-live="polite"></div>
+
+        <p class="letter-signature hidden" id="letterSignature">— Tớ</p>
+      </article>
+
+      <p class="tiny-hint" id="letterSkipHint">Chạm vào tờ thư để hiện toàn bộ ngay • Chạm mũi tên để xem ảnh khác ✦</p>
     </div>
   </div>
 
@@ -604,9 +581,9 @@
     </div>
   </div>
 
-  <script src="config.js?v=20261228g"></script>
-  <script src="audio.js?v=20261228g"></script>
-  <script src="fireworks.js?v=20261228g"></script>
-  <script src="app.js?v=20261228g"></script>
+  <script src="config.js?v=20261228h"></script>
+  <script src="audio.js?v=20261228h"></script>
+  <script src="fireworks.js?v=20261228h"></script>
+  <script src="app.js?v=20261228h"></script>
 </body>
 </html>
