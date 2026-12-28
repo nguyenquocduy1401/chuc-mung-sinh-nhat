@@ -54,7 +54,7 @@ body {
   background:
     radial-gradient(circle at 12% 10%, rgba(255, 223, 212, 0.85) 0%, transparent 40%),
     radial-gradient(circle at 88% 18%, rgba(252, 232, 184, 0.65) 0%, transparent 38%),
-    radial-gradient(circle at 50% 72%, rgba(255, 226, 234, 0.72) 0%, transparent 50%),
+    radial-gradient(circle at 50% 68%, rgba(255, 222, 232, 0.78) 0%, transparent 52%),
     linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-peach) 52%, #fff5f0 100%);
   overflow-x: hidden;
   line-height: 1.65;
@@ -218,13 +218,6 @@ body.modal-open {
   background: #ffffff;
 }
 
-.secondary-btn.is-listening {
-  background: linear-gradient(135deg, #fff1eb, #ffe3e2);
-  border-color: var(--accent-coral);
-  color: var(--accent-coral-dark);
-  animation: gentlePulse 1.5s infinite;
-}
-
 .ghost-btn {
   padding: 12px 20px;
   border: 1.5px dashed rgba(164, 114, 98, 0.38);
@@ -253,11 +246,6 @@ body.modal-open {
 
 .link-btn:hover {
   background: rgba(239, 118, 116, 0.1);
-}
-
-@keyframes gentlePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 118, 116, 0.34); }
-  50% { box-shadow: 0 0 0 10px rgba(239, 118, 116, 0); }
 }
 
 /* ============================================================
@@ -590,14 +578,17 @@ body.modal-open {
   position: relative;
   z-index: 10;
   max-width: 1040px;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 0 20px 72px;
+  padding: 0 20px 56px;
+  display: flex;
+  flex-direction: column;
 }
 
 .bunting-bar {
   position: relative;
   margin: 0 -20px;
-  height: 82px;
+  height: 78px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -616,13 +607,12 @@ body.modal-open {
 }
 
 /* ============================================================
-   PHẦN 1: HERO & BÁNH KEM THỔI NẾN TƯƠNG TÁC
+   TIÊU ĐỀ CHÚC MỪNG SINH NHẬT
    ============================================================ */
 
 .hero-section {
   text-align: center;
-  padding-top: 8px;
-  padding-bottom: 24px;
+  padding-top: 4px;
 }
 
 .age-pill {
@@ -638,7 +628,7 @@ body.modal-open {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--ink-secondary);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .age-pill strong {
@@ -653,7 +643,7 @@ body.modal-open {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 7vw, 4.35rem);
-  line-height: 1.16;
+  line-height: 1.15;
   color: var(--ink-primary);
   text-shadow: 0 4px 18px rgba(255, 255, 255, 0.9);
 }
@@ -667,598 +657,30 @@ body.modal-open {
 
 .hero-subtitle {
   max-width: 560px;
-  margin: 12px auto 0;
+  margin: 10px auto 0;
   font-size: clamp(0.98rem, 2.2vw, 1.08rem);
   color: var(--ink-secondary);
 }
 
-/* Sân khấu bánh kem */
-.cake-stage {
-  position: relative;
-  max-width: 720px;
-  margin: 26px auto 0;
-  padding: 26px 22px 30px;
-  border-radius: 34px;
-  background: rgba(255, 253, 250, 0.78);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(10px);
-  overflow: hidden;
-  transition: background 0.8s ease, box-shadow 0.8s ease;
-}
-
-.cake-stage.is-celebrating {
-  background: rgba(255, 251, 246, 0.9);
-  box-shadow: 0 22px 54px rgba(235, 134, 121, 0.22);
-}
-
-.candlelight-halo {
-  position: absolute;
-  left: 50%;
-  top: 175px;
-  width: 340px;
-  height: 240px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 212, 118, 0.45) 0%,
-    rgba(255, 189, 130, 0.2) 45%,
-    transparent 72%
-  );
-  pointer-events: none;
-  transition: opacity 0.8s ease, transform 0.8s ease;
-  animation: haloBreathe 3.2s ease-in-out infinite;
-}
-
-.cake-stage.all-out .candlelight-halo {
-  opacity: 0.14;
-  transform: translate(-50%, -50%) scale(0.8);
-}
-
-@keyframes haloBreathe {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.07); }
-}
-
-.wish-status-banner {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  border-radius: var(--radius-pill);
-  background: #fff5eb;
-  border: 1px solid rgba(245, 184, 65, 0.34);
-  color: var(--ink-primary);
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 18px;
-  transition: all 0.35s ease;
-}
-
-.cake-stage.all-out .wish-status-banner {
-  background: linear-gradient(135deg, #ffe7e6, #fff2d9);
-  border-color: rgba(239, 118, 116, 0.4);
-  color: var(--accent-coral-dark);
-}
-
 /* ============================================================
-   CHIẾC BÁNH KEM 2 TẦNG & CÁC NGỌN NẾN LUNG LINH
-   ============================================================ */
-
-.cake-scene {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 14px auto 22px;
-  padding-top: 6px;
-  user-select: none;
-}
-
-.candles-row {
-  position: relative;
-  z-index: 8;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 14px;
-  max-width: 176px;
-  height: 82px;
-  margin-bottom: -10px;
-}
-
-.candles-row.candles-row--many {
-  gap: 7px;
-}
-
-.candles-row.candles-row--many .candle {
-  padding: 0 2px;
-}
-
-.candles-row.candles-row--many .candle-body {
-  width: 12px;
-}
-
-.candle {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: none;
-  border: none;
-  padding: 0 4px;
-  cursor: pointer;
-  outline: none;
-  transition: transform 0.2s ease;
-}
-
-.candle:hover:not(.is-out) {
-  transform: translateY(-3px) scale(1.06);
-}
-
-.candle:focus-visible {
-  outline: 2px solid var(--accent-coral);
-  border-radius: 10px;
-}
-
-.candle-flame-wrap {
-  position: relative;
-  width: 22px;
-  height: 32px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  margin-bottom: -2px;
-}
-
-.candle-flame {
-  position: relative;
-  width: 14px;
-  height: 24px;
-  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
-  background: radial-gradient(circle at 50% 72%, #fffef5 0%, #ffe678 40%, #ff9d3b 78%, #ff6b4a 100%);
-  box-shadow:
-    0 0 12px 3px rgba(255, 191, 71, 0.68),
-    0 0 26px 8px rgba(255, 166, 82, 0.35);
-  transform-origin: bottom center;
-  animation: flameFlicker 1.25s ease-in-out infinite alternate;
-  transition: opacity 0.26s ease, transform 0.26s ease;
-}
-
-.candle-flame::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 3px;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 10px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: #ffffff;
-  opacity: 0.92;
-}
-
-.candle:nth-child(2n) .candle-flame {
-  animation-duration: 1.05s;
-  animation-delay: -0.35s;
-}
-
-.candle:nth-child(3n) .candle-flame {
-  animation-duration: 1.4s;
-  animation-delay: -0.7s;
-}
-
-@keyframes flameFlicker {
-  0% { transform: scale(1, 1) rotate(-2.5deg); }
-  35% { transform: scale(0.95, 1.07) rotate(2deg); }
-  70% { transform: scale(1.04, 0.96) rotate(-1.5deg); }
-  100% { transform: scale(0.97, 1.05) rotate(2.8deg); }
-}
-
-.candle.is-blowing .candle-flame {
-  animation: none;
-  transform: skewX(30deg) scale(0.85, 0.62) translateX(4px);
-}
-
-.candle.is-out .candle-flame {
-  opacity: 0;
-  transform: scale(0.15) translateY(6px);
-  animation: none;
-  box-shadow: none;
-}
-
-.candle-wick {
-  width: 2.5px;
-  height: 7px;
-  border-radius: 2px;
-  background: #4e3b35;
-  position: relative;
-  z-index: 2;
-}
-
-.candle-body {
-  width: 14px;
-  height: 46px;
-  border-radius: 5px 5px 3px 3px;
-  background: repeating-linear-gradient(
-    -35deg,
-    var(--candle-a, #f9a5a8) 0 6px,
-    var(--candle-b, #fff7f4) 6px 12px
-  );
-  box-shadow:
-    inset -3px 0 4px rgba(130, 74, 65, 0.14),
-    0 3px 6px rgba(130, 74, 65, 0.15);
-  position: relative;
-}
-
-.candle-body::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  border-radius: 5px 5px 0 0;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.candle-smoke {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(186, 173, 170, 0.58);
-  filter: blur(2.5px);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.candle.just-blown .candle-smoke {
-  animation: smokeRise 1.45s ease-out forwards;
-}
-
-.candle.just-blown .candle-smoke.s2 {
-  animation-delay: 0.18s;
-}
-
-@keyframes smokeRise {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 6px) scale(0.5);
-  }
-  20% {
-    opacity: 0.72;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(calc(-50% + 14px), -48px) scale(2.4);
-  }
-}
-
-.cake-tier {
-  position: relative;
-  border-radius: 18px 18px 14px 14px;
-  box-shadow:
-    inset -12px 0 18px rgba(178, 92, 87, 0.12),
-    inset 8px 0 14px rgba(255, 255, 255, 0.35),
-    0 8px 18px rgba(145, 88, 74, 0.12);
-}
-
-.cake-tier--top {
-  width: 196px;
-  height: 76px;
-  z-index: 5;
-  background: linear-gradient(180deg, #ffd4cb 0%, #fbbab0 100%);
-  margin-bottom: -8px;
-}
-
-.cake-tier--bottom {
-  width: 276px;
-  height: 98px;
-  z-index: 4;
-  background: linear-gradient(180deg, #ffe3c4 0%, #f9cfa5 100%);
-}
-
-.cake-toppings {
-  position: absolute;
-  top: -12px;
-  left: 14px;
-  right: 14px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  z-index: 6;
-}
-
-.strawberry {
-  position: relative;
-  width: 18px;
-  height: 20px;
-  border-radius: 52% 52% 48% 48% / 44% 44% 62% 62%;
-  background: radial-gradient(circle at 35% 32%, #ff8588, #df4855);
-  box-shadow: 0 3px 6px rgba(173, 52, 63, 0.25);
-}
-
-.strawberry::before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 12px;
-  height: 5px;
-  border-radius: 50%;
-  background: #73ba80;
-}
-
-.cream-puff {
-  width: 20px;
-  height: 15px;
-  border-radius: 50% 50% 40% 40%;
-  background: radial-gradient(circle at 40% 30%, #ffffff, #fff1e5);
-  box-shadow: 0 2px 5px rgba(170, 120, 96, 0.16);
-}
-
-.frosting {
-  position: absolute;
-  top: 0;
-  left: -3px;
-  right: -3px;
-  height: 24px;
-  border-radius: 18px 18px 12px 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #fff4eb 100%);
-  box-shadow: 0 4px 8px rgba(179, 114, 98, 0.12);
-}
-
-.frosting--bottom {
-  background: linear-gradient(180deg, #fff8f5 0%, #ffe6e2 100%);
-}
-
-.drip {
-  position: absolute;
-  top: 14px;
-  width: 24px;
-  border-radius: 0 0 14px 14px;
-  background: inherit;
-}
-
-.frosting--top .d1 { left: 10px; height: 22px; }
-.frosting--top .d2 { left: 48px; height: 30px; width: 22px; }
-.frosting--top .d3 { left: 86px; height: 19px; width: 26px; }
-.frosting--top .d4 { left: 126px; height: 28px; width: 22px; }
-.frosting--top .d5 { right: 12px; height: 21px; }
-
-.frosting--bottom .d1 { left: 12px; height: 24px; }
-.frosting--bottom .d2 { left: 50px; height: 34px; width: 24px; }
-.frosting--bottom .d3 { left: 90px; height: 21px; }
-.frosting--bottom .d4 { left: 128px; height: 32px; width: 22px; }
-.frosting--bottom .d5 { left: 168px; height: 20px; }
-.frosting--bottom .d6 { left: 204px; height: 30px; width: 22px; }
-.frosting--bottom .d7 { right: 14px; height: 22px; }
-
-.cake-ribbon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  height: 20px;
-  background: linear-gradient(90deg, #f39398, #f7a79a, #f39398);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(179, 86, 89, 0.18);
-}
-
-.cake-ribbon-tag {
-  padding: 2px 12px;
-  border-radius: var(--radius-pill);
-  background: #fffdf9;
-  color: var(--accent-coral-dark);
-  font-family: var(--font-heading);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: 0 2px 6px rgba(145, 76, 70, 0.18);
-}
-
-.sprinkles i {
-  position: absolute;
-  width: 8px;
-  height: 3.5px;
-  border-radius: 3px;
-}
-
-.sprinkles--top i:nth-child(1) { top: 44px; left: 24px; background: #fff6cf; transform: rotate(22deg); }
-.sprinkles--top i:nth-child(2) { top: 54px; left: 58px; background: #9adbc5; transform: rotate(-18deg); }
-.sprinkles--top i:nth-child(3) { top: 40px; left: 96px; background: #f5b841; transform: rotate(35deg); }
-.sprinkles--top i:nth-child(4) { top: 58px; left: 132px; background: #ffffff; transform: rotate(-30deg); }
-.sprinkles--top i:nth-child(5) { top: 44px; right: 24px; background: #c9bcf4; transform: rotate(15deg); }
-.sprinkles--top i:nth-child(6) { top: 36px; left: 42px; background: #f6b2c6; transform: rotate(-45deg); }
-.sprinkles--top i:nth-child(7) { top: 52px; left: 108px; background: #ffe484; transform: rotate(12deg); }
-.sprinkles--top i:nth-child(8) { top: 48px; right: 44px; background: #9adbc5; transform: rotate(-20deg); }
-
-.sprinkles--bottom i:nth-child(1) { top: 44px; left: 26px; background: #f38480; transform: rotate(20deg); }
-.sprinkles--bottom i:nth-child(2) { top: 52px; left: 66px; background: #9adbc5; transform: rotate(-28deg); }
-.sprinkles--bottom i:nth-child(3) { top: 40px; left: 108px; background: #c9bcf4; transform: rotate(30deg); }
-.sprinkles--bottom i:nth-child(4) { top: 50px; left: 150px; background: #ffffff; transform: rotate(-15deg); }
-.sprinkles--bottom i:nth-child(5) { top: 42px; left: 194px; background: #f38480; transform: rotate(40deg); }
-.sprinkles--bottom i:nth-child(6) { top: 50px; right: 30px; background: #9adbc5; transform: rotate(-22deg); }
-.sprinkles--bottom i:nth-child(7) { top: 36px; left: 44px; background: #fff4c2; transform: rotate(10deg); }
-.sprinkles--bottom i:nth-child(8) { top: 36px; left: 130px; background: #f6b2c6; transform: rotate(-36deg); }
-.sprinkles--bottom i:nth-child(9) { top: 46px; left: 174px; background: #ffe08a; transform: rotate(18deg); }
-.sprinkles--bottom i:nth-child(10) { top: 38px; right: 56px; background: #ffffff; transform: rotate(-12deg); }
-
-.cake-plate {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: -5px;
-}
-
-.plate-rim {
-  width: 322px;
-  height: 18px;
-  border-radius: 50% / 100%;
-  background: linear-gradient(180deg, #ffffff 0%, #f2e5dd 100%);
-  border: 1px solid #ead8ce;
-  box-shadow: 0 5px 12px rgba(140, 88, 72, 0.14);
-}
-
-.plate-base {
-  width: 126px;
-  height: 14px;
-  margin-top: -4px;
-  border-radius: 0 0 18px 18px;
-  background: linear-gradient(180deg, #efe0d7, #e4cfc4);
-}
-
-.cake-shadow {
-  width: 260px;
-  height: 16px;
-  margin-top: 2px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(154, 96, 82, 0.2) 0%, transparent 72%);
-}
-
-.mic-meter-box {
-  max-width: 440px;
-  margin: 0 auto 18px;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  background: #fff4ef;
-  border: 1px solid rgba(239, 118, 116, 0.3);
-}
-
-.mic-meter-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  margin-bottom: 8px;
-}
-
-.mic-bar-track {
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(239, 118, 116, 0.16);
-  overflow: hidden;
-}
-
-.mic-bar-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, #f9b59b, #ef7674, #f5b841);
-  transition: width 0.08s linear;
-}
-
-.cake-controls {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.cake-hint {
-  position: relative;
-  z-index: 2;
-  max-width: 520px;
-  margin: 14px auto 0;
-  font-size: 0.86rem;
-  color: var(--ink-muted);
-}
-
-.cake-hint strong {
-  color: var(--ink-secondary);
-}
-
-.celebration-toast {
-  position: relative;
-  z-index: 3;
-  margin: 22px auto 0;
-  max-width: 580px;
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #fff2ee 0%, #fff8e6 100%);
-  border: 1.5px solid rgba(239, 118, 116, 0.32);
-  box-shadow: 0 12px 26px rgba(232, 118, 112, 0.16);
-  animation: cardPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.celebration-toast__inner {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
-}
-
-.celebration-emoji {
-  font-size: 2rem;
-  flex-shrink: 0;
-}
-
-.celebration-toast strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 1.04rem;
-  color: var(--accent-coral-dark);
-}
-
-.celebration-toast p {
-  margin: 4px 0 0;
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
-}
-
-.scroll-down-chip {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 7px 16px;
-  border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: var(--accent-coral-dark);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-decoration: none;
-  border: 1px solid rgba(239, 118, 116, 0.28);
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.scroll-down-chip:hover {
-  transform: translateY(2px);
-  background: #fff6f5;
-}
-
-/* ============================================================
-   PHẦN 2: SÂN KHẤU BÓ HOA CHUYỂN ĐỘNG LUNG LINH
+   SÂN KHẤU BÓ HOA CHUYỂN ĐỘNG TRUNG TÂM
    ============================================================ */
 
 .bouquet-section {
-  margin-top: 34px;
-  padding-bottom: 16px;
+  margin-top: 14px;
   text-align: center;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .bouquet-stage {
   position: relative;
+  width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: 28px 20px 36px;
+  padding: 18px 20px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1268,16 +690,16 @@ body.modal-open {
 /* Quầng sáng hồng phấn tỏa nhẹ phía sau bó hoa */
 .bouquet-aura {
   position: absolute;
-  top: 42%;
+  top: 40%;
   left: 50%;
-  width: min(440px, 88vw);
-  height: min(440px, 88vw);
+  width: min(460px, 90vw);
+  height: min(460px, 90vw);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 212, 222, 0.62) 0%,
-    rgba(255, 232, 214, 0.34) 44%,
+    rgba(255, 208, 220, 0.66) 0%,
+    rgba(255, 232, 214, 0.36) 44%,
     transparent 72%
   );
   pointer-events: none;
@@ -1298,7 +720,7 @@ body.modal-open {
 /* Cánh hoa & đốm sao lấp lánh bay xung quanh bó hoa */
 .bouquet-petals {
   position: absolute;
-  inset: -10px 0 60px;
+  inset: -16px 0 60px;
   pointer-events: none;
   z-index: 4;
   overflow: hidden;
@@ -1334,7 +756,7 @@ body.modal-open {
   }
   100% {
     opacity: 0;
-    transform: translate(var(--petal-dx, 44px), -140px) rotate(var(--petal-rot, 165deg)) scale(1.08);
+    transform: translate(var(--petal-dx, 44px), -145px) rotate(var(--petal-rot, 165deg)) scale(1.08);
   }
 }
 
@@ -1378,7 +800,6 @@ body.modal-open {
   display: inline-block;
   transform-origin: 50% 88%;
   animation: bouquetFloatSway 5.2s ease-in-out infinite;
-  transition: filter 0.3s ease;
 }
 
 .bouquet-interactive:hover .bouquet-img {
@@ -1392,10 +813,10 @@ body.modal-open {
 
 .bouquet-img {
   display: block;
-  width: min(420px, 84vw);
+  width: min(440px, 84vw);
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 20px 28px rgba(173, 94, 96, 0.22));
+  filter: drop-shadow(0 22px 30px rgba(173, 94, 96, 0.23));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
@@ -1419,8 +840,8 @@ body.modal-open {
 
 @keyframes bouquetBloomPop {
   0% { transform: scale(1) rotate(0deg); }
-  35% { transform: scale(1.09) translateY(-16px) rotate(-3deg); }
-  68% { transform: scale(0.98) translateY(-4px) rotate(2deg); }
+  35% { transform: scale(1.09) translateY(-14px) rotate(-3deg); }
+  68% { transform: scale(0.98) translateY(-3px) rotate(2deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
 
@@ -1428,7 +849,7 @@ body.modal-open {
 .bouquet-ground-shadow {
   position: relative;
   z-index: 2;
-  width: min(230px, 52vw);
+  width: min(240px, 54vw);
   height: 22px;
   margin-top: -10px;
   border-radius: 50%;
@@ -1454,7 +875,7 @@ body.modal-open {
 .bouquet-caption-box {
   position: relative;
   z-index: 5;
-  margin-top: 22px;
+  margin-top: 20px;
   max-width: 540px;
   display: flex;
   flex-direction: column;
@@ -1472,9 +893,22 @@ body.modal-open {
 }
 
 .bouquet-message {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-size: 1rem;
   color: var(--ink-secondary);
+}
+
+.bouquet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tap-hint {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
 }
 
 .heart-burst-btn {
@@ -1782,26 +1216,11 @@ body.modal-open {
 
   .bunting-bar {
     margin-top: 42px;
-    height: 62px;
-  }
-
-  .cake-stage {
-    padding: 20px 14px 24px;
-    border-radius: 26px;
-  }
-
-  .cake-scene {
-    transform: scale(0.88);
-    margin: 4px auto 8px;
-  }
-
-  .celebration-toast__inner {
-    flex-direction: column;
-    text-align: center;
+    height: 60px;
   }
 
   .bouquet-stage {
-    padding: 16px 10px 28px;
+    padding: 12px 10px 24px;
   }
 
   .form-row-2 {
