@@ -18,10 +18,15 @@ window.BIRTHDAY_CONFIG = {
   // Ngày sinh nhật hiển thị trên thiệp
   birthdayDate: "28 / 12",
 
-  // Khóa mở thiệp bằng ngày sinh nhật (true = phải nhập đúng ngày mới mở được thiệp)
+  // Khóa mở thiệp bằng ngày sinh nhật (true = hiện ô nhập ngày sinh nhật trước khi mở)
   requireBirthdayPasscode: true,
 
-  // Ngày sinh nhật dùng để mở khóa (có thể điền dd/mm như "28/12" hoặc đủ năm như "28/12/2006")
+  // Chế độ kiểm tra:
+  // "any"   = nhập bất kỳ số / ngày sinh nhật nào cũng mở được (và tự hiển thị ngày đó lên thiệp nếu hợp lệ)
+  // "exact" = bắt buộc nhập đúng với birthdayPasscode bên dưới mới mở được
+  passcodeMode: "any",
+
+  // Ngày sinh nhật mở khóa (chỉ dùng khi passcodeMode là "exact")
   birthdayPasscode: "28/12",
 
   // Tên người gửi
