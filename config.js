@@ -18,6 +18,12 @@ window.BIRTHDAY_CONFIG = {
   // Ngày sinh nhật hiển thị trên thiệp
   birthdayDate: "28 / 12",
 
+  // Khóa mở thiệp bằng ngày sinh nhật (true = phải nhập đúng ngày mới mở được thiệp)
+  requireBirthdayPasscode: true,
+
+  // Ngày sinh nhật dùng để mở khóa (có thể điền dd/mm như "28/12" hoặc đủ năm như "28/12/2006")
+  birthdayPasscode: "28/12",
+
   // Tên người gửi
   senderName: "Người bạn thân của cậu",
 
