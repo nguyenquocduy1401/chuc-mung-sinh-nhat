@@ -103,6 +103,7 @@
 
     // Chương 1: Bánh kem nhấn giữ nến
     sceneCake: document.getElementById("sceneCake"),
+    candleCakeStage: document.getElementById("candleCakeStage"),
     cakeDimLayer: document.getElementById("cakeDimLayer"),
     candleWarmHalo: document.getElementById("candleWarmHalo"),
     candleHoldTarget: document.getElementById("candleHoldTarget"),
@@ -678,23 +679,31 @@
     els.candlePrompt.textContent = "👆 Nhấn & giữ ngọn nến cho đến khi tắt";
   }
 
+  let isHoldingCandle = false;
+
   function startCandleHold(e) {
-    if (candleBlown) return;
+    if (candleBlown || isHoldingCandle) return;
     if (e && e.cancelable) e.preventDefault();
-    if (e && typeof e.pointerId === "number") {
+    if (window.getSelection) {
       try {
-        els.candleHoldTarget.setPointerCapture(e.pointerId);
+        window.getSelection().removeAllRanges();
+      } catch (_) {}
+    }
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate(14);
       } catch (_) {}
     }
 
+    isHoldingCandle = true;
     els.candleHoldTarget.classList.add("is-holding");
     els.candlePrompt.textContent = "giữ nữa… giữ tiếp… ✨";
     holdStartTs = performance.now();
 
-    const durationMs = 1550;
+    const durationMs = 1250;
 
     function step(now) {
-      if (candleBlown) return;
+      if (candleBlown || !isHoldingCandle) return;
       const elapsed = now - holdStartTs;
       const progress = Math.min(1, elapsed / durationMs);
 
@@ -702,7 +711,7 @@
         RING_CIRCUMFERENCE * (1 - progress)
       );
       els.cakeDimLayer.style.opacity = String((progress * 0.72).toFixed(3));
-      els.candleWarmHalo.style.transform = `translate(-50%, -50%) scale(${1 + progress * 0.16})`;
+      els.candleWarmHalo.style.transform = `translate(-50%, -50%) scale(${1 + progress * 0.18})`;
 
       if (progress >= 1) {
         finishBlowOutCandle();
@@ -716,6 +725,7 @@
   }
 
   function cancelCandleHold() {
+    isHoldingCandle = false;
     if (holdRafId) {
       cancelAnimationFrame(holdRafId);
       holdRafId = null;
@@ -732,6 +742,12 @@
   function finishBlowOutCandle() {
     if (candleBlown) return;
     candleBlown = true;
+    isHoldingCandle = false;
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate([18, 40, 24]);
+      } catch (_) {}
+    }
     if (holdRafId) {
       cancelAnimationFrame(holdRafId);
       holdRafId = null;
@@ -1262,7 +1278,8 @@
 
   function createNightStars() {
     els.nightStars.innerHTML = "";
-    for (let i = 0; i < 55; i++) {
+    const count = window.innerWidth < 640 ? 32 : 55;
+    for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
       s.className = "bg-star";
       const size = 1.6 + Math.random() * 2.6;
@@ -1279,7 +1296,8 @@
   function createFallingPetals() {
     els.fallingPetals.innerHTML = "";
     const colors = ["#f8d6dc", "#fbdcc8", "#f3b8c6", "#f7e5cf", "#f5c5b8"];
-    for (let i = 0; i < 16; i++) {
+    const count = window.innerWidth < 640 ? 10 : 16;
+    for (let i = 0; i < count; i++) {
       const p = document.createElement("span");
       p.className = "fall-petal";
       const w = 10 + Math.random() * 8;
@@ -1299,8 +1317,10 @@
   function createBouquetPetals() {
     els.bouquetPetals.innerHTML = "";
     const petalColors = ["#ffb8c9", "#ffd1dc", "#ffdfe5", "#f9a7b8", "#ffe6cf"];
+    const petalCount = window.innerWidth < 640 ? 8 : 12;
+    const starCount = window.innerWidth < 640 ? 5 : 8;
 
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < petalCount; i++) {
       const petal = document.createElement("span");
       petal.className = "floating-petal";
       const w = 10 + Math.random() * 7;
@@ -1317,7 +1337,7 @@
       els.bouquetPetals.appendChild(petal);
     }
 
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < starCount; i++) {
       const star = document.createElement("span");
       star.className = "floating-twinkle";
       star.textContent = "✦";
@@ -1637,10 +1657,40 @@
 
     els.openCustomizerBtn.addEventListener("click", openCustomizer);
 
-    // Chương 1: Nhấn & giữ ngọn nến (cả chuột lẫn cảm ứng)
-    els.candleHoldTarget.addEventListener("pointerdown", startCandleHold);
-    window.addEventListener("pointerup", cancelCandleHold);
+    // Chương 1: Nhấn & giữ nến chống triệt để bôi xanh/kính lúp trên iOS Safari & Zalo
+    const holdArea = els.candleCakeStage || els.candleHoldTarget;
+    holdArea.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.cancelable) e.preventDefault();
+        startCandleHold(e);
+      },
+      { passive: false }
+    );
+    holdArea.addEventListener(
+      "touchmove",
+      (e) => {
+        if (isHoldingCandle && e.cancelable) e.preventDefault();
+      },
+      { passive: false }
+    );
+    window.addEventListener("touchend", cancelCandleHold, { passive: true });
+    window.addEventListener("touchcancel", cancelCandleHold, { passive: true });
+
+    holdArea.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") return; // Cảm ứng xử lý riêng bằng touchstart để chặn loupe iOS
+      startCandleHold(e);
+    });
+    window.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch") return;
+      cancelCandleHold();
+    });
     window.addEventListener("pointercancel", cancelCandleHold);
+
+    // Chặn menu chuột phải & bôi đen chữ trên toàn bộ màn bánh kem
+    els.sceneCake.addEventListener("contextmenu", (e) => e.preventDefault());
+    els.sceneCake.addEventListener("selectstart", (e) => e.preventDefault());
+
     els.candleHoldTarget.addEventListener("keydown", (e) => {
       if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
         startCandleHold(e);
@@ -1706,8 +1756,35 @@
       goToScene(0);
     });
 
-    // Hộp Lá Thư Tay kèm ảnh Polaroid
+    // Hộp Lá Thư Tay kèm ảnh Polaroid (hỗ trợ cả vuốt ngang trái/phải trên điện thoại)
     els.deckleLetter.addEventListener("click", finishLetterTypewriter);
+    let letterTouchStartX = 0;
+    let letterTouchStartY = 0;
+    els.deckleLetter.addEventListener(
+      "touchstart",
+      (e) => {
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        letterTouchStartX = t.clientX;
+        letterTouchStartY = t.clientY;
+      },
+      { passive: true }
+    );
+    els.deckleLetter.addEventListener(
+      "touchend",
+      (e) => {
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - letterTouchStartX;
+        const dy = t.clientY - letterTouchStartY;
+        if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const len = getActiveLightboxPhotos().length;
+          lightboxIndex = dx < 0 ? (lightboxIndex + 1) % len : (lightboxIndex - 1 + len) % len;
+          renderPhotoLetterModal();
+        }
+      },
+      { passive: true }
+    );
     els.closeLightboxBtn.addEventListener("click", closeLightbox);
     els.lightboxModal.addEventListener("click", (e) => {
       if (e.target === els.lightboxModal) closeLightbox();

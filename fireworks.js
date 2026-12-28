@@ -90,11 +90,13 @@
   }
 
   function explodeFirework(x, y, withSound = true, count = 56) {
+    const isMobile = width < 640;
+    const sparkTotal = isMobile ? Math.min(count, 32) : count;
     const primaryColor = pickColor();
     const secondaryColor = pickColor();
 
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+    for (let i = 0; i < sparkTotal; i++) {
+      const angle = (Math.PI * 2 * i) / sparkTotal + (Math.random() - 0.5) * 0.16;
       const speed = 1.8 + Math.random() * 4.8;
       const isInnerRing = i % 3 === 0;
       const finalSpeed = isInnerRing ? speed * 0.58 : speed;
@@ -152,7 +154,8 @@
 
   function rainConfetti(count = 70) {
     if (!ctx) return;
-    const total = prefersReducedMotion ? Math.min(count, 24) : count;
+    const cap = width < 640 ? Math.min(count, 42) : count;
+    const total = prefersReducedMotion ? Math.min(cap, 20) : cap;
 
     for (let i = 0; i < total; i++) {
       confetti.push({
