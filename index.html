@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261228c" />
 </head>
 <body>
   <!-- Lớp nền pháo hoa và kim tuyến toàn màn hình -->
@@ -302,9 +302,15 @@
         <div class="form-section">
           <div class="form-section-head">
             <h3>2. Banner treo ảnh (5 khung ảnh)</h3>
-            <button type="button" class="mini-btn" id="addBannerPhotoBtn">+ Thêm khung</button>
+            <div class="form-head-actions">
+              <label class="mini-btn mini-btn--fill">
+                <span>📷 Chọn nhiều ảnh</span>
+                <input type="file" id="batchBannerPhotosInput" accept="image/*" multiple hidden />
+              </label>
+              <button type="button" class="mini-btn" id="addBannerPhotoBtn">+ Thêm khung</button>
+            </div>
           </div>
-          <p class="field-help">Chọn trực tiếp tối đa 5–7 tấm ảnh từ máy tính hoặc điện thoại để treo lên dây phía trên bó hoa.</p>
+          <p class="field-help">Chọn nhanh nhiều ảnh cùng lúc hoặc chọn từng khung bên dưới (tối đa 7 khung).</p>
           <div class="photo-editor-list" id="bannerPhotoEditorList"></div>
         </div>
 
@@ -347,10 +353,10 @@
     </div>
   </div>
 
-  <!-- Scripts nạp theo thứ tự (chạy mượt cả khi mở trực tiếp file index.html) -->
-  <script src="config.js"></script>
-  <script src="audio.js"></script>
-  <script src="fireworks.js"></script>
-  <script src="app.js"></script>
+  <!-- Scripts nạp theo thứ tự (kèm mã phiên bản tránh trình duyệt lưu cache cũ) -->
+  <script src="config.js?v=20261228c"></script>
+  <script src="audio.js?v=20261228c"></script>
+  <script src="fireworks.js?v=20261228c"></script>
+  <script src="app.js?v=20261228c"></script>
 </body>
 </html>
